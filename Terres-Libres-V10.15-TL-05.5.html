@@ -839,6 +839,20 @@ main.rpGame #rpPanel[data-view=Relations] .rpHead{background-image:none}
 main.rpGame #uxNav #uxDate small{color:#d9c39d}
 @media(max-width:760px){main.rpGame #rpPanel[data-tl55-expanded=true]{width:100%;max-width:none}main.rpGame #rpPanel .rpHead #tl55Expand{display:none!important}}
 
+/* TL-05.5 visual validation corrections */
+main.rpGame #tl5Metrics .tl5Metric{grid-template-columns:29px minmax(0,1fr);gap:7px}
+main.rpGame #tl5Metrics .tl5Metric>.tl52Asset{width:29px;height:29px}
+@media(min-width:761px) and (max-width:1100px){
+ main.rpGame #tl5Metrics .tl5Metric{grid-template-columns:23px minmax(0,1fr);gap:5px}
+ main.rpGame #tl5Metrics .tl5Metric>.tl52Asset{width:23px;height:23px}
+}
+@media(max-width:760px){
+ main.rpGame #tl5Metrics .tl5Metric{grid-template-columns:19px minmax(0,1fr);gap:5px;padding:2px 3px}
+ main.rpGame #tl5Metrics .tl5Metric>.tl52Asset{width:19px;height:19px}
+ main.rpGame #tl5Metrics .tl5Metric small{white-space:normal;overflow:visible;line-height:1.04;font-size:9px;margin-top:2px}
+ main.rpGame .uxPortraitLabel{font-size:8px;white-space:normal}
+}
+
 </style>
 <dialog id="atlas10"><nav><strong>Rues habitées</strong><select id="style10" aria-label="Famille"></select><select id="model10" aria-label="Variante"></select><select id="jump11" aria-label="Aller au tracé"></select><button id="mode11">Voir en plan</button><button id="prev10">‹</button><span id="page10"></span><button id="more10">›</button><button id="school10">Charger les 946 cases</button><button id="close10">Fermer</button></nav>
 <span id="legend11" hidden>Façade rouge · seuil doré · flèche vers la rue. </span>Choisis une case pour construire à ce niveau. Les abords s’adaptent au terrain. Charger la carte d’essai remplace la vue actuelle et reste annulable.
