@@ -1220,8 +1220,8 @@ main.rpGame #rpPanel .tl57cRight{border-left:3px solid #81986a;padding:3px 7px;b
 .tl57cEvent::before{content:'';position:absolute;left:-19px;top:15px;width:8px;height:8px;background:#7d9460;border:1px solid #f3e5bf;border-radius:50%}
 .tl57cEvent>b{margin-left:7px;color:#32513a}.tl57cEvent>p{font-size:14px;margin:6px 0!important}
 .tl57cAlert{border:1px solid #a7834e;border-left:4px solid #b28149;padding:8px;background:#edd3a6;margin:5px 0 9px}
-main.rpGame #rpPanel[data-view=Person] .tl57bBlock .uxFacts li{min-width:0;gap:6px}
-main.rpGame #rpPanel[data-view=Person] .tl57bBlock .uxFacts li b{max-width:60%;overflow-wrap:anywhere;text-align:right}
+main.rpGame #rpPanel[data-view=Person] .tl57bBlock .uxFacts li{min-width:0;gap:10px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+main.rpGame #rpPanel[data-view=Person] .tl57bBlock .uxFacts li b{min-width:0;max-width:none;justify-self:end;overflow-wrap:break-word;word-break:normal;text-align:right}
 @media(min-width:761px) and (max-width:1000px){main.rpGame #rpPanel[data-view=Person]{width:94vw}}
 @media(max-width:760px){
  main.rpGame #rpPanel[data-view=Person]{width:100%;max-height:none}
