@@ -1302,6 +1302,18 @@ main.rpGame #rpPanel button.tl57dOrgCard{grid-template-columns:110px minmax(0,1f
  .tl57dFoundation,.tl57dCapability{grid-template-columns:29px minmax(0,1fr)}.tl57dFoundation>.tl57bCtrl,.tl57dFoundation>.tl57dTag,.tl57dCapability>.tl57dTag{grid-column:2}.tl57dFoundation>.tl52Asset,.tl57dCapability>.tl52Asset{width:28px;height:28px}
  .tl57dFilters{grid-template-columns:1fr;gap:5px}.tl57dOrgRoot,.tl57dOrgBase{width:100%;box-sizing:border-box}.tl57dDossierGrid>.tl57bBlock>.tl52Scene{height:118px}
 }
+/* Keep institutional metrics named and the scene proportionate on narrow displays. */
+@media(max-width:760px){
+ .tl57dHero{grid-template-columns:94px minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:4px 7px;padding:7px;min-height:0;align-items:center}
+ .tl57dHero>.tl52Scene{grid-column:1;grid-row:1/3;min-height:0;height:63px;align-self:center;border-radius:3px;border:1px solid #aa9362;box-sizing:border-box}
+ .tl57dHeroCopy{display:contents}
+ main.rpGame #rpPanel .tl57dHero h3{grid-column:2;grid-row:1;margin:0;align-self:end}
+ main.rpGame #rpPanel .tl57dHero p{grid-column:2;grid-row:2;margin:0;align-self:start}
+ .tl57dFlags{grid-column:1/-1;grid-row:3;margin:0}
+ .tl57dSelector{grid-column:1/-1;grid-row:4;margin:0}
+ main.rpGame #rpPanel .tl57dMetric>small,main.rpGame #rpPanel .tl57dMotionCopy>small,main.rpGame #rpPanel .tl57dOrgCopy>small,main.rpGame #rpPanel .tl57dOrgRoot>small,main.rpGame #rpPanel .tl57dOrgBase>small{display:block!important;white-space:normal;overflow-wrap:break-word}
+ .tl57dMetric>small{font-size:10px;line-height:1.15}
+}
 
 </style>
 <dialog id="atlas10"><nav><strong>Rues habitées</strong><select id="style10" aria-label="Famille"></select><select id="model10" aria-label="Variante"></select><select id="jump11" aria-label="Aller au tracé"></select><button id="mode11">Voir en plan</button><button id="prev10">‹</button><span id="page10"></span><button id="more10">›</button><button id="school10">Charger les 946 cases</button><button id="close10">Fermer</button></nav>
