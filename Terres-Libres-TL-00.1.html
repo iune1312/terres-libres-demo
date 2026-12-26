@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Terres Libres · TL-00.1</title>
+<style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#20372c;color:#f5e1b5;font:15px system-ui}main{max-width:480px;padding:24px}h1{font:32px Georgia;margin:0 0 16px}p{line-height:1.55}progress{width:100%;accent-color:#c5ab72}a{color:#f5e1b5}</style></head>
+<body><main><h1>Terres Libres</h1><p id="status">Chargement de TL-00.1…</p><progress id="progress"></progress><p><a href="Terres-Libres-V10.15-TL-05.7G.html">Version précédente</a> · <a href="Terres-Libres-TL-04.16-Laboratoire.html">Atelier TL-04.16</a></p></main>
+<script>
+(async()=>{
+ const status=document.getElementById('status'),progress=document.getElementById('progress');
+ const get=async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status+' — '+path);return r;};
+ const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
+ try{
+  const patch=await (await get('tl00-1-patch.json')).json();
+  status.textContent='Chargement et intégration du moteur TL-05.7G…';
+  const base=await (await get(patch.base)).arrayBuffer();
+  if(await hash(base)!==patch.sourceSHA256)throw Error('Version source différente de la version validée');
+  const lines=new TextDecoder('utf-8',{fatal:true}).decode(base).split('\n');
+  for(const [a,b,replacement] of patch.patches.slice().reverse())lines.splice(a,b-a,...replacement);
+  const html=lines.join('\n');
+  if(await hash(new TextEncoder().encode(html))!==patch.resultSHA256)throw Error('Compilation différente de la version validée');
+  status.textContent='Ouverture du jeu…';
+  document.open();document.write(html);document.close();
+ }catch(e){status.textContent='Impossible de charger TL-00.1 : '+e.message;progress.hidden=true;console.error(e);}
+})();
+</script></body></html>
