@@ -14051,7 +14051,7 @@ function tl57gCard(p,s,row){
  p.append(c)
 }
 function tl57gOverview(p,s,o,rows){
- tl57gMetrics(p,[[RPInstitutions.all(s).length,'Organisations connues','civic'],[rows.filter(r=>r.g.recognition).length,'Reconnaissances enregistrées','scroll'],[rows.flatMap(r=>r.motions).filter(m=>['pending','approved'].includes(m.status)).length,'Affaires ouvertes','quill'],['—','Relations extérieures non modélisées','map']]);
+ tl57gMetrics(p,[[RPInstitutions.all(s).length,'Organisations connues','civic'],[rows.filter(r=>r.g.recognition).length,'Reconnaissances enregistrées','scroll'],[rows.flatMap(r=>r.motions).filter(m=>['pending','approved'].includes(m.status)).length,'Affaires ouvertes','quill'],['—','Diplomatie extérieure non simulée','shield']]);
  const grid=tl57gGrid(p),a=tl57gSection(grid,'Relations et décisions'),b=tl57gSection(grid,'Dossiers diplomatiques');
  if(rows.length)for(const r of rows)tl57gCard(a,s,r);else{tl57gLink(a,'Commune des Rives','Autorité locale établie par le scénario','civic',()=>tl57dOpen(RPSim.ORG),'council');tl57gNote(a,'Aucune autre organisation locale enregistrée pour le moment. Les organisations émergent à mesure que la simulation avance.')}
  for(const [t,n,i,scene] of [['Diplomatie','Carte, réseau et registre des organisations connues','map','market'],['Dépendances','Reconnaissances, droits et obligations','civic','council'],['Accords','Actes connus, chartes et fondements','scroll','clerk'],['Négociations','Affaires en cours et procédures','quill','council'],['Défense','Infrastructures et capacités documentées','shield','construction']])tl57gLink(b,t,n,i,()=>tl57gTab(t),scene);
@@ -14066,9 +14066,13 @@ function tl57gNetwork(p,s,o,rows){
  const key=rpEl('div','','tl57gLegend');key.append(rpEl('span','Trait plein · reconnaissance enregistrée'),rpEl('span','Pointillé · organisation connue ou procédure en cours'));a.append(key)
 }
 function tl57gMap(p,s,o){
- const a=tl57gSection(p,'Carte des juridictions documentées','Périmètre administratif local · les limites politiques extérieures ne sont pas renseignées.');
+ const grid=tl57gGrid(p),a=tl57gSection(grid,'Carte des juridictions documentées','Périmètre administratif local.');
  const rows=tl57bModel(s).rows.filter(r=>r.scope==='commune'&&r.p);if(o.id===RPSim.ORG){tl57bMap(a,rows,'political');tl57bMapTools(a,rows,'political');tl57gNote(a,'Seules les parcelles administrées sont colorées. Leur propriété peut être privée.')}else{tl57gNote(a,'Cette organisation non territoriale ne possède pas de juridiction propre enregistrée.');tl57gActions(a,tl57gCtrl('Voir la juridiction communale','map',()=>tl57gOpen(RPSim.ORG,'Diplomatie',{sub:'Carte'})))}
- const b=tl57gSection(p,'Entités extérieures');tl57gNote(b,'Territoires voisins et frontières extérieures non modélisés. Les décors de la carte ne constituent pas une preuve d’autorité.')
+ const b=tl57gSection(grid,'Autorités et territoire');
+ uxFacts(b,[['Autorité consultée',o.name],['Juridiction propre',o.id===RPSim.ORG?tl57bSurface(rows.length):'Non enregistrée'],['Parcelles administrées',o.id===RPSim.ORG?rows.length:'—'],['Frontières extérieures','Non documentées']]);
+ tl57gLink(b,'Cadastre et juridictions','Distinction entre propriété et autorité locale','scale',()=>tl57bOpen('Juridictions'));
+ tl57gLink(b,'Organisations reconnues','Actes et compétences enregistrés','civic',()=>tl57gTab('Dépendances'));
+ tl57gNote(b,'Territoires voisins et frontières extérieures non modélisés. Les décors de la carte ne constituent pas une preuve d’autorité.')
 }
 function tl57gDiplomacy(p,s,o,rows){
  const sub=rpEl('div','','tl57gSub');for(const t of ['Réseau','Carte','Registre']){const b=tl57gCtrl(t,t==='Carte'?'map':'shield',()=>tl57gChange({sub:t,target:null}),t===tl57g.sub);b.setAttribute('aria-pressed',String(t===tl57g.sub));sub.append(b)}p.append(sub);
