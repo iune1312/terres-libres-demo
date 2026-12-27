@@ -170,6 +170,12 @@ body{background:radial-gradient(ellipse at 75% 25%,#35483a,#172921 70%);font-fam
  .hero .atlas-frame{order:2}.hero .menu button{min-height:61px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}body[data-contrast=high] .tl-card,body[data-contrast=high] #rpPanel{background:#fff7e2;color:#29241c}
+/* The terrain extends to the edges in the same cartographic scale, without decorative bands. */
+#settlementMap{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:fill;box-shadow:none}
+.tl05-live .tl-nav-item[aria-pressed=true]:hover{background:linear-gradient(180deg,#f3d9aa,#d1b27b);color:#293a2b}
+.tl-banner:not(.compact):not(.tl-person-banner){grid-template-columns:minmax(0,224px) minmax(0,1fr)}
+.tl-banner:not(.compact) .tl-scene{max-height:none;aspect-ratio:1.5;align-self:center}
+@media(max-width:760px){.tl-banner:not(.compact):not(.tl-person-banner){grid-template-columns:110px 1fr}.tl05-live{--bar-h:102px}}
 
 </style></head><body><div class="shell"><header class="top"><a class="brand" href="#accueil" aria-label="Accueil Terres Libres"><span class="mark"><span class="tl-icon" aria-hidden="true" style="--ix:0%;--iy:100%"></span></span>Terres Libres</a><span class="version">Version HTML · TL-07.6</span></header>
 <main id="app" style="display:contents"></main><footer class="footer"><span>Terres Libres — Simulation historique</span><button class="text-btn" data-route="credits">À propos du projet</button></footer></div>
@@ -715,6 +721,7 @@ function tlScene(i){const b=[0,413,836,1254],r=Math.floor(i/2),h=b[r+1]-b[r];ret
 function tlPortrait(){return '<span class="tl-portrait" aria-hidden="true"></span>'}
 let gameGrid=true,gameExpanded=false;
 function renderGame(record){
+ cleanup();cleanup=()=>{};
  const s=record.state,h=s.hamlet,c=s.character;
  if(gameId!==record.id){gameId=record.id;gameSelection=s.parcelId;gameTab='Home';gameMapMode='local';gameGrid=true;gameExpanded=false}
  document.body.classList.add('tl05-playing');
@@ -772,20 +779,26 @@ function renderGame(record){
  document.getElementById('centerMap').onclick=()=>{gameSelection=s.parcelId;gameMapMode='local';gameTab='map';renderGame(record)};
  const exportButton=document.getElementById('exportGame');if(exportButton)exportButton.onclick=()=>exportSave(record.id);
  document.getElementById('nextMonth').onclick=()=>{if(scarce&&!confirm('Vous n’avez pas assez de vivres pour ce mois. Avancer malgré la pénurie ?'))return;action({type:'month'})};
- const canvas=document.getElementById('settlementMap'),start=TLGAME.coords(s.parcelId),r=TLGAME.RADIUS;
- prepareTerrain();drawSettlement(canvas,s,gameSelection,near,gameMapMode);drawSettlement(document.getElementById('tlMiniMap'),s,gameSelection,near,'continent');
- canvas.onclick=e=>{if(gameMapMode==='continent'){gameMapMode='local';renderGame(record);return}const b=canvas.getBoundingClientRect(),size=2*r+1,x=Math.floor((e.clientX-b.left)/b.width*size)+start.x-r,y=Math.floor((e.clientY-b.top)/b.height*size)+start.y-r;if(TL06.inside(x,y)){gameSelection=TL06.idx(x,y);gameTab='Selection';renderGame(record)}};
+ const canvas=document.getElementById('settlementMap');
+ prepareTerrain();
+ function paintMap(){const box=canvas.getBoundingClientRect(),pixelRatio=Math.min(2,window.devicePixelRatio||1);if(box.width<1||box.height<1)return;const w=Math.round(box.width*pixelRatio),hh=Math.round(box.height*pixelRatio);if(canvas.width!==w)canvas.width=w;if(canvas.height!==hh)canvas.height=hh;drawSettlement(canvas,s,gameSelection,near,gameMapMode)}
+ paintMap();drawSettlement(document.getElementById('tlMiniMap'),s,gameSelection,near,'continent');
+ const resize=new ResizeObserver(paintMap);resize.observe(canvas);cleanup=()=>resize.disconnect();
+ canvas.onclick=e=>{if(gameMapMode==='continent'){gameMapMode='local';renderGame(record);return}const b=canvas.getBoundingClientRect(),v=settlementView(canvas,s),x=Math.floor(((e.clientX-b.left)*canvas.width/b.width-v.ox)/v.cell),y=Math.floor(((e.clientY-b.top)*canvas.height/b.height-v.oy)/v.cell);if(TL06.inside(x,y)){gameSelection=TL06.idx(x,y);gameTab='Selection';renderGame(record)}};
  canvas.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d&&gameMapMode==='local'){e.preventDefault();const p=TLGAME.coords(gameSelection),x=p.x+d[0],y=p.y+d[1];if(TL06.inside(x,y)&&TLGAME.within(s.parcelId,TL06.idx(x,y))){gameSelection=TL06.idx(x,y);gameTab='Selection';renderGame(record);document.getElementById('settlementMap').focus({preventScroll:true})}}};
 }
 
 // Cartographic rendering at actual parcel coordinates, from the unchanged geographic layer.
+function settlementView(canvas,s){
+ const W=canvas.width,H=canvas.height,center=TLGAME.coords(s.parcelId),cell=Math.min(W,H)/(TLGAME.RADIUS*2+1);
+ return {W,H,center,cell,ox:W/2-(center.x+.5)*cell,oy:H/2-(center.y+.5)*cell};
+}
 function drawSettlement(canvas,s,selected,reachable,mode){
- const g=canvas.getContext('2d'),W=canvas.width,H=canvas.height,h=s.hamlet,center=TLGAME.coords(s.parcelId),r=TLGAME.RADIUS,N=TL06.N;
+ const g=canvas.getContext('2d'),h=s.hamlet,N=TL06.N,{W,H,center,cell,ox,oy}=settlementView(canvas,s);
  g.clearRect(0,0,W,H);g.fillStyle='#537f86';g.fillRect(0,0,W,H);
- if(mode==='continent'){g.drawImage(renderer.overview,0,0,W,H);renderer.decorate(g,{ox:0,oy:0,scale:W/N,width:W,height:H},{sites:false,grid:false});g.fillStyle='#f8dca0';g.strokeStyle='#233728';g.lineWidth=3;g.beginPath();g.arc((center.x+.5)*W/N,(center.y+.5)*H/N,8,0,Math.PI*2);g.fill();g.stroke();return}
- const n=r*2+1,cell=W/n,l=center.x-r,t=center.y-r;
- const sx=Math.max(0,l),sy=Math.max(0,t),ex=Math.min(N,l+n),ey=Math.min(N,t+n),M=renderer.nearBase.width/N;
- g.drawImage(renderer.nearBase,sx*M,sy*M,(ex-sx)*M,(ey-sy)*M,(sx-l)*cell,(sy-t)*cell,(ex-sx)*cell,(ey-sy)*cell);
+ if(mode==='continent'){const size=Math.min(W,H),dx=(W-size)/2,dy=(H-size)/2;g.save();g.translate(dx,dy);g.drawImage(renderer.overview,0,0,size,size);renderer.decorate(g,{ox:0,oy:0,scale:size/N,width:size,height:size},{sites:false,grid:false});g.fillStyle='#f8dca0';g.strokeStyle='#233728';g.lineWidth=3;g.beginPath();g.arc((center.x+.5)*size/N,(center.y+.5)*size/N,Math.max(4,size/125),0,Math.PI*2);g.fill();g.stroke();g.restore();return}
+ const sx=Math.max(0,Math.floor(-ox/cell)),sy=Math.max(0,Math.floor(-oy/cell)),ex=Math.min(N,Math.ceil((W-ox)/cell)),ey=Math.min(N,Math.ceil((H-oy)/cell)),M=renderer.nearBase.width/N;
+ if(ex>sx&&ey>sy)g.drawImage(renderer.nearBase,sx*M,sy*M,(ex-sx)*M,(ey-sy)*M,sx*cell+ox,sy*cell+oy,(ex-sx)*cell,(ey-sy)*cell);
  const plots=new Map(h.plots.map(p=>[p.parcelId,p.type]));plots.set(s.parcelId,'camp');
  function poly(points,fill,stroke='#574937'){g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=.016;g.stroke()}}
  function rect(x,y,w,h,fill,stroke){g.fillStyle=fill;g.fillRect(x,y,w,h);if(stroke){g.strokeStyle=stroke;g.lineWidth=.012;g.strokeRect(x,y,w,h)}}
@@ -800,15 +813,15 @@ function drawSettlement(canvas,s,selected,reachable,mode){
   else if(type==='chemin'){rect(.35,.35,.30,.30,'#b7a688');const pos=TLGAME.coords(k);for(const q of TLGAME.adjacent(k)){if(!plots.has(q))continue;const n=TLGAME.coords(q);if(n.x<pos.x)rect(0,.35,.5,.30,'#b7a688');else if(n.x>pos.x)rect(.5,.35,.5,.30,'#b7a688');else if(n.y<pos.y)rect(.35,0,.30,.5,'#b7a688');else rect(.35,.5,.30,.5,'#b7a688')}}
   else{rect(.1,.17,.8,.67,'#bfb18c','#8d805b');for(const [x,y] of [[.19,.25],[.56,.25]]){poly([[x,y+.31],[x+.14,y],[x+.28,y+.31]],'#e5d7ba');poly([[x+.14,y],[x+.28,y+.31],[x+.19,y+.40],[x+.04,y+.36]],'#b9aa89');rect(x+.11,y+.21,.06,.10,'#6c604b')}g.beginPath();g.arc(.50,.71,.075,0,Math.PI*2);g.fillStyle='#6b6048';g.fill();g.fillStyle='#d5a252';g.fillRect(.47,.67,.06,.08)}
  }
- for(let y=0;y<n;y++)for(let x=0;x<n;x++){const wx=l+x,wy=t+y;if(!TL06.inside(wx,wy))continue;const k=TL06.idx(wx,wy),p=geo.inspect(k);if(p.water)continue;
-  g.save();g.translate(x*cell,y*cell);g.scale(cell,cell);
+ for(let wy=sy;wy<ey;wy++)for(let wx=sx;wx<ex;wx++){const k=TL06.idx(wx,wy),p=geo.inspect(k);if(p.water)continue;
+  g.save();g.translate(wx*cell+ox,wy*cell+oy);g.scale(cell,cell);
   if(!reachable.has(k))rect(0,0,1,1,'#26342955');
   if(plots.has(k)){rect(.02,.02,.96,.96,'#e8d19b35');art(plots.get(k),k)}
   else {const count=Math.min(8,Math.floor(p.woodlandPct/11));for(let i=0;i<count;i++)tree(.13+TL06.hash(k,i,81)*.74,.18+TL06.hash(k,i,88)*.69,.55+TL06.hash(k,i,93)*.4)}
   g.restore()
  }
- if(gameGrid){g.strokeStyle='#38473465';g.lineWidth=1;g.beginPath();for(let i=0;i<=n;i++){g.moveTo(i*cell,0);g.lineTo(i*cell,H);g.moveTo(0,i*cell);g.lineTo(W,i*cell)}g.stroke();}
- const p=TLGAME.coords(selected);g.strokeStyle='#ffe9a7';g.lineWidth=3;g.strokeRect((p.x-l)*cell+1,(p.y-t)*cell+1,cell-2,cell-2);
+ if(gameGrid){g.strokeStyle='#38473465';g.lineWidth=Math.max(1,Math.min(W,H)/1000);g.beginPath();for(let x=sx;x<=ex;x++){g.moveTo(x*cell+ox,Math.max(0,sy*cell+oy));g.lineTo(x*cell+ox,Math.min(H,ey*cell+oy))}for(let y=sy;y<=ey;y++){g.moveTo(Math.max(0,sx*cell+ox),y*cell+oy);g.lineTo(Math.min(W,ex*cell+ox),y*cell+oy)}g.stroke();}
+ const p=TLGAME.coords(selected);g.strokeStyle='#ffe9a7';g.lineWidth=3;g.strokeRect(p.x*cell+ox+1,p.y*cell+oy+1,cell-2,cell-2);
 }
 
 function render(){document.body.classList.remove('tl05-playing');cleanup();cleanup=()=>{};const epoch=++renderEpoch;const [routeRaw,routeId]=location.hash.slice(1).split('/');const route=ROUTES.includes(routeRaw)?routeRaw:'accueil';document.title=`Terres Libres — ${route==='accueil'?'Accueil':route==='nouvelle'?'Nouvelle partie':route}`;
