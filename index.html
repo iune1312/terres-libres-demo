@@ -178,7 +178,9 @@ body{background:radial-gradient(ellipse at 75% 25%,#35483a,#172921 70%);font-fam
 @media(max-width:760px){.tl-banner:not(.compact):not(.tl-person-banner){grid-template-columns:110px 1fr}.tl05-live{--bar-h:102px}}
 
 .e8{font:15px/1.45 Georgia,serif;color:#3b3226}.e8 button{display:inline-block;background:#faf4e5;color:#413722;border:1px solid #bdaa83;box-shadow:none;padding:8px 11px;margin:3px 4px 3px 0;border-radius:6px;min-height:36px;font:600 14px Georgia;cursor:pointer}.e8 button:hover,.e8 .on8{background:#365748;color:white}.e8 .buy8{display:block;width:100%;text-align:left;overflow:hidden}.e8 small{display:block;margin-top:4px;font:12px/1.35 system-ui}.pic8{width:84px;float:left;margin-right:10px}.buy8 .pic8{width:62px}.tabs8{margin-bottom:12px}.row8{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 0;border-bottom:1px solid #745c352b}.e8 summary{cursor:pointer;padding:9px 3px;font-weight:bold}.tools8{position:absolute;z-index:9;left:50%;bottom:88px;transform:translateX(-50%);white-space:nowrap}.e8 p{margin:8px 0}.e8 button:disabled{opacity:.65}.e8 button:disabled:hover{color:#634b32;background:#eee6d4}
-</style></head><body><div class="shell"><header class="top"><a class="brand" href="#accueil" aria-label="Accueil Terres Libres"><span class="mark"><span class="tl-icon" aria-hidden="true" style="--ix:0%;--iy:100%"></span></span>Terres Libres</a><span class="version">Version HTML · TL-08.1</span></header>
+
+#settlementMap{touch-action:none;cursor:grab}#settlementMap:active{cursor:grabbing}.e8 .game-action{width:100%;margin:3px 0}.e8 h4{margin:12px 0 4px}
+</style></head><body><div class="shell"><header class="top"><a class="brand" href="#accueil" aria-label="Accueil Terres Libres"><span class="mark"><span class="tl-icon" aria-hidden="true" style="--ix:0%;--iy:100%"></span></span>Terres Libres</a><span class="version">Version HTML · TL-08.3</span></header>
 <main id="app" style="display:contents"></main><footer class="footer"><span>Terres Libres — Simulation historique</span><button class="text-btn" data-route="credits">À propos du projet</button></footer></div>
 <script>
 const TL06 = (() => {
@@ -452,7 +454,7 @@ const TL06 = (() => {
 })();;
 </script><script>
 'use strict';
-const APP_VERSION='TL-08.1', BASE='https://iune1312.github.io/terres-libres-demo/';
+const APP_VERSION='TL-08.3', BASE='https://iune1312.github.io/terres-libres-demo/';
 const app=document.getElementById('app');
 const ROUTES=['accueil','solo','multijoueur','ateliers','options','credits','sauvegardes','nouvelle','partie','personnage'];
 const defaults={scale:'1',contrast:'normal',motion:'system'};let options={...defaults};
@@ -464,7 +466,7 @@ function prepareWorld(){if(!world)world=TL06.rasterizeWorld();return world}
 function prepareTerrain(){prepareWorld();if(!renderer)renderer=TL06.buildRenderer(world,null,off);return world}
 function pathTo(file,local=false){return (location.protocol==='file:'&&!local?BASE:'')+file}
 const latest='Terres-Libres-V10.15-TL-05.7G.html';
-const LABS=[{title:'TL-08 — Économie de production',sub:'Version antérieure de la simulation solo',file:'Terres-Libres-TL-08.html'},{title:'TL-07.6 — Interface unifiée',sub:'Version antérieure du jeu solo',file:'Terres-Libres-TL-07.6.html'},{title:'TL-04.22B — Ateliers de transformation',sub:'Catalogue architectural et rendu des ateliers',file:'Terres-Libres-TL-04.22B.html'},{title:'TL-00.1 — Version intégrée',sub:'Version principale de test : carte, interface et ateliers compilés',file:'Terres-Libres-TL-00.1.html'},{title:'TL-05.7G — Relations',sub:'Interface de gestion, relations et diplomatie',file:latest},{title:'TL-05.7F — Société',sub:'Population, statuts et institutions',file:'Terres-Libres-V10.15-TL-05.7F.html'},{title:'TL-05.7E — Économie',sub:'Activités, stocks et économie',file:'Terres-Libres-V10.15-TL-05.7E.html'},{title:'TL-05.7D — Organisations',sub:'Organisations et institutions',file:'Terres-Libres-V10.15-TL-05.7D.html'},{title:'TL-05.7C — Personnages',sub:'Fiches des personnages',file:'Terres-Libres-V10.15-TL-05.7C.html'},{title:'TL-05.7B — Territoire',sub:'Administration territoriale',file:'Terres-Libres-V10.15-TL-05.7B.html'},{title:'TL-05.7A — Accueil en jeu',sub:'Tableau de bord',file:'Terres-Libres-V10.15-TL-05.7A.html'},{title:'TL-05.6',sub:'Version antérieure de l’interface',file:'Terres-Libres-V10.15-TL-05.6.html'},{title:'TL-05.5',sub:'Barres et navigation',file:'Terres-Libres-V10.15-TL-05.5.html'},{title:'TL-05.3',sub:'Prototype de l’interface',file:'Terres-Libres-V10.15-TL-05.3.html'}];
+const LABS=[{title:'TL-08.2 — Logistique et postes de travail',sub:'Version économique antérieure',file:'Terres-Libres-TL-08.2.html'},{title:'TL-08.1 — Première économie unifiée',sub:'Version antérieure de la simulation solo',file:'Terres-Libres-TL-08.1.html'},{title:'TL-08 — Économie de production',sub:'Version antérieure de la simulation solo',file:'Terres-Libres-TL-08.html'},{title:'TL-07.6 — Interface unifiée',sub:'Version antérieure du jeu solo',file:'Terres-Libres-TL-07.6.html'},{title:'TL-04.22B — Ateliers de transformation',sub:'Catalogue architectural et rendu des ateliers',file:'Terres-Libres-TL-04.22B.html'},{title:'TL-00.1 — Version intégrée',sub:'Version principale de test : carte, interface et ateliers compilés',file:'Terres-Libres-TL-00.1.html'},{title:'TL-05.7G — Relations',sub:'Interface de gestion, relations et diplomatie',file:latest},{title:'TL-05.7F — Société',sub:'Population, statuts et institutions',file:'Terres-Libres-V10.15-TL-05.7F.html'},{title:'TL-05.7E — Économie',sub:'Activités, stocks et économie',file:'Terres-Libres-V10.15-TL-05.7E.html'},{title:'TL-05.7D — Organisations',sub:'Organisations et institutions',file:'Terres-Libres-V10.15-TL-05.7D.html'},{title:'TL-05.7C — Personnages',sub:'Fiches des personnages',file:'Terres-Libres-V10.15-TL-05.7C.html'},{title:'TL-05.7B — Territoire',sub:'Administration territoriale',file:'Terres-Libres-V10.15-TL-05.7B.html'},{title:'TL-05.7A — Accueil en jeu',sub:'Tableau de bord',file:'Terres-Libres-V10.15-TL-05.7A.html'},{title:'TL-05.6',sub:'Version antérieure de l’interface',file:'Terres-Libres-V10.15-TL-05.6.html'},{title:'TL-05.5',sub:'Barres et navigation',file:'Terres-Libres-V10.15-TL-05.5.html'},{title:'TL-05.3',sub:'Prototype de l’interface',file:'Terres-Libres-V10.15-TL-05.3.html'}];
 const extraLabs=[{title:'TL-06.2B — Continent expérimental',sub:'Architecture, métiers et communautés de test',file:'Terres-Libres-TL-06.2B.html',published:true,local:true},{title:'TL-04.16 — Urbanisme et habitat',sub:'Routes, parcelles, maisons et cours',file:'Terres-Libres-TL-04.16-Laboratoire.html',published:true,local:true},{title:'TL-03.10 — Cartographie',sub:'Dernière version cartographique de TL-03',file:'Terres-Libres-V10.15-TL-03.10.html',published:true,local:true}];
 const go=(route)=>{location.hash=route};
 const nav=(route,label,cls='')=>`<button class="${cls}" data-route="${route}">${label}</button>`;
@@ -922,7 +924,7 @@ function pavage(g){
 }
 
 /* TL-04 — logic independent of rendering. Units: 160 per 25 m parcel. */
-const P=160,W=14,H=11;
+const P=160;let W=14,H=11,originX04=0,originY04=0;
 const DIRS=[[0,-1,'N'],[1,-1,'NE'],[1,0,'E'],[1,1,'SE'],[0,1,'S'],[-1,1,'SO'],[-1,0,'O'],[-1,-1,'NO']];
 const FAMILY={rural:'Rurale',populaire:'Populaire',artisan:'Artisanale',bourgeois:'Bourgeoise',noble:'Hôtel particulier',tour:'Maison-tour'};
 const ACTIVITIES={none:'Aucune',boulangerie:'Boulangerie',draperie:'Draperie',taverne:'Taverne',apothicaire:'Apothicairerie',forge:'Forge',menuiserie:'Menuiserie',entrepot:'Entrepôt'};
@@ -954,7 +956,7 @@ const neighbor=(s,x,y,d)=>at(s,x+DIRS[d][0],y+DIRS[d][1]);
 const isDiag=d=>d%2===1;
 function possible(s,x,y,d){
  const a=at(s,x,y),[dx,dy]=DIRS[d],b=at(s,x+dx,y+dy);
- if(!isRoad(a)||!(isRoad(b)||(!isDiag(d)&&isPlace(b))))return false;
+ if(!isRoad(a)||!(isRoad(b)||(!isDiag(d)&&(isPlace(b)||b?.kind==='camp'))))return false;
  if(isDiag(d)&&(!isFree(at(s,x+dx,y))||!isFree(at(s,x,y+dy))))return false;
  return true;
 }
@@ -1153,7 +1155,7 @@ function parcelSurface(s,x,y){
    let nearSquare=[0,2,4,6].some(d=>{let n=neighbor(s,x,y,d);return isPlace(n)&&ownPlaceCover(s,x+DIRS[d][0],y+DIRS[d][1])==='paved';});
    if(nearSquare||adjacent.some(n=>isRoad(n)&&ownRoadCover(n)==='paved')&&(c.level>=5||adjacent.length>=3)){material='paved';reason='Raccord avec une place ou une voie pavée.';}
   }
-  if(material==='paved'&&roadUrbanContext(s,x,y))coverage='parcel';
+  if(material==='paved'&&hasFrontages(c))coverage='parcel';
   access=material;
  }else if(isPlace(c)){material=ownPlaceCover(s,x,y);reason='Place : traitement adapté à la desserte, sans pavage automatique en milieu rural.';access=material;}
  else if(c.kind==='field'||c.kind==='agri'&&CULTIVATED_TYPES.has(c.type)){
@@ -1168,7 +1170,7 @@ function parcelSurface(s,x,y){
   else{material=h.level>=6?'gravel':'earth';reason='Cour urbaine : sol stabilisé selon le contexte.';}
   access=material==='paved'?'paved':material==='gravel'?'gravel':'earth';
  }
- if(policy!=='auto'){material=policy;reason='Revêtement choisi manuellement.';access=['paved','gravel'].includes(material)?material:'earth';if(isRoad(c))coverage=material==='paved'&&roadUrbanContext(s,x,y)?'parcel':'carriageway';}
+ if(policy!=='auto'){material=policy;reason='Revêtement choisi manuellement.';access=['paved','gravel'].includes(material)?material:'earth';if(isRoad(c))coverage=material==='paved'&&hasFrontages(c)?'parcel':'carriageway';}
  return {policy,material,coverage,access,reason,permeability:material==='paved'?'reduced':material==='earth'||material==='gravel'?'intermediate':'high'};
 }
 function mineralRoad(s,x,y){const c=at(s,x,y);return isRoad(c)&&parcelSurface(s,x,y).material==='paved';}
@@ -1253,7 +1255,7 @@ function roadFrontageLayout(s,x,y){
      let pp=nearMin?edge:P-edge,cc=nearMin?pp-depth/2:pp+depth/2;
      let q={cx:X+(horizontal?seg.mid:cc),cy:Y+(horizontal?cc:seg.mid),w,d:depth,axis:horizontal?0:90,dir,front:'route-integrated',
        floors:fp.floors,level:h.level,
-       seed:((x+1)*73856093^(y+1)*19349663^(side+1)*83492791^(Math.round(seg.mid)*197))>>>0,main:true,activity:h.activity,arcade:h.level>=5&&h.modules.includes('arcade'),family:h.family,sideRoad:side,stall:h.modules.includes('stall')};
+       seed:((x+originX04+1)*73856093^(y+originY04+1)*19349663^(side+1)*83492791^(Math.round(seg.mid)*197))>>>0,main:true,activity:h.activity,arcade:h.level>=5&&h.modules.includes('arcade'),family:h.family,sideRoad:side,stall:h.modules.includes('stall')};
      let b=rectFor(q);if(b.l<X+.2||b.r>X+P-.2||b.t<Y+.2||b.b>Y+P-.2||all.some(z=>overlapsRect(rectFor(z),b))||!rectRoadClear(paths,b,2))continue;
      // A frontage must actually be beside the carriageway, not a detached house.
      let px=horizontal?q.cx:X+pp,py=horizontal?Y+pp:q.cy;
@@ -1341,7 +1343,7 @@ function stats(s){let a={roads:0,homes:0,places:0,units:0,persons:0,shops:0,arca
 const roadColor=['#a39166','#b19c71','#b7a37d','#b9ac8e','#c3b297','#bdb19a','#bcb09d','#c4b8a2','#c9bea9','#d8cbb1'];
 const stoneColors=['#9c8b70','#b9ac91','#a99e87','#d3c3a5'];
 const sceneName={manufactures:'Les ateliers du Val',industrie:'Les carrières et manufactures du Val',filiere:'Le Val des moulins et des pressoirs',campagne: 'Les fermes du Val',village:'Le village des Rives',bastide:'La bastide de la Place',organique:'Le quartier du Moulin',metiers:'La bastide des métiers'};
-const seedAt=(x,y,n=0)=>((Math.imul(x+3,73856093)^Math.imul(y+7,19349663)^Math.imul(n+1,83492791))>>>0);
+const seedAt=(x,y,n=0)=>((Math.imul(x+originX04+3,73856093)^Math.imul(y+originY04+7,19349663)^Math.imul(n+1,83492791))>>>0);
 function fillBox(g,x,y,w,h,fill,outline=null){g.fillStyle=fill;g.fillRect(x,y,w,h);if(outline){g.strokeStyle=outline;g.lineWidth=1.2;g.strokeRect(x+.6,y+.6,w-1.2,h-1.2)}}
 function paintPath(g,pts,style,extra=0){
  g.strokeStyle=style;g.lineCap='round';g.lineJoin='round';
@@ -1497,9 +1499,9 @@ function groundWear(g,x,y,rx,ry,seed,strength=.75){
  let grad=g.createRadialGradient(x,y,0,x,y,Math.max(rx,ry));grad.addColorStop(0,'rgba(151,115,75,'+strength+')');grad.addColorStop(.54,'rgba(151,115,75,'+(strength*.6)+')');grad.addColorStop(1,'rgba(151,115,75,0)');g.fillStyle=grad;g.fillRect(x-rx-1,y-ry-1,2*rx+2,2*ry+2);
  for(let j=0;j<40;j++){let px=x+(r()-.5)*rx*2,py=y+(r()-.5)*ry*2;g.fillStyle=j%2?'#67533530':'#d6bc8b33';g.fillRect(px,py,1+r()*1.4,.8+r());}g.restore();
 }
-function drawGround(g,s,courts=makeUrbanCourts(s)){
+function drawGround(g,s,courts=makeUrbanCourts(s),transparent=false){
  const grass=groundFill(g,'grass'),soil=groundFill(g,'earth'),court=groundFill(g,'gravel'),stone=groundFill(g,'paved');
- fillBox(g,0,0,W*P,H*P,grass);g.fillStyle='#6f906d40';g.fillRect(0,0,W*P,H*P);
+ if(!transparent){fillBox(g,0,0,W*P,H*P,grass);g.fillStyle='#6f906d40';g.fillRect(0,0,W*P,H*P)}
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
   let c=at(s,x,y),X=x*P,Y=y*P,seed=seedAt(x,y),r=rng(seed),surface=parcelSurface(s,x,y);
   if(c.kind==='agri'){if(typeof isIndustrial==='function'&&isIndustrial(c))industryLandscape(g,s,x,y,c);else ruralPlot(g,s,x,y,c);}
@@ -1548,8 +1550,8 @@ function worldObjectOrder(objects){
  return objects.map((o,i)=>({o,i})).sort((a,b)=>Number(!!b.o.ground)-Number(!!a.o.ground)||a.o.z-b.o.z||(a.o.priority||0)-(b.o.priority||0)||a.i-b.i).map(e=>e.o);
 }
 function paintWorldObjects(objects){for(const o of worldObjectOrder(objects))o.draw();}
-function drawMap(g,s,{grid=false,selection=null,labels=false,trees=true,fabricOverlay=false,fabricNet=null}={}){
- g.save();const net=fabricNet||fabricNetworks(s),courts=makeUrbanCourts(s,net),region=sceneRegion(s);net.courts=courts;drawGround(g,s,courts);drawFabricAprons(g,net,s);
+function drawMap(g,s,{grid=false,selection=null,labels=false,trees=true,fabricOverlay=false,fabricNet=null,transparent=false}={}){
+ g.save();const net=fabricNet||fabricNetworks(s),courts=makeUrbanCourts(s,net),region=sceneRegion(s);net.courts=courts;drawGround(g,s,courts,transparent);drawFabricAprons(g,net,s);
  const reserved=diagonalReservations(s),objects=[];
  const seenPlaces=new Set();for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(isPlace(at(s,x,y))&&!seenPlaces.has(idx(x,y))){
   let q=[idx(x,y)],group=[];seenPlaces.add(q[0]);while(q.length){let i=q.shift(),[a,b]=cellXY(i);group.push([a,b]);for(let d of [0,2,4,6]){let [u,v]=DIRS[d],j=idx(a+u,b+v);if(isPlace(at(s,a+u,b+v))&&!seenPlaces.has(j)){seenPlaces.add(j);q.push(j)}}}
@@ -1579,7 +1581,7 @@ function drawMap(g,s,{grid=false,selection=null,labels=false,trees=true,fabricOv
    }
 
   }else if(isFree(c)&&!reserved.has(idx(x,y))&&typeof depositAt==='function'&&depositAt(s,x,y)){industryNatural(g,s,x,y,region,objects);
-  }else if(trees&&isFree(c)&&!reserved.has(idx(x,y))){
+  }else if(trees&&!transparent&&isFree(c)&&!reserved.has(idx(x,y))){
    let adjacent=DIRS.some((_,d)=>isRoad(neighbor(s,x,y,d))||isHome(neighbor(s,x,y,d))||isPlace(neighbor(s,x,y,d)));
    let count=(s.id==='bastide'||s.id==='metiers')?(adjacent?(r()<.32?1:0):(r()<.55?2:0)):(adjacent?(r()<.19?1:0):(r()<.65?2+Math.floor(r()*3):0));
    let placed=[];for(let j=0;j<count;j++){let xx=x*P+23+r()*(P-46),yy=y*P+26+r()*(P-52),size=29+r()*30;if(placed.some(q=>Math.hypot(q[0]-xx,q[1]-yy)<25))continue;placed.push([xx,yy]);let variant=region==='hanse'?(r()<.55?0:r()<.5?3:1):region==='midi'?(r()<.35?3:r()<.5?1:4):r()<.15?0:r()<.25?2:r()<.5?4:1;objects.push({z:yy,draw:()=>drawTree(g,xx,yy,size,variant,seed+j)});}
@@ -4754,17 +4756,29 @@ function finishLandscape(g,s,x,y,c){
 }
 
 const cache8=new Map()
-function image(type,variant,level,season,herd=0,age=2,dir=4){
+function image(type,variant,level,season,herd=0,age=2,dir=4,region="midi"){
  let key=[...arguments].join('/')
  if(cache8.has(key))return cache8.get(key)
  let cv=document.createElement('canvas');cv.width=400;cv.height=432;let g=cv.getContext('2d');g.scale(2,2);g.translate(20-5*P,36-5*P)
- let c={kind:'agri',type,variant,level,dir,herd,age,landOwner:'commun'},s={cells:Array.from({length:W*H},()=>({kind:'free'})),rural:{season},region:'midi'}
+ let c={kind:'agri',type,variant,level,dir,herd,age,landOwner:'commun'},s={cells:Array.from({length:W*H},()=>({kind:'free'})),rural:{season},region}
  s.cells[idx(5,5)]=c
  if(isIndustrial(c))industryLandscape(g,s,5,5,c);else ruralPlot(g,s,5,5,c)
- paintWorldObjects(ruralObjects(g,s,5,5,c,'midi',true))
+ paintWorldObjects(ruralObjects(g,s,5,5,c,region,true))
  if(cache8.size>80)cache8.clear();cache8.set(key,cv);return cv
 }
-return {groundFill,drawTree,groundWear,drawBuilding,image,RURAL,RRES,PROCESS_RECIPES,ruralMaxLevel,rgroup}
+// Renders only the district requested by the game. No simulation writes.
+function drawDistrict(g,cells,w,h,origin,region,season,deposits={}){
+ const previous=[W,H,originX04,originY04];W=w;H=h;originX04=origin.x;originY04=origin.y;
+ try{
+  const state={id:'solo',cells,disabled:new Set(),alleys:new Set(),fabricLinks:new Set(),region,rural:{season},deposits};
+  return drawMap(g,state,{transparent:true,trees:true})
+ }finally{[W,H,originX04,originY04]=previous}
+}
+function validateDistrict04(cells,w,h,origin,x,y){
+ const previous=[W,H,originX04,originY04];W=w;H=h;originX04=origin.x;originY04=origin.y;
+ try{return frontagesFitLocal({cells,disabled:new Set(),alleys:new Set()},x-origin.x,y-origin.y)}finally{[W,H,originX04,originY04]=previous}
+}
+return {groundFill,drawTree,groundWear,drawBuilding,image,drawDistrict,validateDistrict04,RURAL,RRES,PROCESS_RECIPES,ruralMaxLevel,rgroup}
 
 })();
 const rural8=A8.RURAL, entries=Object.entries, keys=Object.keys, sum8=a=>a.reduce((x,y)=>x+y,0), alias8={champ:'agri.field',bois:'land.wood',pierre:'prod.quarry',grenier:'store.granary'}, kind8=p=>alias8[p.type]||p.type
@@ -4781,13 +4795,125 @@ const bool8=(v,msg)=>{check8(typeof v==='boolean',msg);return v};
 const validResource8=r=>typeof r==='string'&&/^[a-zA-Z_]{1,32}$/.test(r)&&!Object.hasOwn(Object.prototype,r)&&r!=='__proto__';
 function site8(p){
  let t=kind8(p),d=rural8[t],k=p.parcelId
- if(!d)return {type:p.type,parcelId:k,lastWorked:p.lastWorked}
+ if(!d)return validUrban04(p,{type:p.type,parcelId:k,lastWorked:p.lastWorked})
  let level=int8(p.level??1,1,Math.min(3,A8.ruralMaxLevel(t)),'Stade inconnu'),v=p.v??(t==='prod.mine'?rock8(k):keys(d.variants)[0])
  check8(typeof v==='string'&&Object.hasOwn(d.variants,v),'Variante inconnue')
  const herd=int8(p.herd??0,0,(animals8[v]||0)*level,'Cheptel invalide')
  const a={type:p.type,parcelId:k,lastWorked:p.lastWorked, v,level,soil:int8(p.soil??fertility8(k),0,100,'Fertilité invalide'),age:int8(p.age??0,0,120001,'Âge de parcelle invalide'),herd,dir:int8(p.dir??4,0,7,'Orientation inconnue'),left:int8(p.left??(t==='land.wood'?32+geo.inspect(k).woodlandPct:120),0,1000000000,'Réserve locale invalide'),status:text8(p.status??'En attente',256,'État d’installation invalide'),crew:int8(p.crew??0,0,320,'Équipe invalide')}
- for(const flag of ['sown','irrigated','stop','first'])if(p[flag]!==undefined)a[flag]=bool8(p[flag],'Option de parcelle invalide')
+ for(const flag of ['sown','irrigated','stop','first','dedicated'])if(p[flag]!==undefined)a[flag]=bool8(p[flag],'Option de parcelle invalide')
  return a
+}
+
+// Canonical TL04 parcel configuration. Geometry/capacity remain separate.
+const URBAN04 = Object.freeze({
+  levels:['Sentier de terre','Chemin entretenu','Terre compactée','Empierrement','Chaussée aménagée','Pavage partiel','Rue pavée','Pavés et caniveaux','Bordures aménagées','Voirie monumentale'],
+  families:{rural:'Rurale',populaire:'Populaire',artisan:'Artisanale',bourgeois:'Bourgeoise',noble:'Hôtel particulier',tour:'Maison-tour'},
+  widths:{narrow:'3 m',normal:'5,5 m',wide:'9 m'},
+  surfaces:{auto:'Automatique',earth:'Terre battue',gravel:'Empierrement',paved:'Pavage'},
+  cultureStyles:{ald:'midi',vas:'atlantique',ner:'champagne',ord:'hanse'},
+  limit:2048
+});
+const lev04=p=>p.urbanLevel??1;
+const family04=p=>p.family04??'rural';
+const width04=p=>p.width04??'narrow';
+const surface04=p=>p.surface04??'auto';
+const module04=p=>p.modules04??[];
+const isUrban04=p=>!!p&&['maison','chemin','place'].includes(p.type);
+function validUrban04(p,out){
+  // Optional fields preserve exact legacy parcel identity until the first upgrade.
+  if(!isUrban04(p))return out;
+  if(p.urbanLevel!==undefined)out.urbanLevel=int8(p.urbanLevel,1,p.type==='place'?1:10,'Niveau de construction invalide');
+  if(p.type==='maison'){
+    if(p.family04!==undefined){check8(Object.hasOwn(URBAN04.families,p.family04),'Famille architecturale inconnue');check8(p.family04==='rural'||lev04(p)>=3,'Habitat urbain à partir du niveau 3');out.family04=p.family04}
+    if(p.street04!==undefined){out.street04=int8(p.street04,0,TL06.N*TL06.N-1,'Voie riveraine invalide')}
+    if(p.modules04!==undefined){check8(Array.isArray(p.modules04)&&p.modules04.every(x=>['annex','arcade'].includes(x))&&new Set(p.modules04).size===p.modules04.length,'Module architectural inconnu');out.modules04=[...p.modules04]}
+  }else if(p.type==='chemin'&&p.width04!==undefined){check8(Object.hasOwn(URBAN04.widths,p.width04),'Largeur inconnue');out.width04=p.width04}
+  if(p.surface04!==undefined){check8(Object.hasOwn(URBAN04.surfaces,p.surface04),'Revêtement inconnu');out.surface04=p.surface04}
+  return out
+}
+function neighbors04(k,diagonal=false){
+  const n=TL06.N,x=k%n,y=Math.floor(k/n),d=diagonal?[[1,-1],[1,1],[-1,1],[-1,-1]]:[[0,-1],[1,0],[0,1],[-1,0]];
+  return d.map(([a,b])=>[x+a,y+b]).filter(([a,b])=>TL06.inside(a,b)).map(([a,b])=>TL06.idx(a,b))
+}
+function corner04(a,b){const x=a%TL06.N,y=Math.floor(a/TL06.N),u=b%TL06.N,v=Math.floor(b/TL06.N);return [TL06.idx(x,v),TL06.idx(u,y)]}
+function diagonal04(g,a,b,map){
+  return map.get(a)?.type==='chemin'&&map.get(b)?.type==='chemin'&&neighbors04(a,true).includes(b)&&corner04(a,b).every(k=>!map.has(k)&&!g.inspect(k)?.water)
+}
+function links04(g,k,map){
+  return [...neighbors04(k).filter(n=>map.get(n)?.type==='chemin'||map.get(n)?.type==='place'),...(map.get(k)?.type==='chemin'?neighbors04(k,true).filter(n=>diagonal04(g,k,n,map)):[])]
+}
+function occupied04(s){return new Map([[s.parcelId,{type:'camp'}],...s.hamlet.plots.map(p=>[p.parcelId,p])])}
+function reserved04(g,k,map){
+  if(map.has(k))return false;
+  const n=neighbors04(k).filter(x=>map.get(x)?.type==='chemin');
+  return n.some(a=>n.some(b=>diagonal04(g,a,b,map)&&corner04(a,b).includes(k)))
+}
+function joined04(g,k,type,map){
+  if(neighbors04(k).some(n=>map.has(n)))return true;
+  if(type!=='chemin')return false;
+  const copy=new Map(map);copy.set(k,{type});
+  return neighbors04(k,true).some(n=>diagonal04(g,k,n,copy))
+}
+function connected04(g,origin,map){
+  const q=[origin],seen=new Set(q);
+  for(let i=0;i<q.length;i++){
+    const k=q[i],next=[...neighbors04(k).filter(n=>map.has(n)),...neighbors04(k,true).filter(n=>diagonal04(g,k,n,map))];
+    for(const n of next)if(!seen.has(n)){seen.add(n);q.push(n)}
+  }
+  return seen.size===map.size
+}
+function arcade04(p,map){return family04(p)!=='rural'&&(p.street04===undefined||lev04(p)>=5)&&neighbors04(p.parcelId).some(n=>map.get(n)?.type==='place'||map.get(n)?.type==='chemin'&&lev04(p)>=5)}
+function cost04(p,op,value){
+  if(op==='upgrade')return p.type==='chemin'?{wood:0,stone:1+Math.ceil(lev04(p)/2),labour:1}:{wood:4+lev04(p),stone:2+Math.floor(lev04(p)/2),labour:2};
+  if(op==='frontage')return {wood:3,stone:2,labour:1};
+  if(op==='family')return {wood:3,stone:2,labour:1};
+  if(op==='width')return {wood:0,stone:value==='wide'?4:2,labour:1};
+  if(op==='surface')return {wood:0,stone:value==='paved'?4:value==='gravel'?2:0,labour:1};
+  if(op==='module')return {wood:3,stone:1,labour:1};
+  throw Error('Travaux inconnus')
+}
+function order04(s,a){
+  const h=s.hamlet,p=h.plots.find(p=>p.parcelId===a.k),map=occupied04(s);
+  check8(isUrban04(p),'Parcelle urbaine inconnue');
+  if(a.op==='upgrade'){check8(p.type!=='place'&&lev04(p)<10,'Niveau maximal');p.urbanLevel=lev04(p)+1}
+  else if(a.op==='frontage'){check8(p.type==='maison'&&lev04(p)>=3,'Habitat de niveau 3 minimum');if(a.value===null){check8(p.street04!==undefined,'Maison non intégrée à la voie');delete p.street04}else{check8(Number.isInteger(a.value)&&neighbors04(p.parcelId).includes(a.value)&&map.get(a.value)?.type==='chemin'&&p.street04!==a.value,'Voie riveraine indisponible');p.street04=a.value}}
+  else if(a.op==='family'){check8(p.type==='maison'&&Object.hasOwn(URBAN04.families,a.value)&&lev04(p)>=3&&family04(p)!==a.value,'Architecture indisponible');p.family04=a.value;if(!arcade04(p,map))p.modules04=module04(p).filter(x=>x!=='arcade')}
+  else if(a.op==='width'){check8(p.type==='chemin'&&Object.hasOwn(URBAN04.widths,a.value)&&width04(p)!==a.value,'Largeur indisponible');p.width04=a.value}
+  else if(a.op==='surface'){check8(Object.hasOwn(URBAN04.surfaces,a.value)&&surface04(p)!==a.value,'Revêtement indisponible');p.surface04=a.value}
+  else if(a.op==='module'){check8(p.type==='maison'&&['annex','arcade'].includes(a.value),'Module inconnu');const has=module04(p).includes(a.value);check8(has||a.value!=='arcade'||arcade04(p,map),'Une arcade nécessite une maison urbaine donnant sur une place ou une rue au niveau 5');p.modules04=has?module04(p).filter(x=>x!==a.value):[...module04(p),a.value]}
+  else throw Error('Travaux inconnus');
+  // Price based on pre-upgrade stage; changes occur on a normalized copy.
+  const prior=a.op==='upgrade'?{...p,urbanLevel:p.urbanLevel-1}:p,cost=cost04(prior,a.op,a.value);
+  check8(h.stock.wood>=cost.wood&&h.stock.stone>=cost.stone,'Matériaux insuffisants');
+  check8(TLGAME.remaining(h)>=cost.labour,'Travail insuffisant ce mois-ci');
+  h.stock.wood-=cost.wood;h.stock.stone-=cost.stone;h.labourUsed+=cost.labour;
+}
+function roadNetwork04(s){
+  const map=occupied04(s),seen=new Set(),q=neighbors04(s.parcelId).filter(k=>map.get(k)?.type==='chemin');
+  for(const k of q)seen.add(k);
+  for(let i=0;i<q.length;i++)for(const n of links04(geo,q[i],map))if(!seen.has(n)){seen.add(n);q.push(n)}
+  return seen
+}
+function transport04(s,k,network){
+  return Number.isInteger(k)&&[k,...neighbors04(k)].some(n=>network.has(n)&&s.hamlet.plots.some(p=>p.parcelId===n&&p.type==='chemin'&&lev04(p)>=4))?2:1
+}
+function detail04(s,p){
+  const map=occupied04(s),n=lev04(p),buttons=(op,choices,current)=>Object.entries(choices).filter(([v])=>v!==current).map(([v,label])=>btn(op,label,v)).join('');
+  const btn=(op,label,value)=>{const a={type:'urban04',op,k:p.parcelId,value},cost=cost04(p,op,value),detail=[cost.wood?cost.wood+' bois':'',cost.stone?cost.stone+' pierre':'',cost.labour+' travail'].filter(Boolean).join(' · ');
+    return gameActionButton(geo,s,a,label,detail)};
+  let body='<p>'+ (p.type==='maison'?n+' / 10 · '+URBAN04.families[family04(p)]+' · '+(n*4)+' places':p.type==='chemin'?URBAN04.levels[n-1]+' · niveau '+n+' / 10 · '+URBAN04.widths[width04(p)]+' · '+links04(geo,p.parcelId,map).length+' raccord(s)':'Place publique · 625 m²')+'</p>';
+  if(p.type!=='place'&&n<10)body+=btn('upgrade',p.type==='chemin'?'Améliorer : '+URBAN04.levels[n]:'Agrandir au niveau '+(n+1));
+  if(p.type==='chemin')body+='<h4>Largeur de la voie</h4>'+buttons('width',URBAN04.widths,width04(p));
+  if(p.type==='maison'){
+    if(n>=3)body+='<h4>Architecture</h4>'+buttons('family',URBAN04.families,family04(p));
+    else body+='<p>À partir du niveau 3, les maisons urbaines disposent de façades mitoyennes lorsqu’elles bordent la même voie.</p>';
+    if(n>=3){body+='<h4>Façade sur rue</h4>';if(p.street04!==undefined)body+='<p>Le logement occupe le bord de la voie ; cette parcelle devient sa cour arrière. Capacité inchangée.</p>'+btn('frontage','Replacer la maison sur sa parcelle',null);else for(const k of neighbors04(p.parcelId).filter(k=>map.get(k)?.type==='chemin'))body+=btn('frontage','Intégrer la façade à la voie '+TLGAME.coords(k).x+', '+TLGAME.coords(k).y,k)}
+    body+='<h4>Modules</h4>'+btn('module',module04(p).includes('annex')?'Retirer l’annexe':'Ajouter une annexe','annex');
+    if(arcade04(p,map)||module04(p).includes('arcade'))body+=btn('module',module04(p).includes('arcade')?'Retirer les arcades':'Ajouter des arcades','arcade');
+    body+='<p>Architecture et annexes ne créent pas d’activité productive fictive ; les ateliers de production restent des constructions distinctes.</p>';
+  }
+  body+='<h4>Revêtement</h4>'+buttons('surface',URBAN04.surfaces,surface04(p));
+  return box8(p.type==='maison'?'Habitat et densité':p.type==='chemin'?'Voirie':'Place publique',body)
 }
 
 const crewNames=['Culture','Élevage','Extraction','Transformation','Convoi']
@@ -4809,9 +4935,9 @@ function norm8(h,e,k){
  let v=e?structuredClone(e):init8(k)
  check8(v&&typeof v==='object'&&v.stock&&typeof v.stock==='object'&&!Array.isArray(v.stock),'Économie illisible')
  const amount=(x,msg='Quantité invalide')=>int8(x,0,1000000000,msg)
- check8(Array.isArray(v.teams)&&v.teams.length===5&&Array.isArray(v.neighbors)&&v.neighbors.length===3&&Array.isArray(v.cargo)&&v.cargo.length<=20000&&Array.isArray(v.past)&&v.past.length<=24&&Array.isArray(v.logs)&&v.logs.length<=48&&Array.isArray(v.survey)&&v.survey.length<=169,'Économie illisible')
+ check8(Array.isArray(v.teams)&&v.teams.length===5&&Array.isArray(v.neighbors)&&v.neighbors.length===3&&Array.isArray(v.cargo)&&v.cargo.length<=20000&&Array.isArray(v.past)&&v.past.length<=24&&Array.isArray(v.logs)&&v.logs.length<=48&&Array.isArray(v.survey)&&v.survey.length<=URBAN04.limit*16,'Économie illisible')
  const stock={};for(const [r,n] of entries(v.stock)){check8(validResource8(r)&&!['food','wood','stone'].includes(r),'Lot invalide');stock[r]=amount(n)}
- const teams=v.teams.map((t,i)=>({name:crewNames[i],n:int8(t.n,0,320,'Effectif invalide'),xp:amount(t.xp),gear:bool8(t.gear,'Équipement invalide'),...(t.owned===undefined?{}:{owned:bool8(t.owned,'Équipement invalide')})}))
+ const teams=v.teams.map((t,i)=>({name:crewNames[i],n:int8(t.n,0,960,'Effectif invalide'),xp:amount(t.xp),gear:bool8(t.gear,'Équipement invalide'),days:int8(t.days??0,0,1000000,'Journées de travail invalides'),...(t.owned===undefined?{}:{owned:bool8(t.owned,'Équipement invalide')})}))
  const neighbors=v.neighbors.map((b,i)=>{
   check8(b&&typeof b==='object'&&!Array.isArray(b),'Hameau voisin invalide')
   const key=int8(b.k,0,geo.total-1,'Position du voisin invalide');check8(!geo.inspect(key).water,'Voisin en eau')
@@ -4828,7 +4954,7 @@ function norm8(h,e,k){
  })
  const past=v.past.map(p=>({date:text8(p.date,40,'Date du bilan invalide'),food:amount(p.food),need:amount(p.need),lost:amount(p.lost),delivered:amount(p.delivered)}))
  const logs=v.logs.map(x=>text8(x,512,'Journal économique invalide'));
- const survey=[...new Set(v.survey.map(x=>{const key=int8(x,0,geo.total-1,'Prospection invalide');check8(TLGAME.reachable(geo,k).has(key),'Prospection hors zone');return key}))];
+ const reached=TLGAME.reachable(geo,k,h.plots);const survey=[...new Set(v.survey.map(x=>{const key=int8(x,0,geo.total-1,'Prospection invalide');check8(reached.has(key),'Prospection hors zone');return key}))];
  const families={};check8(v.families===undefined||v.families&&typeof v.families==='object'&&!Array.isArray(v.families),'Réserves familiales invalides')
  for(const [id,f] of entries(v.families||{})){check8(h.households.some(x=>String(x.id)===id),'Foyer inconnu');families[id]={food:amount(f.food),cash:amount(f.cash),miss:int8(f.miss,0,8,'Repas manquants invalides')}}
  h.e={stock,teams,neighbors,cargo,past,logs,survey,families,money:amount(v.money,'Trésorerie invalide'),reserve:int8(v.reserve,0,24,'Réserve de semences invalide'),auto:bool8(v.auto,'Cuisine invalide')}
@@ -4843,10 +4969,10 @@ const cap8=h=>120+sum8(h.plots.map(p=>['agri.barn','grenier','agri.farm'].includ
 const price8={grain:1,wood:2,stone:2,food:2,sel:2,chanvre:2,colorant:3,farine:2,pain:3,wool:3,drap:9,cuir:6,pots:5,fer:6,pieces:10,wine:5,cheese:5,biere:4,cordage:6,briques:4,fish:2,cuivre:6,etain:6}
 function order8(s,a){
  let h=s.hamlet,e=h.e,p=h.plots.find(p=>p.parcelId===a.k),t=e.teams[a.i],k=a.k,free=()=>{check8(TLGAME.remaining(h)>0,'Libérez un adulte ou attendez le mois suivant');h.labourUsed++}
- const parcelOps=['turn','stop','first','upgrade','variant','herd','meat','manure','drain'];
+ const parcelOps=['turn','stop','assign','first','upgrade','variant','herd','meat','manure','drain'];
  if(parcelOps.includes(a.op))check8(p&&rural8[kind8(p)],'Installation productive inconnue');
  if(['plus','minus','gear'].includes(a.op))check8(Number.isInteger(a.i)&&a.i>=0&&a.i<e.teams.length,'Équipe inconnue');
- if(['survey','fish'].includes(a.op))check8(Number.isInteger(k)&&TLGAME.reachable(geo,s.parcelId).has(k),'Parcelle inaccessible');
+ if(['survey','fish'].includes(a.op))check8(Number.isInteger(k)&&TLGAME.reachable(geo,s.parcelId,h.plots).has(k),'Parcelle inaccessible');
  switch(a.op){
  case 'plus':check8(TLGAME.remaining(h)>0,'Aucun adulte libre');t.n++;break
  case 'minus':check8(t.n>0,'Équipe vide');t.n--;break
@@ -4856,6 +4982,7 @@ function order8(s,a){
  case 'survey':check8(!e.survey.includes(k),'Parcelle déjà prospectée');free();e.survey.push(k);break
  case 'turn':p.dir=(p.dir+2)%8;break
  case 'stop':p.stop=!p.stop;break
+ case 'assign':check8(job8(p)>=0,'Aucun poste productif');p.dedicated=!p.dedicated;break
  case 'first':p.first=!p.first;break
  case 'upgrade':check8(p.level<Math.min(3,A8.ruralMaxLevel(kind8(p))),'Stade maximal');free();put8(h,'wood',-5);put8(h,'stone',-3);p.level++;break
  case 'variant':check8(!p.herd&&!p.sown&&p.type!=='prod.mine','Terminez le cycle en cours');p.v=a.v;p.age=0;break
@@ -4880,26 +5007,27 @@ function tick8(s){
  let h=s.hamlet,e=h.e,m=h.month%12,cl=weather8(s,h.month),pop=TLGAME.population(h),before=h.stock.food
  let ox=h.plots.find(p=>p.v==='oxen'&&p.herd>=2&&!p.stop),boost=e.teams[0].gear&&ox&&get8(h,'fodder')>=2
  let budget=e.teams.map((t,i)=>t.n*(8+(i===0?boost?6:0:t.gear?4:0)+Math.min(3,Math.floor(t.xp/10))))
- let roads=h.plots.filter(p=>p.type==='chemin').length,delivered=0
+ e.teams.forEach(t=>t.days=0);let delivered=0
  e.cargo=e.cargo.filter(q=>{
  if(budget[4]<1)return true
  if(q.to<0&&q.eta<=0&&sum8(Object.values(e.stock))+q.n>cap8(h)&&!['wood','stone','food'].includes(q.r))return true
- budget[4]--;e.teams[4].xp++
- q.eta=Math.max(0,q.eta-(roads>=3?2:1));if(q.eta>0)return true
+ budget[4]--;e.teams[4].days++;e.teams[4].xp++
+ q.eta=Math.max(0,q.eta-1);if(q.eta>0)return true
  if(q.to>=0){let b=e.neighbors[q.to];b[q.r]=(b[q.r]||0)+q.n;e.money+=q.c}
  else {if(q.r==='food'&&h.stock.food+q.n>TLGAME.storage(h)||!['wood','stone','food'].includes(q.r)&&sum8(Object.values(e.stock))+q.n>cap8(h)){q.eta=0;return true}put8(h,q.r,q.n)}
  delivered++;return false})
- const ship=(p,o,d=0)=>{for(let [r,n] of entries(o))if(n>0)e.cargo.push({from:TLGAME.BUILD[p.type].name,r:r==='bois'?'wood':r==='pierre'?'stone':r,n,eta:1+d,to:-1,k:p.parcelId})}
- let plots=[...h.plots].sort((a,b)=>Number(!!b.first)-Number(!!a.first))
+ const ship=(p,o,d=0)=>{for(let [r,n] of entries(o))if(n>0)e.cargo.push({from:TLGAME.BUILD[p.type].name,r:r==='bois'?'wood':r==='pierre'?'stone':r,n,eta:route8(s,p.parcelId).months+d,to:-1,k:p.parcelId})}
+ let reserved=[0,0,0,0,0],plots=[...h.plots].sort((a,b)=>Number(!!b.dedicated)-Number(!!a.dedicated)||Number(!!b.first)-Number(!!a.first))
  for(let p of plots){
  let i=job8(p),v=p.v,t=kind8(p),q=recipe8(p),cost=q?.work||3
  if(i<0)continue
  p.age++;p.status='Repos'
  if(t==='land.wood'&&m===0)p.left=Math.min(140,p.left+8)
  if(p.stop){p.status='Suspendu';continue}
+ let pool=budget;if(p.dedicated){if(reserved[i]>=e.teams[i].n){p.status='Poste vacant';continue}const days=Math.floor(budget[i]/(e.teams[i].n-reserved[i]));reserved[i]++;budget[i]-=days;pool=[];pool[i]=days}
  if(i===0&&v==='fallow'){p.soil=Math.min(100,p.soil+2);p.status='Jachère';continue}
  if(i===0&&p.sown&&m>=8){p.sown=false;p.status='Moisson perdue';log8(h,p.status);continue}
- if(budget[i]<cost){p.status='Équipe insuffisante';continue}
+ if(pool[i]<cost){p.status='Équipe insuffisante';continue}
  let out={},input={},mult=1
  if(t==='agri.field'){
  if(!p.sown){if(m>2){p.status='Semis en mars–mai';continue}input={grain:2};if(get8(h,'grain')<2+e.reserve){p.sown=false;p.status='Semences manquantes';continue}p.sown=true;p.status='Semé'}
@@ -4930,8 +5058,8 @@ function tick8(s){
  if(missing.length){p.status='Manque · '+fmt8(Object.fromEntries(missing));continue}
  for(let [r,n] of entries(input))put8(h,r,-n)
  if(keys(out).length){ship(p,out,q?.delay||0);p.status=fmt8(out)}
- budget[i]-=cost;e.teams[i].xp++;p.lastWorked=h.month
- if(p.level>1&&q&&!q.deposit)for(let j=1;j<p.level&&budget[i]>=cost&&entries(input).every(([r,n])=>get8(h,r)>=n+(r==='grain'?e.reserve:0));j++){for(let [r,n] of entries(input))put8(h,r,-n);ship(p,out,q.delay||0);budget[i]-=cost}
+ e.teams[i].days+=cost;pool[i]-=cost;e.teams[i].xp++;p.lastWorked=h.month
+ if(p.level>1&&q&&!q.deposit)for(let j=1;j<p.level&&pool[i]>=cost&&entries(input).every(([r,n])=>get8(h,r)>=n+(r==='grain'?e.reserve:0));j++){for(let [r,n] of entries(input))put8(h,r,-n);ship(p,out,q.delay||0);e.teams[i].days+=cost;pool[i]-=cost}
  }
  if(e.auto&&get8(h,'farine')>=8&&get8(h,'combustible')>=3&&!h.plots.some(p=>p.type==='prod.bakery'&&!p.stop)&&TLGAME.remaining(h)>0){put8(h,'farine',-8);put8(h,'combustible',-3);put8(h,'pain',9);h.labourUsed++;log8(h,'Cuisson domestique · 9 pains')}
  if(e.auto)for(let r of ['fish','milk','meat','eggs','vegetables','pain','fruit','apple','cheese','butter','dryfruit','honey','legumes','orge','grain']){
@@ -4949,7 +5077,8 @@ function tick8(s){
 let tab8='Domaine',layer8='',zoom8=1,market8=0
 const button8=(label,op,data={})=>`<button data-action="${esc(JSON.stringify({type:'eco',op,...data}))}">${label}</button>`
 const link8=(tab,label=tab)=>`<button data-eco="${tab}" class="${tab===tab8?'on8':''}">${label}</button>`
-const art8=(p,m)=>A8.image(kind8(p),p.v,p.level,Math.floor(m%12/3),p.herd,Math.min(3,Math.floor(p.age/12)),p.dir)
+let region04='midi';
+const art8=(p,m)=>A8.image(kind8(p),p.v,p.level,Math.floor(m%12/3),p.herd,Math.min(3,Math.floor(p.age/12)),p.dir,region04)
 const urlCache8=new WeakMap();
 function previewURL8(p,m){const cv=art8(p,m);let url=urlCache8.get(cv);if(!url){url=cv.toDataURL('image/webp',.87);urlCache8.set(cv,url)}return url}
 const icon8=(p,m)=>`<img class="pic8" src="${previewURL8(p,m)}" alt="">`;
@@ -4965,11 +5094,11 @@ function detail8(p,h){
  (i===0?`<p>Fertilité ${Number(p.soil)} % · ${p.sown?'Semé':'Sol disponible'}</p>`+b('Fumer · 2 fumier','manure')+(p.irrigated?'Irrigué':b('Irriguer · 2 bois','drain')):'')+
  (i===1?`<p>${Number(p.herd)} / ${animals8[p.v]*p.level} bêtes</p>`+b('Acheter · 4 d','herd')+b('Abattre','meat'):'')+
  '<div style="clear:both"></div>'+(!p.sown&&!p.herd&&p.type!=='prod.mine'&&!['bois','pierre'].includes(p.type)?entries(d.variants).filter(([v])=>v!==p.v).map(([v,n])=>button8(n,'variant',{k,v})).join(''):'')+
- (i>=0?b(p.stop?'Reprendre':'Suspendre','stop')+b(p.first?'Prioritaire ✓':'Prioriser','first')+link8('Équipes'):'')+b('Pivoter','turn')+(p.level<Math.min(3,A8.ruralMaxLevel(kind8(p)))?b('Agrandir · 5 bois, 3 pierre','upgrade'):''))
+ (i>=0?b(p.stop?'Reprendre':'Suspendre','stop')+b(p.dedicated?'Libérer le poste':'Réserver un adulte','assign')+b(p.first?'Prioritaire ✓':'Prioriser','first')+link8('Équipes'):'')+b('Pivoter','turn')+(p.level<Math.min(3,A8.ruralMaxLevel(kind8(p)))?b('Agrandir · 5 bois, 3 pierre','upgrade'):''))
 }
 function shop8(s,k){
  let h=s.hamlet,html='',open=true
- for(let [cat,filter] of [['Habitat et champs',t=>!builds8[t]],['Exploitations et élevage',t=>t.startsWith('agri.')],['Transformation et industries',t=>builds8[t]&&!t.startsWith('agri.')]]){
+ for(let [cat,filter] of [['Habitat, voirie et champs',t=>!builds8[t]],['Exploitations et élevage',t=>t.startsWith('agri.')],['Transformation et industries',t=>builds8[t]&&!t.startsWith('agri.')]]){
  html+='<details '+(open?'open':'')+'><summary>'+cat+'</summary>'
  open=false
  for(let [t,d] of entries(TLGAME.BUILD).filter(([t])=>filter(t))){
@@ -4989,11 +5118,12 @@ function dashboard8(s){
  box8('Installations · '+sites.length,sites.map(p=>`<button class="buy8" data-site="${p.parcelId}">${icon8(p,m)}<b>${rural8[kind8(p)].variants[p.v]}</b><br>${esc(p.status)}<small>${p.stop?'Suspendu':crewNames[job8(p)]||'Annexe'} · ${p.parcelId%320}, ${Math.floor(p.parcelId/320)}</small></button>`).join('')||'Aucune installation')
  }else if(v==='Équipes'){
  html=box8(slots8(h)+' affectés · '+TLGAME.remaining(h)+' libres',b('Répartir selon les besoins','plan')+b('Libérer les équipes','free')+'<p>Chaque adulte affecté assure 8 journées de travail par mois au départ. Gardez des adultes libres pour les chantiers. Les affectations sont reconduites.</p>')+
- e.teams.map((t,i)=>box8(crewNames[i],row(b('−','minus',{i})+' <b>'+t.n+' adultes</b> '+b('+','plus',{i}),Number(t.xp)+' opérations')+'<p>'+sites.filter(p=>job8(p)===i&&!p.stop).map(p=>rural8[kind8(p)].variants[p.v]).join(' · ')+(i===4?e.cargo.length+' lots en attente':'')+'</p>'+b((t.gear?'Retirer · ':'Équiper · ')+['Charrue et 2 bœufs','Matériel de traite','Pics','Outillage','Charrette'][i]+(t.gear?'':' · 3 bois, 1 pierre'),'gear',{i}))).join('')
+ e.teams.map((t,i)=>box8(crewNames[i],row(b('−','minus',{i})+' <b>'+t.n+' adultes</b> '+b('+','plus',{i}),Number(t.xp)+' opérations')+'<p>'+sites.filter(p=>job8(p)===i&&p.dedicated&&!p.stop).length+' postes réservés · '+Number(t.days||0)+' journées utilisées le mois dernier</p><p>'+sites.filter(p=>job8(p)===i&&!p.stop).map(p=>rural8[kind8(p)].variants[p.v]).join(' · ')+(i===4?e.cargo.length+' lots en attente':'')+'</p>'+b((t.gear?'Retirer · ':'Équiper · ')+['Charrue et 2 bœufs','Matériel de traite','Pics','Outillage','Charrette'][i]+(t.gear?'':' · 3 bois, 1 pierre'),'gear',{i}))).join('')
  }else if(v==='Stocks'){
  html=box8('Réserves du camp',row('Vivres',h.stock.food+' / '+TLGAME.storage(h))+row('Marchandises',sum8(Object.values(e.stock))+' / '+cap8(h))+b('Semences protégées · '+Number(e.reserve),'reserve')+b(e.auto?'Cuisine automatique ✓':'Activer la cuisine','auto')+b('Fendre 2 bois → 6 combustible','fuel')+b('Puiser 40 eau','water'))+box8('Inventaire · unités de jeu',entries({...h.stock,...e.stock}).filter(([r,n])=>n).map(([r,n])=>'<details><summary>'+esc(item8(r))+' · '+n+'</summary>'+b('Jeter jusqu’à 10 unités','discard',{r})+entries(A8.PROCESS_RECIPES).flatMap(([t,vs])=>entries(vs).filter(([v,q])=>q.inputs[r]||q.outputs[r]).map(([v,q])=>'<p>'+rural8[t].variants[v]+' · '+fmt8(q.inputs)+' → '+fmt8(q.outputs)+'</p>')).join('')+'</details>').join(''))
  }else if(v==='Convois'){
- html=box8('Transport · '+e.teams[4].n+' adultes',link8('Équipes')+'<p>Les convois desservent le camp et ses voisins. Trois chemins accélèrent les livraisons. Une réserve pleine bloque le déchargement.</p>'+e.cargo.map(q=>row(esc(q.from)+' · '+Number(q.n)+' '+esc(item8(q.r)),q.to>=0?'Export':q.eta<=0?'Dépôt plein':Number(q.eta)+' mois')).join(''))
+ html=box8('Transport · '+e.teams[4].n+' adultes',link8('Équipes')+'<p>Les convois desservent le camp et ses voisins. Les trajets empruntent les parcelles aménagées, les voies rapides réduisent leur durée et une charrette augmente la capacité. Les échanges extérieurs prennent deux mois. Une réserve pleine bloque le déchargement.</p>'+e.cargo.map(q=>row(esc(q.from)+' · '+Number(q.n)+' '+esc(item8(q.r)),q.to>=0?'Export':q.eta<=0?'Dépôt plein':Number(q.eta)+' mois')).join(''))
+ html+=routePanel8(s)
  }else if(v==='Marché'){
  let known=e.neighbors.map((n,i)=>({n,i})).filter(({n})=>active8(h,n))
  if(!known.length)html=box8('Aucun comptoir ouvert','<p>Le continent commence sans autre civilisation. Les communautés voisines s’établiront progressivement ; développez vos cultures et vos réserves en attendant.</p>')
@@ -5016,15 +5146,73 @@ function tips8(s){
  return '<p>'+blocks.join('</p><p>')+'</p><button data-action=\'{"type":"season8"}\'>Avancer de 3 mois</button><details><summary>Conduire le hameau</summary><p>Un adulte libre permet de récolter sur le terrain. Libérez les équipes avant de bâtir, puis réaffectez-les avant la fin du mois. La répartition automatique privilégie les convois et les cultures.</p><p>Mars à mai · semer. Août à octobre · moissonner. Alternez les fèves et le blé ou laissez les terres en jachère. Les potagers donnent de mars à novembre.</p><p>Un moulin consomme 10 grains. Le four transforme 8 farines et 3 combustibles en 12 pains. Chaque étape attend sa livraison. La cuisine utilise les aliments disponibles en préservant les semences.</p><p>Pour accueillir un foyer, construisez une maison et ouvrez Société. Les ventes financent les salaires et le cheptel.</p></details>'
 }
 
+// Merge the TL08.2 economic branch: real weighted paths, reserved posts and
+// monthly days. Dijkstra runs once per terrain revision / dispatch batch.
+const routeCache04=new WeakMap();
+function routes04(s){
+ const cached=routeCache04.get(s);if(cached)return cached;
+ const map=occupied04(s),dist=new Map([[s.parcelId,0]]),previous=new Map(),heap=[[0,s.parcelId]];
+ const push=v=>{let i=heap.length;heap.push(v);while(i){const p=(i-1)>>1;if(heap[p][0]<=v[0])break;heap[i]=heap[p];i=p}heap[i]=v};
+ const pop=()=>{const v=heap[0],last=heap.pop();if(heap.length){let i=0;while(i*2+1<heap.length){let j=i*2+1;if(j+1<heap.length&&heap[j+1][0]<heap[j][0])j++;if(heap[j][0]>=last[0])break;heap[i]=heap[j];i=j}heap[i]=last}return v};
+ const cost=k=>{const p=map.get(k);return p.type==='chemin'?lev04(p)>=6?1:lev04(p)>=4?1.5:2:p.type==='place'?2:p.type==='camp'?0:4};
+ while(heap.length){
+  const [d,k]=pop();if(d!==dist.get(k))continue;
+  const next=[...neighbors04(k).filter(n=>map.has(n)),...neighbors04(k,true).filter(n=>diagonal04(geo,k,n,map))];
+  for(const n of next){const diagonal=neighbors04(k,true).includes(n),candidate=d+(cost(k)+cost(n))*.5*(diagonal?Math.SQRT2:1);if(candidate<(dist.get(n)??Infinity)){dist.set(n,candidate);previous.set(n,k);push([candidate,n])}}
+ }
+ const tree={dist,previous};routeCache04.set(s,tree);return tree
+}
+function route8(s,k){
+ const {dist,previous}=routes04(s),cost=dist.get(k);if(cost===undefined)return {cost:Infinity,path:[],months:0,distance:0};
+ let path=[k],distance=0;
+ while(k!==s.parcelId){const n=previous.get(k);if(n===undefined)return {cost:Infinity,path:[],months:0,distance:0};distance+=neighbors04(k,true).includes(n)?25*Math.SQRT2:25;k=n;path.push(k)}
+ return {cost,path,months:Math.max(1,Math.ceil(cost/(s.hamlet.e.teams[4].gear?14:8))),distance:Math.round(distance)}
+}
+function routePanel8(s){const active=s.hamlet.plots.filter(p=>job8(p)>=0&&!p.stop);return box8('Trajets vers le camp',active.map(p=>{const r=route8(s,p.parcelId);return '<button class="buy8" data-site="'+p.parcelId+'">'+esc(rural8[kind8(p)].variants[p.v])+' · '+r.distance+' m · '+r.months+' mois</button>'}).join('')||'Aucune installation active')}
+
+function district04(s,visible){
+ const map=occupied04(s),N=TL06.N,{sx,sy,ex,ey}=visible;
+ // A 2-parcel context halo ensures meaningful road/door/court joins and roof overhang.
+ const left=Math.max(0,sx-2),top=Math.max(0,sy-2),right=Math.min(N,ex+2),bottom=Math.min(N,ey+2),w=right-left,h=bottom-top,cells=[],deposits={};
+ for(let y=top;y<bottom;y++)for(let x=left;x<right;x++){
+   const k=TL06.idx(x,y),p=map.get(k);let c;
+   if(p?.type==='maison')c={kind:'home',level:lev04(p),family:family04(p),activity:'none',modules:module04(p),surfacePolicy:surface04(p),landOwner:'commun'};
+   else if(p?.type==='chemin')c={kind:'road',level:lev04(p),width:width04(p),template:'auto',rotation:0,mask:null,streets:[],arms:{},frontages:{},surfacePolicy:surface04(p),landOwner:'commun'};
+   else if(p?.type==='place')c={kind:'place',level:1,surfacePolicy:surface04(p),landOwner:'commun'};
+   else if(p?.v){c={kind:'agri',type:kind8(p),variant:p.v,level:p.level,dir:p.dir,herd:p.herd,age:Math.min(3,Math.floor(p.age/12)),landOwner:'commun'};if(recipe8(p)?.deposit)deposits[cells.length]={key:recipe8(p).deposit,remaining:p.left,initial:Math.max(120,p.left)}}
+   else c={kind:p?.type==='camp'?'camp':p||geo.inspect(k)?.water?'blocked':'empty'};
+   cells.push(c)
+ }
+ for(let i=0;i<cells.length;i++){
+   const x=left+i%w,y=top+Math.floor(i/w),k=TL06.idx(x,y),p=map.get(k);
+   if(p?.type!=='maison'||p.street04===undefined)continue;
+   const q=TLGAME.coords(p.street04),u=q.x-left,v=q.y-top;
+   if(u<0||v<0||u>=w||v>=h)continue;
+   const ri=v*w+u,r=cells[ri];if(r.kind!=='road')continue;
+   const side=y<q.y?0:x>q.x?2:y>q.y?4:6;
+   r.frontages[side]={...cells[i],architecturePolicy:'manual'};
+   cells[i]={kind:'yard',ownerRoad:ri,side,landOwner:'commun',rural:family04(p)==='rural'};
+ }
+ return {cells,w,h,left,top,deposits}
+}
+function validateFrontages04(s){
+ const roads=new Set(),map=occupied04(s);
+ for(const p of s.hamlet.plots)if(p.type==='maison'&&p.street04!==undefined){
+  check8(neighbors04(p.parcelId).includes(p.street04)&&map.get(p.street04)?.type==='chemin','Façade sans voie riveraine');roads.add(p.street04)
+ }
+ for(const k of roads){const {x,y}=TLGAME.coords(k),d=district04(s,{sx:x,sy:y,ex:x+1,ey:y+1});
+  check8(A8.validateDistrict04(d.cells,d.w,d.h,{x:d.left,y:d.top},x,y),'Ce tracé ne laisse plus la place aux façades existantes.')}
+}
 const TLGAME=(()=>{
- const RADIUS=6,MAX_HOUSEHOLDS=40,MAX_STOCK=100000;
+ const RADIUS=6,MAX_HOUSEHOLDS=120,MAX_STOCK=100000;
  const BUILD=Object.freeze({...builds8,
   maison:{name:'Maison',desc:'Loge quatre personnes.',wood:8,stone:3,labour:2,beds:4},
   champ:{name:'Champ',desc:'Récoltes variables selon la saison et le terrain.',wood:3,stone:0,labour:2},
   bois:{name:'Coupe de bois',desc:'Produit du bois avec une unité de travail.',wood:4,stone:0,labour:2},
   pierre:{name:'Carrière',desc:'Extrait de la pierre avec une unité de travail.',wood:3,stone:0,labour:2},
   grenier:{name:'Grenier',desc:'Augmente la capacité de stockage des vivres de 60.',wood:9,stone:4,labour:2,storage:60},
-  chemin:{name:'Chemin',desc:'Relie physiquement les parcelles construites.',wood:0,stone:1,labour:1}
+  chemin:{name:'Chemin',desc:'Voirie connectée à huit directions, améliorable sur dix niveaux.',wood:0,stone:1,labour:1},
+  place:{name:'Place publique',desc:'Relie les rues, structure le bâti et peut être pavée.',wood:2,stone:3,labour:2}
  });
  const BACKGROUNDS=Object.freeze({
   cultivateur:{name:'Agriculture',desc:'+3 vivres par récolte de champ.'},
@@ -5045,17 +5233,24 @@ const TLGAME=(()=>{
  const coords=k=>({x:k%TL06.N,y:Math.floor(k/TL06.N)});
  function adjacent(k){const {x,y}=coords(k);return [[x-1,y],[x+1,y],[x,y-1],[x,y+1]].filter(([x,y])=>TL06.inside(x,y)).map(([x,y])=>TL06.idx(x,y))}
  function within(origin,k){if(!Number.isInteger(k)||k<0||k>=TL06.N*TL06.N)return false;const a=coords(origin),b=coords(k);return Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y))<=RADIUS}
- function reachable(geo,origin){const seen=new Set(),q=[origin];for(let i=0;i<q.length;i++){const k=q[i];if(seen.has(k)||!within(origin,k)||!geo.inspect(k)||geo.inspect(k).water)continue;seen.add(k);for(const n of adjacent(k))if(!seen.has(n))q.push(n)}return seen}
+ function reachable(geo,origin,plots=[]){
+  const seen=new Set(),q=[origin];
+  for(let i=0;i<q.length;i++){const k=q[i];if(seen.has(k)||!within(origin,k)||!geo.inspect(k)||geo.inspect(k).water)continue;seen.add(k);for(const n of adjacent(k))if(!seen.has(n))q.push(n)}
+  // New occupied land extends the working frontier by two land steps.
+  const frontier=new Set([origin,...plots.map(p=>p.parcelId)]);
+  for(const k of frontier){seen.add(k);for(const n of adjacent(k)){if(geo.inspect(n)?.water)continue;seen.add(n);for(const m of adjacent(n))if(!geo.inspect(m)?.water)seen.add(m)}}
+  return seen
+ }
  function site(geo,k){assert(geo.inspect(k)&&!geo.inspect(k).water,'La fondation doit se trouver sur la terre ferme.');assert(reachable(geo,k).size>=12,'Cette parcelle est trop isolée pour créer un hameau. Choisissez un site avec au moins 12 parcelles terrestres accessibles.')}
  const population=h=>h.households.reduce((a,b)=>a+b.size,0);
- const beds=h=>8+h.plots.reduce((a,b)=>a+(BUILD[b.type]?.beds||0),0);
+ const beds=h=>8+h.plots.reduce((a,b)=>a+(b.type==="maison"?4*lev04(b):BUILD[b.type]?.beds||0),0);
  const storage=h=>80+h.plots.reduce((a,b)=>a+(BUILD[b.type]?.storage||0),0);
  const labour=h=>Math.max(2,h.households.reduce((a,b)=>a+b.adults,0)-(h.morale<35?1:0));
  const remaining=h=>labour(h)-h.labourUsed-(h.e?slots8(h):0);
  const counts=h=>Object.keys(LANG).map(id=>({id,people:h.households.filter(x=>x.cultureId===id).reduce((a,b)=>a+b.size,0)})).filter(c=>c.people).sort((a,b)=>b.people-a.people||a.id.localeCompare(b.id));
  function date(m){return MONTHS[m%12]+' · an '+(Math.floor(m/12)+1)}
  function season(m){return ['Printemps','Été','Automne','Hiver'][Math.floor((m%12)/3)]}
- function rank(h){const homes=h.plots.filter(p=>p.type==='maison').length;const farm=h.plots.some(p=>p.type==='champ');return population(h)>=20&&homes>=3&&farm&&h.plots.some(p=>p.type==='grenier')?'Village':homes>0&&farm?'Hameau':'Campement'}
+ function rank(h){const homes=h.plots.filter(p=>p.type==='maison'),farm=h.plots.some(p=>p.type==='champ'),pop=population(h),granaries=h.plots.filter(p=>p.type==='grenier').length;return pop>=60&&homes.length>=6&&granaries>=2&&farm&&h.plots.some(p=>p.type==='place')?'Bourg':pop>=20&&homes.length>=3&&farm&&granaries?'Village':homes.length>0&&farm?'Hameau':'Campement'}
  function note(h,text){h.journal.push({month:h.month,text:string(text,220)});if(h.journal.length>48)h.journal.shift()}
  function originCulture(geo,k,seed){const profile=geo.context(k);assert(profile&&profile.influences.length,'Contexte culturel absent.');let n=((TL06.hash(k,seed,871)*100)%100);for(const c of profile.influences){n-=c.weight;if(n<0)return c.id}return profile.dominantId}
  function start(geo,k,data){
@@ -5068,10 +5263,13 @@ const TLGAME=(()=>{
  function normalize(geo,s){
   assert(s?.phase==='jouable','État de jeu inconnu.');const k=s.parcelId;site(geo,k);const c=character(s.character),h=s.hamlet,profile=geo.context(k);
   assert(s.culture?.mapId===profile.mapId&&s.culture?.revision===profile.revision,'Carte culturelle incompatible.');
-  assert(h&&typeof h==='object','État du hameau absent.');const month=integer(h.month,0,120000,'Date de simulation invalide.');const available=reachable(geo,k);
-  assert(Array.isArray(h.plots)&&h.plots.length<=(RADIUS*2+1)**2-1,'Parcelles bâties invalides.');
+  assert(h&&typeof h==='object','État du hameau absent.');const month=integer(h.month,0,120000,'Date de simulation invalide.');
+  assert(Array.isArray(h.plots)&&h.plots.length<=URBAN04.limit,'Parcelles bâties invalides.');
   const used=new Set([k]),plots=[];
-  for(const p of h.plots){assert(p&&own(BUILD,p.type)&&available.has(p.parcelId)&&!used.has(p.parcelId)&&adjacent(p.parcelId).some(n=>used.has(n)),'Construction en eau, isolée ou en doublon.');used.add(p.parcelId);const lastWorked=integer(p.lastWorked,-1,month,'Travail de parcelle invalide.');assert(lastWorked===-1||rural8[kind8(p)],'Activité de parcelle incompatible.');plots.push(site8({...p,lastWorked}))}
+  for(const p of h.plots){assert(p&&own(BUILD,p.type)&&Number.isInteger(p.parcelId)&&p.parcelId>=0&&p.parcelId<geo.total&&!geo.inspect(p.parcelId)?.water&&!used.has(p.parcelId),'Construction en eau, hors carte ou en doublon.');used.add(p.parcelId);const lastWorked=integer(p.lastWorked,-1,month,'Travail de parcelle invalide.');assert(lastWorked===-1||rural8[kind8(p)],'Activité de parcelle incompatible.');plots.push(site8({...p,lastWorked}))}
+  const townMap=new Map([[k,{type:'camp'}],...plots.map(p=>[p.parcelId,p])]);
+  assert(connected04(geo,k,townMap),'Construction isolée du réseau local.');validateFrontages04({parcelId:k,hamlet:{plots}});
+  for(const p of plots)if(p.type==='maison'&&module04(p).includes('arcade'))assert(arcade04(p,townMap),'Arcades sans façade riveraine.');
   assert(Array.isArray(h.households)&&h.households.length>=2&&h.households.length<=MAX_HOUSEHOLDS,'Ménages invalides.');
   const households=h.households.map((p,i)=>{assert(p&&p.id===i+1,'Identifiant de ménage invalide.');return {id:p.id,size:integer(p.size,1,8,'Taille de ménage invalide.'),adults:integer(p.adults,1,p.size,'Nombre de travailleurs invalide.'),cultureId:culture(p.cultureId),languageId:culture(p.languageId)}});
   assert(households[0].cultureId===c.cultureId&&households[0].languageId===c.languageId,'Identité du ménage fondateur incohérente.');
@@ -5084,15 +5282,15 @@ const TLGAME=(()=>{
   assert(journal.every((j,i)=>!i||journal[i-1].month<=j.month),'Journal désordonné.');
   const hamlet={name:string(h.name),month,stock,morale,labourUsed:integer(h.labourUsed,0,labour({morale,households}),'Travail disponible invalide.'),plots,households,pending,journal};
   assert(population(hamlet)<=beds(hamlet)&&stock.food<=storage(hamlet),'Logement ou capacité du grenier dépassée.');
-  assert(!pending||(households.length<MAX_HOUSEHOLDS&&beds(hamlet)-population(hamlet)>=4),'Arrivée sans capacité de logement.');norm8(hamlet,h.e,k);
+  assert(!pending||(households.length<MAX_HOUSEHOLDS&&beds(hamlet)-population(hamlet)>=4),'Arrivée sans capacité de logement.');norm8(hamlet,h.e,k);assert(!hamlet.e.neighbors.some(n=>townMap.has(n.k)),'Une communauté voisine occupe déjà cette parcelle.');
   return {phase:'jouable',parcelId:k,character:c,hamlet,culture:{mapId:profile.mapId,revision:profile.revision}};
  }
  function price(c,type){const b=BUILD[type];assert(b,'Construction inconnue.');return {wood:b.wood,stone:b.stone,labour:Math.max(1,(['champ','agri.garden'].includes(type)?1:b.labour)-(c.background==='artisan'?1:0))}}
- function canReach(geo,s,k){return reachable(geo,s.parcelId).has(k)}
+ function canReach(geo,s,k){return reachable(geo,s.parcelId,s.hamlet.plots).has(k)}
  function canBuild(geo,s,k,type){
-  const h=s.hamlet;assert(own(BUILD,type),'Construction inconnue.');assert(k!==s.parcelId&&canReach(geo,s,k),'Parcelle hors de la zone terrestre accessible.');
+  const h=s.hamlet;assert(own(BUILD,type),'Construction inconnue.');assert(k!==s.parcelId&&Number.isInteger(k)&&k>=0&&k<geo.total&&!geo.inspect(k)?.water,'Parcelle hors carte ou en eau.');assert(h.plots.length<URBAN04.limit,'Limite de parcelles de cette édition atteinte.');assert(!h.e.neighbors.some(n=>n.k===k),'Site réservé à une communauté extérieure.');
   assert(!h.plots.some(p=>p.parcelId===k),'Cette parcelle est déjà occupée.');if(type==='prod.mine')assert(h.e.survey.includes(k),'Prospectez cette parcelle.');if(['land.wood','bois'].includes(type))assert(geo.inspect(k).woodlandPct>=5,'Boisement insuffisant.');
-  assert(adjacent(k).some(n=>n===s.parcelId||h.plots.some(p=>p.parcelId===n)),'Construisez à côté du campement ou d’une parcelle déjà aménagée.');
+  const map=occupied04(s);assert(joined04(geo,k,type,map),'Construisez à côté du campement ou d’une parcelle aménagée. Les voies peuvent aussi se joindre en diagonale dégagée.');assert(type==='chemin'||!reserved04(geo,k,map),'Dégagement réservé à une voie diagonale.');
   const cost=price(s.character,type);assert(h.stock.wood>=cost.wood&&h.stock.stone>=cost.stone,'Matériaux insuffisants.');assert(remaining(h)>=cost.labour,'Travail insuffisant ce mois-ci.');return cost
  }
  function gatherYield(geo,s,k,res){assert(own(GATHER,res),'Ressource inconnue.');assert(canReach(geo,s,k),'Parcelle inaccessible.');assert(!s.hamlet.plots.some(p=>p.parcelId===k),'Utilisez l’activité du bâtiment ou une parcelle libre.');const p=geo.inspect(k),cold=season(s.hamlet.month)==='Hiver';return res==='food'?Math.max(2,Math.round((cold?3:5)+(p.woodlandPct/100)*2+(p.riverBank||p.coast?1:0)))+(s.character.background==='eclaireur'?2:0):res==='wood'?Math.max(2,2+Math.floor(p.woodlandPct/18)):Math.max(2,2+Math.floor(p.heightM/12))}
@@ -5116,7 +5314,7 @@ const TLGAME=(()=>{
  let parcelId=[...reachable(geo,s.parcelId)].find(j=>{try{canBuild(geo,z,j,building);return true}catch{return false}})
  z=step(geo,z,{type:'build',building,parcelId})}
  return step(geo,z,{type:'eco',op:'plan'})
- }else  if(action.type==='eco'){order8(s,action);note(h,'Gestion du domaine · ordre enregistré.')}else   if(action.type==='build'){
+ }else if(action.type==='urban04'){order04(s,action);note(h,'Travaux de voirie ou d’habitat sur '+coords(action.k).x+', '+coords(action.k).y+'.')}else  if(action.type==='eco'){order8(s,action);note(h,'Gestion du domaine · ordre enregistré.')}else   if(action.type==='build'){
    const k=action.parcelId,t=action.building,cost=canBuild(geo,s,k,t);h.stock.wood-=cost.wood;h.stock.stone-=cost.stone;h.labourUsed+=cost.labour;h.plots.push({parcelId:k,type:t,lastWorked:-1});note(h,BUILD[t].name+' aménagé sur la parcelle '+coords(k).x+', '+coords(k).y+'.');
   }else if(action.type==='gather'){
    assert(remaining(h)>=1,'Plus de travail disponible ce mois-ci.');const r=action.resource,n=gatherYield(geo,s,action.parcelId,r);const added=addStock(h,r,n);h.labourUsed++;note(h,GATHER[r]+' : +'+added+' '+({food:'vivres',wood:'bois',stone:'pierre'})[r]+'.');
@@ -5146,7 +5344,7 @@ const TLGAME=(()=>{
 })();
 
 const SOLO=(()=>{
- const KEY='tl08.solo.saves.v2',LEGACY_KEY='tl07.solo.saves.v2',EARLY_KEY='tl07.solo.saves.v1',TYPE='terres-libres/solo',VERSION=2,MAX=100,MAX_FILE=1000000;
+ const KEY='tl082.solo.saves.v3',PREVIOUS_KEY='tl08.solo.saves.v2',LEGACY_KEY='tl07.solo.saves.v2',EARLY_KEY='tl07.solo.saves.v1',TYPE='terres-libres/solo',VERSION=3,MAX=100,MAX_FILE=3000000;
  function fail(message){throw Error(message)}
  function validName(value){if(typeof value!=='string')fail('Nom de partie invalide.');const name=value.trim();if(!name||name.length>60||/[\u0000-\u001f\u007f]/.test(name))fail('Choisissez un nom de 1 à 60 caractères.');return name}
  function iso(s){if(typeof s!=='string'||s.length!==24||!Number.isFinite(Date.parse(s))||new Date(s).toISOString()!==s)fail('Date de sauvegarde invalide.');return s}
@@ -5155,7 +5353,7 @@ const SOLO=(()=>{
   const mapId=geo.id,mapRevision=geo.revision;
   function parcel(value){if(!Number.isInteger(value)||value<0||value>=geo.total)fail('Parcelle de fondation invalide.');const p=geo.inspect(value);if(!p||p.water)fail('La parcelle de fondation est en eau.');return value}
   function normalize(s){
-   if(!s||typeof s!=='object'||s.kind!==TYPE||![1,VERSION].includes(s.schemaVersion))fail('Format de sauvegarde incompatible.');
+   if(!s||typeof s!=='object'||s.kind!==TYPE||![1,2,VERSION].includes(s.schemaVersion))fail('Format de sauvegarde incompatible.');
    if(typeof s.id!=='string'||!/^[a-f0-9]{32}$/.test(s.id))fail('Identifiant de partie invalide.');
    if(!Number.isSafeInteger(s.revision)||s.revision<1)fail('Révision de partie invalide.');
    if(s.world?.id!==mapId||s.world?.revision!==mapRevision)fail('Cette sauvegarde correspond à une autre version du continent.');
@@ -5163,12 +5361,12 @@ const SOLO=(()=>{
    if(!s.state)fail('État de partie absent.');
    const k=parcel(s.state.parcelId);let state;
    if(s.state.phase==='territoire-choisi'&&s.state.character===null&&s.state.hamlet===null&&s.state.culture===null)state={phase:'territoire-choisi',parcelId:k,character:null,hamlet:null,culture:null};
-   else if(s.schemaVersion===VERSION&&s.state.phase==='jouable')state=TLGAME.normalize(geo,s.state);
+   else if(s.schemaVersion>=2&&s.state.phase==='jouable')state=TLGAME.normalize(geo,s.state);
    else fail('État de partie incompatible.');
    return {kind:TYPE,schemaVersion:VERSION,id:s.id,revision:s.revision,name:validName(s.name),createdAt,updatedAt,world:{id:mapId,revision:mapRevision},state};
   }
   function read(){
-   let raw,version=VERSION;try{raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(LEGACY_KEY);version=VERSION}if(raw===null){raw=storage.getItem(EARLY_KEY);version=1}}catch{fail('Le navigateur ne permet pas de lire les sauvegardes locales.')}
+   let raw,version=VERSION;try{raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(PREVIOUS_KEY);version=2}if(raw===null){raw=storage.getItem(LEGACY_KEY);version=2}if(raw===null){raw=storage.getItem(EARLY_KEY);version=1}}catch{fail('Le navigateur ne permet pas de lire les sauvegardes locales.')}
    if(raw===null)return [];
    let v;try{v=JSON.parse(raw)}catch{fail('Le registre de sauvegardes est illisible. Il est conservé sans modification.')}
    if(!v||v.schemaVersion!==version||!Array.isArray(v.saves)||v.saves.length>MAX||v.saves.some(s=>s?.schemaVersion!==version))fail('Registre de sauvegardes incompatible. Il est conservé sans modification.');
@@ -5188,7 +5386,7 @@ const SOLO=(()=>{
   function exportText(id){const s=get(id);if(!s)fail('Cette partie n’existe plus.');return JSON.stringify(s,null,2)+'\n'}
   return {list,get,create,update,found,act,remove,importText,exportText,normalize};
  }
- return {store,KEY,LEGACY_KEY,TYPE,VERSION,MAX_FILE,validName};
+ return {store,KEY,PREVIOUS_KEY,LEGACY_KEY,TYPE,VERSION,MAX_FILE,validName};
 })();
 
 const geo={id:TL06.ID,revision:TL06.REV,total:TL06.N*TL06.N,inspect:k=>TL06.inspect(prepareWorld(),k),context:k=>TLCULT.context(prepareWorld(),k)};
@@ -5228,7 +5426,7 @@ function renderCharacter(id){
  const form=document.getElementById('characterForm'),f=form.elements;f.cultureId.onchange=()=>{f.languageId.value=f.cultureId.value};f.background.onchange=()=>{document.getElementById('skillDetail').textContent=TLGAME.BACKGROUNDS[f.background.value].desc};
  form.onsubmit=e=>{e.preventDefault();try{const data={hamletName:f.hamletName.value,character:{name:f.characterName.value,age:Number(f.age.value),pronouns:f.pronouns.value,origin:f.origin.value,cultureId:f.cultureId.value,languageId:f.languageId.value,background:f.background.value}};saveStore.found(r.id,r.revision,data);go('partie/'+r.id)}catch(e){statusText('characterError',e.message,true)}};
 }
-let gameSelection=null,gameId=null,gameTab='Home',gameMapMode='local';
+let gameSelection=null,gameId=null,gameTab='Home',gameMapMode='local',gameCenter04=null;
 const plotLabel=p=>p?TLGAME.BUILD[p.type].name:'Parcelle libre';
 function gameActionButton(geo,s,a,label,detail=''){
  let reason='';try{TLGAME.step(geo,s,a)}catch(e){reason=e.message}
@@ -5247,10 +5445,10 @@ function tlPortrait(){return '<span class="tl-portrait" aria-hidden="true"></spa
 let gameGrid=true,gameExpanded=false;
 function renderGame(record){
  cleanup();cleanup=()=>{};
- const s=record.state,h=s.hamlet,c=s.character;
- if(gameId!==record.id){gameId=record.id;gameSelection=s.parcelId;gameTab='Home';gameMapMode='local';gameGrid=false;zoom8=1.5;tab8="Domaine";layer8="";gameExpanded=false}
+ const s=record.state,h=s.hamlet,c=s.character;region04=URBAN04.cultureStyles[geo.context(s.parcelId).dominantId]||'midi';
+ if(gameId!==record.id){gameId=record.id;gameSelection=s.parcelId;gameCenter04=TLGAME.coords(s.parcelId);gameTab='Home';gameMapMode='local';gameGrid=false;zoom8=1.5;tab8="Domaine";layer8="";gameExpanded=false}
  document.body.classList.add('tl05-playing');
- const p=geo.inspect(s.parcelId),rank=TLGAME.rank(h),pop=TLGAME.population(h),beds=TLGAME.beds(h),work=TLGAME.remaining(h),need=pop,scarce=h.stock.food<need,near=TLGAME.reachable(geo,s.parcelId);
+ const p=geo.inspect(s.parcelId),rank=TLGAME.rank(h),pop=TLGAME.population(h),beds=TLGAME.beds(h),work=TLGAME.remaining(h),need=pop,scarce=h.stock.food<need,near=TLGAME.reachable(geo,s.parcelId,h.plots);
  const selected=gameSelection,parcel=geo.inspect(selected),plot=h.plots.find(x=>x.parcelId===selected),home=selected===s.parcelId;
  const menu=TL05_NAV.find(x=>x[0]===gameTab),title=menu?.[1]||'Navigation',tone=menu?.[3]||'forest';
  const navItem=([id,name,icon])=>`<button class="tl-nav-item" data-game-tab="${id}" aria-pressed="${gameTab===id}">${tlIcon(icon)}<span>${name}</span></button>`;
@@ -5261,7 +5459,7 @@ function renderGame(record){
  const actionButton=(a,label,details)=>gameActionButton(geo,s,a,label,details);
  const cultureList=()=>TLGAME.counts(h).map(x=>`<div class="culture-percent"><div class="culture-percent-label"><span>${esc(CULTNAME(x.id))}</span><strong>${x.people} hab. · ${Math.round(x.people/pop*100)} %</strong></div><div class="culture-track"><div class="culture-fill" style="width:${x.people/pop*100}%;background:${TLCULT.CULTURES.find(c=>c.id===x.id).color}"></div></div></div>`).join('');
  const buildings=()=>`<div class="household-list"><div><strong>Campement</strong><span>8 places provisoires</span></div>${Object.entries(TLGAME.BUILD).map(([id,b])=>{const n=h.plots.filter(p=>p.type===id).length;return n?`<div><strong>${esc(b.name)}</strong><span>${n} parcelle${n>1?'s':''}</span></div>`:''}).join('')}</div>`;
- const goal=rank==='Village'?'Votre village dispose de maisons, d’un champ et d’un grenier.':rank==='Hameau'?'Pour devenir un village : 20 habitants, trois maisons, un champ et un grenier.':'Construisez au moins une maison et un champ pour établir votre hameau.';
+ const goal=rank==='Bourg'?'Le bourg dispose d’une place publique et de réserves.':rank==='Village'?'Pour devenir un bourg : 60 habitants, six parcelles d’habitat, deux greniers, un champ et une place.':rank==='Hameau'?'Pour devenir un village : 20 habitants, trois maisons, un champ et un grenier.':'Construisez au moins une maison et un champ pour établir votre hameau.';
  let content='';
  if(gameTab==='Home'){
   content=`<div class="tl-banner">${tlScene(0)}<div><small>${esc(p.landmass||'Grande Terre')} · ${esc(rank)}</small><h2>${esc(h.name)}</h2><p>${esc(goal)}</p></div></div><div class="tl-dossier-grid">${section('La communauté',`<dl class="facts"><dt>Population</dt><dd>${pop} habitants</dd><dt>Ménages</dt><dd>${h.households.length}</dd><dt>Logements</dt><dd>${beds} places</dd><dt>Cohésion</dt><dd>${h.morale} %</dd></dl>${goTab('Population','Consulter la société')}`)}${section('État des réserves',`<dl class="facts"><dt>Vivres</dt><dd>${h.stock.food} / ${TLGAME.storage(h)}</dd><dt>Travail</dt><dd>${work} / ${TLGAME.labour(h)}</dd><dt>Bois / pierre</dt><dd>${h.stock.wood} / ${h.stock.stone}</dd></dl>${scarce?'<p class="notice">Les vivres ne couvrent pas le prochain mois.</p>':''}${goTab('Economy','Consulter l’économie')}`)}${section('Sur le territoire',`<p>${h.plots.length} parcelles aménagées, en plus du campement.</p>${goTab('Selection','Choisir une parcelle et agir')}`)}${section('Derniers événements',`<p>${esc(h.journal.at(-1)?.text||'Aucun événement.')}</p>${goTab('History','Ouvrir les chroniques')}`)}</div>`;content=box8('Première campagne','<p>Choisissez une parcelle près du camp et construisez un potager. Dans Économie, répartissez les équipes avant de passer au mois suivant.</p>'+(!h.plots.length?gameActionButton(geo,s,{type:'settle'},'Installer un potager et un champ','5 bois · 2 travail · équipes affectées automatiquement'):'')+link8('Domaine','Gérer le domaine')+link8('Équipes'))+content;
@@ -5270,7 +5468,7 @@ function renderGame(record){
   if(!parcel||parcel.water||!near.has(selected))actions=empty('Cette parcelle est inaccessible. Choisissez un terrain dans la zone accessible du hameau.');
   else if(plot){const wy=TLGAME.workYield(geo,s,plot);actions=wy?actionButton({type:'work',parcelId:selected},wy.qty?`Exploiter · +${wy.qty} ${RESNAME[wy.resource].toLowerCase()}`:'Pas de récolte cette saison','1 travail · une fois par mois'):empty(esc(TLGAME.BUILD[plot.type].desc))}
   else actions=`<h4>Récolter</h4><div class="action-grid">${Object.entries(TLGAME.GATHER).map(([resource,name])=>actionButton({type:'gather',parcelId:selected,resource},name,'+'+TLGAME.gatherYield(geo,s,selected,resource)+' '+RESNAME[resource].toLowerCase()+' · 1 travail')).join('')}</div>`+(home?'':shop8(s,selected));
- if(plot)actions=detail8(plot,h)||actions;else if(near.has(selected))actions=box8('Terre · '+fertility8(selected)+' %', (h.e.survey.includes(selected)?'Sous-sol · '+item8('minerai_'+({iron:'fer',tin:'etain',copper:'cuivre'}[rock8(selected)])):button8('Prospecter · 1 travail','survey',{k:selected}))+((parcel.coast||parcel.riverBank)?button8('Pêcher','fish',{k:selected}):'')+link8('Équipes'))+actions;
+ if(plot)actions=isUrban04(plot)?detail04(s,plot):detail8(plot,h)||actions;else if(near.has(selected))actions=box8('Terre · '+fertility8(selected)+' %', (h.e.survey.includes(selected)?'Sous-sol · '+item8('minerai_'+({iron:'fer',tin:'etain',copper:'cuivre'}[rock8(selected)])):button8('Prospecter · 1 travail','survey',{k:selected}))+((parcel.coast||parcel.riverBank)?button8('Pêcher','fish',{k:selected}):'')+link8('Équipes'))+actions;
   content=`<div class="tl-dossier-grid territory-grid">${section('Parcelle sélectionnée',`<div class="tl-banner compact">${tlScene(2)}<div><h2>${home?'Campement fondateur':esc(plotLabel(plot))}</h2><p>${parcel?esc(parcel.terrain)+' · '+parcel.x+', '+parcel.y:'—'}</p></div></div>${parcel?`<dl class="facts"><dt>Altitude</dt><dd>${parcel.heightM} m</dd><dt>Boisement</dt><dd>${parcel.woodlandPct} %</dd><dt>Surface</dt><dd>625 m²</dd><dt>Accès</dt><dd>${near.has(selected)?'Accessible':'Hors zone accessible'}</dd></dl>`:''}${home?'<p>Abri provisoire des deux premiers ménages (8 places).</p>':''}<button class="tl-link" data-map-mode="local">Revenir à la carte ›</button>`)}${section('Actions sur la parcelle',actions,'tl-actions')}</div>`;
  }else if(gameTab==='Person'){
   content=`<div class="tl-banner tl-person-banner">${tlPortrait()}<div><small>Personnage fondateur</small><h2>${esc(c.name)}</h2><p>${esc(TLGAME.BACKGROUNDS[c.background].name)} · ${esc(CULTNAME(c.cultureId))}</p></div></div><div class="tl-dossier-grid">${section('Identité',`<dl class="facts"><dt>Âge</dt><dd>${c.age+Math.floor(h.month/12)} ans</dd><dt>Culture</dt><dd>${esc(CULTNAME(c.cultureId))}</dd><dt>Langue</dt><dd>${esc(TLGAME.LANG[c.languageId])}</dd><dt>Origine</dt><dd>${({locale:'Région',voyage:'Voyage',migration:'Migration'})[c.origin]}</dd><dt>Pronom</dt><dd>${({elle:'Elle',il:'Il',iel:'Iel',nom:'Par le nom'})[c.pronouns]}</dd></dl>`)}${section('Parcours et savoir-faire',`<h4>${esc(TLGAME.BACKGROUNDS[c.background].name)}</h4><p>${esc(TLGAME.BACKGROUNDS[c.background].desc)}</p>${goTab('Population','Voir le ménage et la communauté')}`)}</div>`;
@@ -5288,7 +5486,7 @@ function renderGame(record){
   content=`<div class="tl-banner">${tlScene(4)}<div><small>Journal de la partie</small><h2>Chronique de ${esc(h.name)}</h2><p>${TLGAME.date(h.month)}</p></div></div>${section('Événements',`<div class="journal"><ol>${[...h.journal].reverse().map(j=>`<li><small>${esc(TLGAME.date(j.month))}</small><span>${esc(j.text)}</span></li>`).join('')}</ol></div>`)}`;
  }else if(gameTab==='menus')content=`<div class="tl-menu-grid">${TL05_NAV.map(navItem).join('')}</div><div class="tl-menu-controls"><button id="exportGame">Exporter la sauvegarde</button><button data-route="options">Options</button><button data-route="sauvegardes">Mes parties</button><button data-route="accueil">Menu principal</button></div>`;
  app.innerHTML=`<section class="tl05-live" aria-label="Partie solo">
- <header id="uxNav"><div class="tl-topbar"><button id="uxBrand" data-game-tab="Home">${tlIcon('castle')}<span>Terres Libres<small>TL-08.1</small></span></button><button id="tl55Context" data-game-tab="Person">${tlPortrait()}<span><strong>${esc(c.name)}</strong><small>${esc(h.name)} · ${rank}</small></span></button><div id="tl5Metrics">${metric('people','Habitants',pop,' / '+beds)}${metric('field','Vivres',h.stock.food,' / '+TLGAME.storage(h),scarce)}${metric('hammer','Bois',h.stock.wood)}${metric('castle','Pierre',h.stock.stone)}${metric('time','Travail',work,' / '+TLGAME.labour(h))}</div><div id="uxIdentity"><div><strong>${TLGAME.date(h.month)}</strong><small>${TLGAME.season(h.month)}</small></div><button id="nextMonth" aria-label="Mois suivant">Mois suivant <span aria-hidden="true">›</span></button></div><button id="tl55Utilities" data-game-tab="menus" aria-label="Menus et options">☰</button></div><nav id="uxLinks" aria-label="Navigation du jeu">${TL05_NAV.map(navItem).join('')}</nav></header>
+ <header id="uxNav"><div class="tl-topbar"><button id="uxBrand" data-game-tab="Home">${tlIcon('castle')}<span>Terres Libres<small>TL-08.3</small></span></button><button id="tl55Context" data-game-tab="Person">${tlPortrait()}<span><strong>${esc(c.name)}</strong><small>${esc(h.name)} · ${rank}</small></span></button><div id="tl5Metrics">${metric('people','Habitants',pop,' / '+beds)}${metric('field','Vivres',h.stock.food,' / '+TLGAME.storage(h),scarce)}${metric('hammer','Bois',h.stock.wood)}${metric('castle','Pierre',h.stock.stone)}${metric('time','Travail',work,' / '+TLGAME.labour(h))}</div><div id="uxIdentity"><div><strong>${TLGAME.date(h.month)}</strong><small>${TLGAME.season(h.month)}</small></div><button id="nextMonth" aria-label="Mois suivant">Mois suivant <span aria-hidden="true">›</span></button></div><button id="tl55Utilities" data-game-tab="menus" aria-label="Menus et options">☰</button></div><nav id="uxLinks" aria-label="Navigation du jeu">${TL05_NAV.map(navItem).join('')}</nav></header>
  <div class="tl-map-stage"><canvas id="settlementMap" width="1000" height="1000" tabindex="0" aria-label="Carte du territoire. Sélectionnez une parcelle en cliquant ou avec les flèches."></canvas></div><div class="tools8 e8" ${gameTab!=='map'?'hidden':''}><button data-zoom="1">+</button><button data-zoom="-1">−</button><button data-layer>⧉ ${layer8||'Sols'}</button>${link8('Domaine','Économie')}</div>
  <aside id="tl55MapRail" aria-label="Commandes de la carte"><button data-map-mode="local" aria-pressed="${gameMapMode!=='continent'}" title="Hameau">${tlIcon('home')}<span>Hameau</span></button><button data-map-mode="continent" aria-pressed="${gameMapMode==='continent'}" title="Continent">${tlIcon('map')}<span>Continent</span></button><button id="gridToggle" aria-pressed="${gameGrid}" title="Afficher ou masquer la grille"><span class="tl-control-glyph">▦</span><span>Grille</span></button><button id="centerMap" title="Centrer sur le campement"><span class="tl-control-glyph">⊙</span><span>Centrer</span></button></aside>
  <div class="tl-map-caption">${gameMapMode==='continent'?'Grande Terre · 8 × 8 km':esc(h.name)+' · Parcelles de 25 × 25 m'}</div>
@@ -5302,9 +5500,9 @@ function renderGame(record){
 app.querySelectorAll('[data-eco],[data-site],[data-market],[data-zoom],[data-layer]').forEach(b=>b.onclick=()=>{
 let d=b.dataset
 if(d.eco){tab8=d.eco;gameTab='Economy'}
-if(d.site){gameSelection=+d.site;gameTab='Selection';gameMapMode='local'}
+if(d.site){gameSelection=+d.site;gameCenter04=TLGAME.coords(gameSelection);gameTab='Selection';gameMapMode='local'}
 if(d.market)market8=+d.market
-if(d.zoom)zoom8=Math.min(3,Math.max(1,zoom8+.5*d.zoom))
+if(d.zoom)zoom8=Math.min(4,Math.max(.5,zoom8+.5*d.zoom))
 if('layer'in d)layer8=layer8===''?'Fertilité':layer8==='Fertilité'?'Travail':''
 renderGame(record)})
 
@@ -5313,7 +5511,7 @@ renderGame(record)})
  document.getElementById('closePanel').onclick=()=>{gameTab='map';renderGame(record)};
  document.getElementById('expandPanel').onclick=()=>{gameExpanded=!gameExpanded;renderGame(record)};
  document.getElementById('gridToggle').onclick=()=>{gameGrid=!gameGrid;renderGame(record)};
- document.getElementById('centerMap').onclick=()=>{zoom8=1;gameSelection=s.parcelId;gameMapMode='local';gameTab='map';renderGame(record)};
+ document.getElementById('centerMap').onclick=()=>{zoom8=1.5;gameSelection=s.parcelId;gameCenter04=TLGAME.coords(s.parcelId);gameMapMode='local';gameTab='map';renderGame(record)};
  const exportButton=document.getElementById('exportGame');if(exportButton)exportButton.onclick=()=>exportSave(record.id);
  document.getElementById('nextMonth').onclick=()=>{if(scarce&&!h.e.auto&&!confirm('Vous n’avez pas assez de vivres pour ce mois. Avancer malgré la pénurie ?'))return;action({type:'month'})};
  const canvas=document.getElementById('settlementMap');
@@ -5321,48 +5519,78 @@ renderGame(record)})
  function paintMap(){const box=canvas.getBoundingClientRect(),pixelRatio=Math.min(2,window.devicePixelRatio||1);if(box.width<1||box.height<1)return;const w=Math.round(box.width*pixelRatio),hh=Math.round(box.height*pixelRatio);if(canvas.width!==w)canvas.width=w;if(canvas.height!==hh)canvas.height=hh;drawSettlement(canvas,s,gameSelection,near,gameMapMode)}
  paintMap();drawSettlement(document.getElementById('tlMiniMap'),s,gameSelection,near,'continent');
  const resize=new ResizeObserver(paintMap);resize.observe(canvas);cleanup=()=>resize.disconnect();
- canvas.onclick=e=>{if(gameMapMode==='continent'){gameMapMode='local';renderGame(record);return}const b=canvas.getBoundingClientRect(),v=settlementView(canvas,s),x=Math.floor(((e.clientX-b.left)*canvas.width/b.width-v.ox)/v.cell),y=Math.floor(((e.clientY-b.top)*canvas.height/b.height-v.oy)/v.cell);if(TL06.inside(x,y)){gameSelection=TL06.idx(x,y);gameTab='Selection';renderGame(record)}};
- canvas.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d&&gameMapMode==='local'){e.preventDefault();const p=TLGAME.coords(gameSelection),x=p.x+d[0],y=p.y+d[1];if(TL06.inside(x,y)&&TLGAME.within(s.parcelId,TL06.idx(x,y))){gameSelection=TL06.idx(x,y);gameTab='Selection';renderGame(record);document.getElementById('settlementMap').focus({preventScroll:true})}}};
+ let drag04=null,dragged04=false,dragFrame04=0;
+ const point04=e=>{const b=canvas.getBoundingClientRect();return {x:(e.clientX-b.left)*canvas.width/b.width,y:(e.clientY-b.top)*canvas.height/b.height}};
+ const jump04=(x,y)=>{gameCenter04={x:Math.max(0,Math.min(TL06.N-1,x)),y:Math.max(0,Math.min(TL06.N-1,y))}};
+ canvas.onpointerdown=e=>{if(gameMapMode!=='local'||e.button!==0)return;const p=point04(e);dragged04=false;drag04={p,center:{...(gameCenter04||TLGAME.coords(s.parcelId))},id:e.pointerId};canvas.setPointerCapture(e.pointerId)};
+ canvas.onpointermove=e=>{if(!drag04||drag04.id!==e.pointerId)return;const p=point04(e),v=settlementView(canvas,s),dx=p.x-drag04.p.x,dy=p.y-drag04.p.y;if(Math.hypot(dx,dy)>8)dragged04=true;if(dragged04){jump04(drag04.center.x-dx/v.cell,drag04.center.y-dy/v.cell);if(!dragFrame04)dragFrame04=requestAnimationFrame(()=>{dragFrame04=0;if(canvas.isConnected)paintMap()})}};
+ canvas.onpointerup=e=>{if(drag04?.id===e.pointerId){drag04=null;if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId)}};
+ canvas.onpointercancel=()=>{drag04=null;dragged04=true};
+ canvas.onclick=e=>{
+  if(dragged04){dragged04=false;return}
+  const p=point04(e);
+  if(gameMapMode==='continent'){const size=Math.min(canvas.width,canvas.height),x=Math.floor((p.x-(canvas.width-size)/2)*TL06.N/size),y=Math.floor((p.y-(canvas.height-size)/2)*TL06.N/size);if(TL06.inside(x,y)){jump04(x,y);gameSelection=TL06.idx(x,y);gameMapMode='local';gameTab='map';renderGame(record)}return}
+  const v=settlementView(canvas,s),x=Math.floor((p.x-v.ox)/v.cell),y=Math.floor((p.y-v.oy)/v.cell);
+  if(TL06.inside(x,y)){gameSelection=TL06.idx(x,y);gameTab='Selection';renderGame(record)}
+ };
+ canvas.addEventListener('wheel',e=>{if(gameMapMode!=='local'||gameTab!=='map')return;e.preventDefault();zoom8=Math.min(4,Math.max(.5,zoom8+(e.deltaY<0?.25:-.25)));paintMap()},{passive:false});
+ canvas.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d&&gameMapMode==='local'){e.preventDefault();const p=TLGAME.coords(gameSelection),x=p.x+d[0],y=p.y+d[1];if(TL06.inside(x,y)){gameSelection=TL06.idx(x,y);jump04(x,y);gameTab='Selection';renderGame(record);document.getElementById('settlementMap').focus({preventScroll:true})}}};
+
 }
 
 // Cartographic rendering at actual parcel coordinates, from the unchanged geographic layer.
-function settlementView(canvas,s){const selected8=gameSelection??s.parcelId;
- const W=canvas.width,H=canvas.height,center=TLGAME.coords(zoom8>1&&TLGAME.within(s.parcelId,selected8)?selected8:s.parcelId),cell=zoom8*Math.min(W,H)/(TLGAME.RADIUS*2+1);
+function settlementView(canvas,s){
+ const W=canvas.width,H=canvas.height,center=gameCenter04||TLGAME.coords(s.parcelId),cell=zoom8*Math.min(W,H)/(TLGAME.RADIUS*2+1);
  return {W,H,center,cell,ox:W/2-(center.x+.5)*cell,oy:H/2-(center.y+.5)*cell};
+}
+let districtCache04=null;
+function districtImage04(s,bounds,scale,region){
+ const d=district04(s,bounds), key=JSON.stringify([d.left,d.top,d.w,d.h,scale,region,Math.floor(s.hamlet.month%12/3),d.cells,d.deposits]);
+ if(districtCache04?.key===key)return districtCache04.canvas;
+ // Cache only one viewport at a time; terrain, camera and cursor remain independent.
+ const cvs=document.createElement('canvas'),ss=Math.min(1,scale/160);
+ cvs.width=Math.max(1,Math.ceil(d.w*160*ss));cvs.height=Math.max(1,Math.ceil(d.h*160*ss));
+ const g=cvs.getContext('2d');g.scale(ss,ss);
+ A8.drawDistrict(g,d.cells,d.w,d.h,{x:d.left,y:d.top},region,Math.floor(s.hamlet.month%12/3),d.deposits);
+ districtCache04={key,canvas:cvs,left:d.left,top:d.top,w:d.w,h:d.h};
+ return cvs
 }
 function drawSettlement(canvas,s,selected,reachable,mode){
  const g=canvas.getContext('2d'),h=s.hamlet,N=TL06.N,{W,H,center,cell,ox,oy}=settlementView(canvas,s);
  g.clearRect(0,0,W,H);g.fillStyle='#537f86';g.fillRect(0,0,W,H);
- if(mode==='continent'){const size=Math.min(W,H),dx=(W-size)/2,dy=(H-size)/2;g.save();g.translate(dx,dy);g.drawImage(renderer.overview,0,0,size,size);renderer.decorate(g,{ox:0,oy:0,scale:size/N,width:size,height:size},{sites:false,grid:false});g.fillStyle='#f8dca0';g.strokeStyle='#233728';g.lineWidth=3;g.beginPath();g.arc((center.x+.5)*size/N,(center.y+.5)*size/N,Math.max(4,size/125),0,Math.PI*2);g.fill();g.stroke();for(let b of h.e.neighbors){if(!active8(h,b))continue;let p=TLGAME.coords(b.k);g.fillStyle="#973f24";g.fillRect(p.x*size/N-3,p.y*size/N-3,6,6);g.font="bold 14px serif";g.fillStyle="#332415";g.fillText(String(b.name),p.x*size/N+5,p.y*size/N)}g.restore();return}
+ if(mode==='continent'){
+  const size=Math.min(W,H),dx=(W-size)/2,dy=(H-size)/2;g.save();g.translate(dx,dy);
+  g.drawImage(renderer.overview,0,0,size,size);renderer.decorate(g,{ox:0,oy:0,scale:size/N,width:size,height:size},{sites:false,grid:false});
+  const t=size/N,home=TLGAME.coords(s.parcelId);g.fillStyle='#f8dca0';g.strokeStyle='#233728';g.lineWidth=Math.max(1,size/400);
+  for(const p of h.plots){const n=TLGAME.coords(p.parcelId);g.fillRect(n.x*t,n.y*t,Math.max(t,1),Math.max(t,1))}
+  g.beginPath();g.arc((home.x+.5)*t,(home.y+.5)*t,Math.max(2,size/125),0,Math.PI*2);g.fill();g.stroke();
+  g.font=Math.max(7,size/40)+'px Georgia';g.textAlign='center';g.fillStyle='#f8f2d3';g.fillText(h.name,(home.x+.5)*t,(home.y+.5)*t-7);
+  for(const b of h.e.neighbors){if(!active8(h,b))continue;const p=TLGAME.coords(b.k);g.fillStyle='#b78454';g.beginPath();g.arc((p.x+.5)*t,(p.y+.5)*t,Math.max(2,size/170),0,2*Math.PI);g.fill();g.stroke();g.fillStyle='#f6ead1';g.fillText(b.name,(p.x+.5)*t,(p.y+.5)*t-5)}
+  g.restore();return
+ }
  const sx=Math.max(0,Math.floor(-ox/cell)),sy=Math.max(0,Math.floor(-oy/cell)),ex=Math.min(N,Math.ceil((W-ox)/cell)),ey=Math.min(N,Math.ceil((H-oy)/cell)),M=renderer.nearBase.width/N;
- if(ex>sx&&ey>sy)g.drawImage(renderer.nearBase,sx*M,sy*M,(ex-sx)*M,(ey-sy)*M,sx*cell+ox,sy*cell+oy,(ex-sx)*cell,(ey-sy)*cell);
- const plots=new Map(h.plots.map(p=>[p.parcelId,p.type]));plots.set(s.parcelId,'camp');
- function poly(points,fill,stroke='#574937'){g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=.016;g.stroke()}}
- function rect(x,y,w,h,fill,stroke){g.fillStyle=fill;g.fillRect(x,y,w,h);if(stroke){g.strokeStyle=stroke;g.lineWidth=.012;g.strokeRect(x,y,w,h)}}
- function tree(x,y,z){g.save();g.translate(x,y);g.scale(z,z);rect(-.012,0,.024,.10,'#66513b');for(let i=0;i<3;i++){g.beginPath();g.ellipse((i-1)*.025,-i*.023,.066,.055,0,0,Math.PI*2);g.fillStyle=['#425d3e','#59744c','#718759'][i];g.fill()}g.restore()}
- function roof(x,y,w,h,color='#ad7351'){rect(x+.03,y+.12,w,h*.66,'#413e2c44');rect(x,y+.10,w,h*.62,'#d7c6a0','#736049');poly([[x-.035,y+.12],[x+w/2,y-.09],[x+w+.035,y+.12],[x+w,y+.26],[x,y+.26]],color);poly([[x-.035,y+.12],[x+w/2,y-.09],[x+w/2,y+.015],[x,y+.26]],'#87533d');rect(x+w*.42,y+.29,w*.17,h*.32,'#6e5038');rect(x+w*.12,y+.29,.08,.08,'#526261')}
- function art(type,k){
-  if(type==='champ'){rect(.10,.12,.80,.76,'#a99052','#7b6c42');for(let i=0;i<7;i++){const y=.15+i*.104;rect(.15,y,.70,.05,i%2?'#b9a761':'#d0b767');for(let j=0;j<6;j++)rect(.18+j*.105,y+.015,.035,.02,'#8e863f')}}
-  else if(type==='maison'){rect(.09,.15,.82,.72,'#b4a57e','#7c7655');roof(.21,.32,.56,.58);rect(.12,.77,.15,.08,'#7c7954');tree(.79,.72,.68)}
-  else if(type==='grenier'){rect(.12,.23,.76,.62,'#b5a27c','#766443');roof(.17,.33,.66,.55,'#94724a');rect(.25,.68,.5,.08,'#795d42')}
-  else if(type==='bois'){rect(.10,.16,.8,.71,'#a4976c','#746745');roof(.16,.30,.43,.48,'#806446');for(let i=0;i<3;i++)rect(.65,.39+i*.12,.21,.08,'#9b7955','#624f37');tree(.16,.73,.62)}
-  else if(type==='pierre'){rect(.12,.18,.76,.65,'#8a8b7b','#5b6157');for(let i=0;i<9;i++){const x=.18+TL06.hash(k,i,27)*.62,y=.25+TL06.hash(k,i,29)*.51;poly([[x,y],[x+.07,y-.03],[x+.13,y+.02],[x+.12,y+.09],[x+.01,y+.08]],'#b2b0a1','#77786b')}}
-  else if(type==='chemin'){rect(.35,.35,.30,.30,'#b7a688');const pos=TLGAME.coords(k);for(const q of TLGAME.adjacent(k)){if(!plots.has(q))continue;const n=TLGAME.coords(q);if(n.x<pos.x)rect(0,.35,.5,.30,'#b7a688');else if(n.x>pos.x)rect(.5,.35,.5,.30,'#b7a688');else if(n.y<pos.y)rect(.35,0,.30,.5,'#b7a688');else rect(.35,.5,.30,.5,'#b7a688')}}
-  else{for(const [x,y] of [[.19,.25],[.56,.25]]){poly([[x,y+.31],[x+.14,y],[x+.28,y+.31]],'#e5d7ba');poly([[x+.14,y],[x+.28,y+.31],[x+.19,y+.40],[x+.04,y+.36]],'#b9aa89');rect(x+.11,y+.21,.06,.10,'#6c604b')}g.beginPath();g.arc(.50,.71,.075,0,Math.PI*2);g.fillStyle='#6b6048';g.fill();g.fillStyle='#d5a252';g.fillRect(.47,.67,.06,.08)}
+ if(ex<=sx||ey<=sy)return;
+ g.drawImage(renderer.nearBase,sx*M,sy*M,(ex-sx)*M,(ey-sy)*M,sx*cell+ox,sy*cell+oy,(ex-sx)*cell,(ey-sy)*cell);
+ const map=occupied04(s);
+ for(let y=sy;y<ey;y++)for(let x=sx;x<ex;x++){
+   const k=TL06.idx(x,y),p=geo.inspect(k);if(p.water)continue;
+   g.save();g.translate(x*cell+ox,y*cell+oy);g.scale(cell/160,cell/160);
+   if(cell>21){g.globalAlpha=.52;g.fillStyle=A8.groundFill(g,'grass');g.fillRect(0,0,160,160);g.globalAlpha=1}
+   if(!reachable.has(k)){g.fillStyle='#26342944';g.fillRect(0,0,160,160)}
+   if(!map.has(k)&&!reserved04(geo,k,map)&&cell>21){const count=Math.min(9,Math.floor(p.woodlandPct/11)+(TL06.hash(k,0,130)<.17?1:0));for(let j=0;j<count;j++)A8.drawTree(g,20+TL06.hash(k,j,81)*116,30+TL06.hash(k,j,88)*112,25+TL06.hash(k,j,93)*23,j%3,k+j)}
+   if(k===s.parcelId){A8.groundWear(g,80,87,108,94,k,.8);for(const [a,b] of [[30,40],[90,40]]){g.beginPath();g.moveTo(a,b+50);g.lineTo(a+22,b);g.lineTo(a+45,b+50);g.closePath();g.fillStyle='#e5d7ba';g.fill();g.strokeStyle='#574937';g.lineWidth=1.8;g.stroke();g.fillStyle='#6c604b';g.fillRect(a+18,b+35,10,15)}g.fillStyle='#6b6048';g.fillRect(73,107,14,14);g.fillStyle='#d5a252';g.fillRect(77,111,6,6)}
+   g.restore();
  }
- for(let wy=sy;wy<ey;wy++)for(let wx=sx;wx<ex;wx++){const k=TL06.idx(wx,wy),p=geo.inspect(k);if(p.water)continue;
-  g.save();g.translate(wx*cell+ox,wy*cell+oy);g.scale(cell,cell);
- if(cell>21){g.save();g.scale(1/160,1/160);g.globalAlpha=.52;g.fillStyle=A8.groundFill(g,'grass');g.fillRect(0,0,160,160);g.globalAlpha=1
- if(plots.has(k))A8.groundWear(g,80,87,108,94,k,.8)
- else{for(let j=0;j<4;j++){let x=TL06.hash(k,j,44)*160,y=TL06.hash(k,j,45)*160;g.fillStyle=j%2?'#60693626':'#f9df983a';g.fillRect(x,y,3,2)}}
- g.restore()}
-  if(!reachable.has(k))rect(0,0,1,1,'#26342955');
- if(plots.has(k)){let z=h.plots.find(o=>o.parcelId===k);if(z?.v)g.drawImage(art8(z,h.month),-.125,-.225,1.25,1.35);else if(z?.type==='maison'){g.save();g.scale(1/160,1/160);A8.drawBuilding(g,{cx:80,cy:90,w:94,d:72,axis:0,dir:4,level:2,family:'rural',main:true,floors:1,seed:k,activity:'none',region:'midi',arcade:false,modules:[],productiveOnly:false});g.restore()}else art(plots.get(k),k)}
-else if(cell>21){g.save();g.scale(1/160,1/160);let count=Math.min(9,Math.floor(p.woodlandPct/11)+(TL06.hash(k,0,130)<.17?1:0));for(let j=0;j<count;j++)A8.drawTree(g,20+TL06.hash(k,j,81)*116,30+TL06.hash(k,j,88)*112,25+TL06.hash(k,j,93)*23,j%3,k+j);g.restore()}  else {const count=Math.min(8,Math.floor(p.woodlandPct/11));for(let i=0;i<count;i++)tree(.13+TL06.hash(k,i,81)*.74,.18+TL06.hash(k,i,88)*.69,.55+TL06.hash(k,i,93)*.4)}
- if(layer8==='Fertilité'&&reachable.has(k))rect(0,0,1,1,'hsla('+fertility8(k)*1.25+',65%,40%,.5)');if(layer8==='Travail'&&plots.has(k)){let z=h.plots.find(o=>o.parcelId===k);if(z&&job8(z)>=0)rect(.35,.8,.3,.1,z.lastWorked===h.month-1&&h.month?'#80ec9b':'#da7541')}  g.restore()
+ const region=URBAN04.cultureStyles[geo.context(s.parcelId).dominantId]||'midi';
+ const district=districtImage04(s,{sx,sy,ex,ey},cell,region),d=districtCache04;
+ g.drawImage(district,d.left*cell+ox,d.top*cell+oy,d.w*cell,d.h*cell);
+ for(let y=sy;y<ey;y++)for(let x=sx;x<ex;x++){
+   const k=TL06.idx(x,y),p=map.get(k);if(geo.inspect(k).water)continue;
+   if(layer8==='Fertilité'&&reachable.has(k)){g.fillStyle='hsla('+fertility8(k)*1.25+',65%,40%,.5)';g.fillRect(x*cell+ox,y*cell+oy,cell,cell)}
+   if(layer8==='Travail'&&p&&job8(p)>=0){g.fillStyle=p.lastWorked===h.month-1&&h.month?'#80ec9b':'#da7541';g.fillRect((x+.35)*cell+ox,(y+.8)*cell+oy,cell*.3,cell*.1)}
  }
- if(gameGrid){g.strokeStyle='#38473465';g.lineWidth=Math.max(1,Math.min(W,H)/1000);g.beginPath();for(let x=sx;x<=ex;x++){g.moveTo(x*cell+ox,Math.max(0,sy*cell+oy));g.lineTo(x*cell+ox,Math.min(H,ey*cell+oy))}for(let y=sy;y<=ey;y++){g.moveTo(Math.max(0,sx*cell+ox),y*cell+oy);g.lineTo(Math.min(W,ex*cell+ox),y*cell+oy)}g.stroke();}
- const p=TLGAME.coords(selected);g.strokeStyle='#ffe9a7';g.lineWidth=3;g.strokeRect(p.x*cell+ox+1,p.y*cell+oy+1,cell-2,cell-2);
+ if(gameGrid){g.strokeStyle='#38473465';g.lineWidth=Math.max(1,Math.min(W,H)/1000);g.beginPath();for(let x=sx;x<=ex;x++){g.moveTo(x*cell+ox,Math.max(0,sy*cell+oy));g.lineTo(x*cell+ox,Math.min(H,ey*cell+oy))}for(let y=sy;y<=ey;y++){g.moveTo(Math.max(0,sx*cell+ox),y*cell+oy);g.lineTo(Math.min(W,ex*cell+ox),y*cell+oy)}g.stroke()}
+ const p=TLGAME.coords(selected);g.strokeStyle='#ffe9a7';g.lineWidth=3;g.strokeRect(p.x*cell+ox+1,p.y*cell+oy+1,cell-2,cell-2)
 }
 
 function render(){const wasPlaying=document.body.classList.contains('tl05-playing');document.body.classList.remove('tl05-playing');cleanup();cleanup=()=>{};const epoch=++renderEpoch;const [routeRaw,routeId]=location.hash.slice(1).split('/');const route=ROUTES.includes(routeRaw)?routeRaw:'accueil';if(wasPlaying&&route!=='partie')gameTab='Home';document.title=`Terres Libres — ${route==='accueil'?'Accueil':route==='nouvelle'?'Nouvelle partie':route}`;
@@ -5382,7 +5610,7 @@ app.innerHTML=`<section class="page">${back('accueil')}${head('Ateliers et versi
 app.innerHTML=`<section class="page settings">${back('accueil')}${head('Options')}<div class="tile"><div class="setting"><div><strong>Taille du texte</strong><p>Agrandit les commandes et les textes du jeu.</p></div><select id="scale" aria-label="Taille du texte"><option value="1">Normale</option><option value="1.1">Grande</option><option value="1.2">Très grande</option></select></div><div class="setting"><div><strong>Contraste</strong><p>Renforce la lisibilité du menu.</p></div><select id="contrast" aria-label="Contraste"><option value="normal">Normal</option><option value="high">Renforcé</option></select></div><div class="setting"><div><strong>Animations</strong><p>Suit les réglages de l’appareil ou désactive les transitions.</p></div><select id="motion" aria-label="Animations"><option value="system">Système</option><option value="reduce">Réduites</option></select></div><button id="resetOptions">Rétablir les réglages par défaut</button><p id="optionStatus" role="status" class="muted"></p></div></section>`;
 for(const key of Object.keys(defaults)){const el=document.getElementById(key);el.value=options[key];el.onchange=()=>{options[key]=el.value;saveOptions()}}document.querySelector('#resetOptions').onclick=()=>{options={...defaults};for(const key of Object.keys(defaults))document.getElementById(key).value=options[key];saveOptions()};
 }else if(route==='credits'){
-app.innerHTML=`<section class="page">${back('accueil')}${head('À propos de Terres Libres')}<article class="tile"><h3>Version HTML TL-08.1</h3><p>Terres Libres est un projet de simulation historique mêlant gestion, exploration et roleplay. Le terrain provient du continent fixe TL-06.2B : 320 × 320 parcelles de 25 mètres.</p><p>Le mode solo réunit le lancement TL-07.6, les installations rurales et industrielles TL-04.22B et l’économie mensuelle TL-08. Exportez régulièrement vos parties.</p></article></section>`;
+app.innerHTML=`<section class="page">${back('accueil')}${head('À propos de Terres Libres')}<article class="tile"><h3>Version HTML TL-08.3</h3><p>Terres Libres est un projet de simulation historique mêlant gestion, exploration et roleplay. Le terrain provient du continent fixe TL-06.2B : 320 × 320 parcelles de 25 mètres.</p><p>Le jeu réunit le lancement TL-07.6, le moteur d’urbanisme et les installations TL-04.22B, ainsi que l’économie mensuelle TL-08.2. Exportez régulièrement vos parties.</p></article></section>`;
 }else if(route==='personnage'){
 renderCharacter(routeId);
 }else if(route==='nouvelle'||route==='partie'){
