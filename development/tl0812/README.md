@@ -1,0 +1,25 @@
+# TL-08.12 — Ménages, logements & comptes privés
+Base : TL-08.11 (0a97031063ddb57918203f5938a229d466060765).
+127 types de parcelles conservés. Une seule trésorerie publique et les soldes familiaux existants : aucun compte monétaire parallèle.
+
+## Fonctionnement
+- Société > Économie familiale : activation explicite, non réversible dans la même sauvegarde. Les sauvegardes et nouvelles parties conservent les anciennes règles tant que cette option n'est pas activée. Exporter sa partie avant l'activation si souhaité.
+- Chaque ménage reçoit une adresse distincte de son patrimoine : campement, logement public, résidence occupée par son propriétaire ou location privée. Les ménages ne sont pas divisés entre immeubles. Les allocations existantes valides sont conservées ; les ménages sans adresse ont priorité sur leur propre logement libre, puis les logements gratuits, puis les locations abordables. Une résidence privée nouvellement construite peut accueillir le propriétaire. Le joueur peut déplacer un ménage vers un logement libre et financièrement accessible dans la fiche Société.
+- La capacité utilisée est la capacité habitable réelle, dégradée par l'état matériel ou réduite par un commerce. Les adresses de logements démolis ou devenus insuffisants sont réaffectées ; le nombre de gens sans adresse est explicite. L'accueil exige 4 places contiguës dans un logement gratuit (le nouveau ménage arrive sans deniers). Aucun logement fictif.
+- Les propriétaires peuvent régler, par parcelle, un loyer de 0 à 12 d par mois et par ménage (2 par défaut). Le ménage propriétaire occupant ne se paie pas un loyer. Le locataire paie après les vivres, dans la limite de ses fonds. Les impayés du mois sont affichés, sans dette, expulsion ou crédit automatique.
+- Les ménages mangent d'abord leurs réserves personnelles, puis achètent au stock public à 2 d/vivre. Si le fonds est insuffisant, le reste peut être distribué gratuitement en secours dans la limite du stock réel. Les réserves familiales sont constituées à partir des excédents publics, après loyer, en conservant 4 d.
+- Les équipes économiques reçoivent des rémunérations pour leurs journées réellement enregistrées (1 d / 4 jours arrondis par adulte). Les membres sont déterminés avant travail, hors activités nominatives de formation et chantiers. Les salaires non couverts sont signalés ; aucune dette automatique. La main-d'oeuvre et les contrats de chantier continuent à utiliser les registres existants.
+- Atelier installé dans une maison privée : le propriétaire achète les intrants au dépôt et paie un service de travail, avant consommation des matières. La production est transportée via les lots existants. Le dépôt ne paie le propriétaire que lorsqu'il peut réellement acheter et entreposer son lot. Si un lot attend, le site ne lance pas un autre cycle. Les sites publics gardent leur fonctionnement initial. Tarifs de gros et d'achat de nourriture provisoires. Le dépôt rétribue les équipes de production, non le propriétaire directement. Le solde d'exploitation encaissé (ventes - intrants - services) n'est pas un profit comptable complet.
+- Bilan de chaque foyer : solde initial/final, salaires, loyers reçus/payés, vivres, ventes, intrants, services, investissements en chantier, entretien, remboursements. Les flux sont validés contre le solde de caisse, et les salaires, loyers et achats contre leurs quantités. Le dossier de l'habitation distingue propriétaire, occupants, places habitables et compte professionnel. Couche Logements (occupants / capacité).
+- Compatibilité : sauvegarde v11, clé dédiée, v1-v10 importables ; anciennes clés intactes. Les nouveaux flux sont opt-in.
+
+## Reproduction
+```sh
+python3 development/tl0812/build.py Terres-Libres-TL-08.11.html Terres-Libres-TL-08.12.html
+node development/tl0812/verify.cjs Terres-Libres-TL-08.12.html
+```
+CAPTURE812=1 produit les captures du Canvas réel et deux sauvegardes témoins (créer delivery0812). Les états de départ sont des fixtures explicites ; logements, loyers, achats, salaires, production, livraison, ventes et agrandissements sont traités par les actions et mois du jeu.
+Tests : capacité/occupation, refus de déménagement non admissible, location payée ou partielle, secours, trésorerie conservée, recrutement sans double affectation, rémunération conditionnée aux journées, chantier privé, achat de lots réel et blocage si dépôt insolvable, validation et migration. Les captures n'ont pas été prises dans un navigateur : le wrapper Chromium est présent mais l'exécutable manque.
+
+## Limites
+L'économie est une première boucle monétaire, pas un modèle médiéval exhaustif. Prix, loyers et rémunérations à calibrer ; salaires et loyers impayés non reportés comme dettes. Pas de baux juridiques, crédit, fiscalité, succession, variation dynamique des prix, embauche indépendante ou profits privés hors ateliers résidentiels. La consommation est limitée aux vivres ; l'économie des autres biens utilise encore la chaîne collective. La politique de secours est une convention de simulation. Pas de véritable test mobile, ni modification du dépôt principal de production.
