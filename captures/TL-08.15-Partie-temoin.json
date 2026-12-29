@@ -1,0 +1,885 @@
+{
+  "kind": "terres-libres/solo",
+  "schemaVersion": 14,
+  "id": "81481481481481481481481481481481",
+  "revision": 7,
+  "name": "Exploitation privée",
+  "createdAt": "2026-12-28T10:00:00.000Z",
+  "updatedAt": "2026-12-28T12:00:00.000Z",
+  "world": {
+    "id": "TL06-CONTINENT-01",
+    "revision": 1
+  },
+  "state": {
+    "phase": "jouable",
+    "parcelId": 14466,
+    "character": {
+      "name": "Personnage test",
+      "age": 26,
+      "cultureId": "vas",
+      "languageId": "vas",
+      "background": "cultivateur",
+      "origin": "locale",
+      "pronouns": "elle"
+    },
+    "hamlet": {
+      "name": "Test de chantier",
+      "month": 1,
+      "stock": {
+        "food": 62,
+        "wood": 42,
+        "stone": 50
+      },
+      "morale": 74,
+      "labourUsed": 0,
+      "plots": [
+        {
+          "type": "chemin",
+          "parcelId": 14467,
+          "lastWorked": -1,
+          "urbanLevel": 3,
+          "width04": "narrow",
+          "life87": {
+            "condition": 995,
+            "policy": "normal",
+            "abandoned": false,
+            "protected": false,
+            "wood": 0,
+            "stone": 1
+          }
+        },
+        {
+          "type": "prod.boardwork",
+          "parcelId": 14468,
+          "lastWorked": 0,
+          "v": "boards",
+          "level": 2,
+          "soil": 81,
+          "age": 1,
+          "herd": 0,
+          "dir": 4,
+          "left": 120,
+          "status": "6 planches dressées",
+          "crew": 0,
+          "life87": {
+            "condition": 995,
+            "policy": "normal",
+            "abandoned": false,
+            "protected": false,
+            "wood": 6,
+            "stone": 2
+          },
+          "build86": {
+            "owner": 1,
+            "tech": "basic",
+            "quality": 55,
+            "resistance": 65,
+            "paid": 0
+          }
+        }
+      ],
+      "households": [
+        {
+          "id": 1,
+          "size": 4,
+          "adults": 2,
+          "cultureId": "vas",
+          "languageId": "vas"
+        },
+        {
+          "id": 2,
+          "size": 4,
+          "adults": 2,
+          "cultureId": "vas",
+          "languageId": "vas"
+        }
+      ],
+      "pending": null,
+      "journal": [
+        {
+          "month": 0,
+          "text": "Fondation de Test de chantier : deux ménages, huit personnes et un campement provisoire."
+        },
+        {
+          "month": 0,
+          "text": "Économie familiale activée : logements et budgets individualisés."
+        },
+        {
+          "month": 0,
+          "text": "Marché local ouvert : les marchandises privées attendent un acheteur."
+        },
+        {
+          "month": 0,
+          "text": "Emploi individuel ouvert."
+        },
+        {
+          "month": 0,
+          "text": "Exploitations privées autorisées : acquisition ou construction financée par les ménages."
+        },
+        {
+          "month": 0,
+          "text": "Cession de Débit et dressage des planches au ménage 1 · 20 d."
+        },
+        {
+          "month": 0,
+          "text": "Installation à son compte : Ménage 1 · adulte 2 · Débit et dressage des planches."
+        },
+        {
+          "month": 0,
+          "text": "Embauche privée : Ménage 2 · adulte 1 · Débit et dressage des planches."
+        },
+        {
+          "month": 1,
+          "text": "Le mois précédent : 8 vivres consommés."
+        }
+      ],
+      "e": {
+        "stock": {
+          "grain": 40,
+          "fodder": 30,
+          "combustible": 5,
+          "eau": 40,
+          "fish": 0,
+          "milk": 0,
+          "meat": 0,
+          "grapes": 0,
+          "fruit": 0,
+          "vegetables": 0,
+          "eggs": 0,
+          "pain": 0
+        },
+        "teams": [
+          {
+            "name": "Culture",
+            "n": 0,
+            "xp": 0,
+            "gear": false,
+            "days": 0
+          },
+          {
+            "name": "Élevage",
+            "n": 0,
+            "xp": 0,
+            "gear": false,
+            "days": 0
+          },
+          {
+            "name": "Extraction",
+            "n": 0,
+            "xp": 0,
+            "gear": false,
+            "days": 0
+          },
+          {
+            "name": "Transformation",
+            "n": 0,
+            "xp": 0,
+            "gear": false,
+            "days": 0
+          },
+          {
+            "name": "Convoi",
+            "n": 1,
+            "xp": 0,
+            "gear": false,
+            "days": 0
+          }
+        ],
+        "neighbors": [
+          {
+            "name": "Aldabe",
+            "k": 14490,
+            "foundedAt": 2,
+            "pop": 12,
+            "food": 90,
+            "grain": 60,
+            "wood": 50,
+            "stone": 35,
+            "sel": 18,
+            "chanvre": 12,
+            "colorant": 8,
+            "livestock": 24,
+            "coins": 120,
+            "fields": 3,
+            "potasse": 12,
+            "suif": 12,
+            "meches": 24,
+            "chiffons": 12,
+            "peaux": 12,
+            "tanin": 8,
+            "fer": 12,
+            "argile": 16,
+            "sable": 16,
+            "liant": 8,
+            "planches": 12,
+            "cercles": 12,
+            "fil": 8,
+            "outils": 8,
+            "epices": 8,
+            "sacs": 8,
+            "fioles": 8,
+            "herbs": 8,
+            "biere": 8,
+            "meat": 8,
+            "fish": 8,
+            "tonneaux": 0,
+            "verre": 0,
+            "bougies": 0,
+            "savon": 0,
+            "papier": 0,
+            "parchemin": 0,
+            "repas": 0,
+            "charcuterie": 0,
+            "poissonprepare": 0,
+            "epiceries": 0,
+            "remedes": 0,
+            "vetements": 0,
+            "chaussures": 0,
+            "meubles": 0
+          },
+          {
+            "name": "Iturri",
+            "k": 21174,
+            "foundedAt": 5,
+            "pop": 16,
+            "food": 90,
+            "grain": 60,
+            "wood": 50,
+            "stone": 35,
+            "sel": 18,
+            "chanvre": 12,
+            "colorant": 8,
+            "livestock": 24,
+            "coins": 120,
+            "fields": 4,
+            "potasse": 12,
+            "suif": 12,
+            "meches": 24,
+            "chiffons": 12,
+            "peaux": 12,
+            "tanin": 8,
+            "fer": 12,
+            "argile": 16,
+            "sable": 16,
+            "liant": 8,
+            "planches": 12,
+            "cercles": 12,
+            "fil": 8,
+            "outils": 8,
+            "epices": 8,
+            "sacs": 8,
+            "fioles": 8,
+            "herbs": 8,
+            "biere": 8,
+            "meat": 8,
+            "fish": 8,
+            "tonneaux": 0,
+            "verre": 0,
+            "bougies": 0,
+            "savon": 0,
+            "papier": 0,
+            "parchemin": 0,
+            "repas": 0,
+            "charcuterie": 0,
+            "poissonprepare": 0,
+            "epiceries": 0,
+            "remedes": 0,
+            "vetements": 0,
+            "chaussures": 0,
+            "meubles": 0
+          },
+          {
+            "name": "Arana",
+            "k": 10326,
+            "foundedAt": 8,
+            "pop": 20,
+            "food": 90,
+            "grain": 60,
+            "wood": 50,
+            "stone": 35,
+            "sel": 18,
+            "chanvre": 12,
+            "colorant": 8,
+            "livestock": 24,
+            "coins": 120,
+            "fields": 5,
+            "potasse": 12,
+            "suif": 12,
+            "meches": 24,
+            "chiffons": 12,
+            "peaux": 12,
+            "tanin": 8,
+            "fer": 12,
+            "argile": 16,
+            "sable": 16,
+            "liant": 8,
+            "planches": 12,
+            "cercles": 12,
+            "fil": 8,
+            "outils": 8,
+            "epices": 8,
+            "sacs": 8,
+            "fioles": 8,
+            "herbs": 8,
+            "biere": 8,
+            "meat": 8,
+            "fish": 8,
+            "tonneaux": 0,
+            "verre": 0,
+            "bougies": 0,
+            "savon": 0,
+            "papier": 0,
+            "parchemin": 0,
+            "repas": 0,
+            "charcuterie": 0,
+            "poissonprepare": 0,
+            "epiceries": 0,
+            "remedes": 0,
+            "vetements": 0,
+            "chaussures": 0,
+            "meubles": 0
+          }
+        ],
+        "cargo": [
+          {
+            "from": "Débit et dressage des planches",
+            "r": "planches",
+            "n": 6,
+            "eta": 1,
+            "to": -1,
+            "k": 14468,
+            "seller812": 1
+          }
+        ],
+        "past": [
+          {
+            "date": "Mars · an 1",
+            "food": 78,
+            "need": 8,
+            "lost": 0,
+            "delivered": 0
+          }
+        ],
+        "logs": [
+          "Mars · an 1 · Tempéré · 0 lots livrés · 0 pertes · 78 vivres avant repas"
+        ],
+        "survey": [],
+        "families": {
+          "1": {
+            "food": 4,
+            "cash": 311,
+            "miss": 0
+          },
+          "2": {
+            "food": 4,
+            "cash": 341,
+            "miss": 0
+          }
+        },
+        "money": 248,
+        "reserve": 4,
+        "auto": false
+      },
+      "skills86": {},
+      "training86": [],
+      "defaultPriority85": 2,
+      "projects85": [],
+      "growth811": {
+        "private": false,
+        "migration": false,
+        "permits": []
+      },
+      "estate812": {
+        "enabled": true,
+        "homes": {
+          "1": 14466,
+          "2": 14466
+        },
+        "rates": {},
+        "current": {
+          "1": {
+            "month": 1,
+            "opening": 311,
+            "foodUnit": 2,
+            "wages": 0,
+            "rentIn": 0,
+            "rentOut": 0,
+            "food": 0,
+            "needs": 0,
+            "sales": 0,
+            "inputs": 0,
+            "services": 0,
+            "investment": 0,
+            "maintenance": 0,
+            "refund": 0,
+            "other": 0,
+            "wageDue": 0,
+            "wagePaid": 0,
+            "rentDue": 0,
+            "foodBought": 0,
+            "relief": 0,
+            "ownFood": 0
+          },
+          "2": {
+            "month": 1,
+            "opening": 341,
+            "foodUnit": 2,
+            "wages": 0,
+            "rentIn": 0,
+            "rentOut": 0,
+            "food": 0,
+            "needs": 0,
+            "sales": 0,
+            "inputs": 0,
+            "services": 0,
+            "investment": 0,
+            "maintenance": 0,
+            "refund": 0,
+            "other": 0,
+            "wageDue": 0,
+            "wagePaid": 0,
+            "rentDue": 0,
+            "foodBought": 0,
+            "relief": 0,
+            "ownFood": 0
+          }
+        },
+        "last": {
+          "1": {
+            "month": 0,
+            "opening": 350,
+            "foodUnit": 1,
+            "wages": 0,
+            "rentIn": 0,
+            "rentOut": 0,
+            "food": -8,
+            "needs": -2,
+            "sales": 0,
+            "inputs": -8,
+            "services": -1,
+            "investment": -20,
+            "maintenance": 0,
+            "refund": 0,
+            "other": 0,
+            "wageDue": 0,
+            "wagePaid": 0,
+            "rentDue": 0,
+            "foodBought": 8,
+            "relief": 0,
+            "ownFood": 0,
+            "closing": 311
+          },
+          "2": {
+            "month": 0,
+            "opening": 350,
+            "foodUnit": 1,
+            "wages": 1,
+            "rentIn": 0,
+            "rentOut": 0,
+            "food": -8,
+            "needs": -2,
+            "sales": 0,
+            "inputs": 0,
+            "services": 0,
+            "investment": 0,
+            "maintenance": 0,
+            "refund": 0,
+            "other": 0,
+            "wageDue": 1,
+            "wagePaid": 1,
+            "rentDue": 0,
+            "foodBought": 8,
+            "relief": 0,
+            "ownFood": 0,
+            "closing": 341
+          }
+        }
+      },
+      "market813": {
+        "enabled": true,
+        "quotes": {
+          "apple": 4,
+          "applemust": 1,
+          "argile": 1,
+          "biere": 8,
+          "bougies": 8,
+          "bran": 1,
+          "branchwood": 1,
+          "briques": 4,
+          "butter": 1,
+          "calcaire": 1,
+          "cercles": 4,
+          "chanvre": 2,
+          "charcuterie": 8,
+          "chaussures": 6,
+          "cheese": 10,
+          "chiffons": 2,
+          "cider": 1,
+          "colorant": 3,
+          "combustible": 1,
+          "cordage": 6,
+          "cuir": 6,
+          "cuivre": 6,
+          "drap": 9,
+          "drap_brut": 1,
+          "drap_foule": 1,
+          "dryfruit": 2,
+          "dryherbs": 1,
+          "eau": 1,
+          "eggs": 4,
+          "epiceries": 4,
+          "epices": 4,
+          "etain": 6,
+          "farine": 2,
+          "fer": 6,
+          "fil": 3,
+          "fioles": 3,
+          "fish": 4,
+          "fodder": 1,
+          "food": 1,
+          "fruit": 4,
+          "grain": 1,
+          "grapes": 2,
+          "grumes": 1,
+          "herbs": 2,
+          "honey": 6,
+          "houblon": 1,
+          "legumes": 4,
+          "liant": 2,
+          "manure": 1,
+          "meat": 6,
+          "meches": 2,
+          "meubles": 8,
+          "milk": 4,
+          "minerai_cuivre": 1,
+          "minerai_etain": 1,
+          "minerai_fer": 1,
+          "must": 1,
+          "orge": 2,
+          "outils": 4,
+          "pain": 6,
+          "papier": 5,
+          "parchemin": 8,
+          "peaux": 3,
+          "pieces": 10,
+          "planches": 3,
+          "poissonprepare": 8,
+          "potasse": 3,
+          "pots": 5,
+          "remedes": 5,
+          "repas": 8,
+          "sable": 1,
+          "sacs": 2,
+          "savon": 8,
+          "sel": 2,
+          "stone": 2,
+          "suif": 2,
+          "tanin": 2,
+          "tonneaux": 7,
+          "tuiles": 1,
+          "vegetables": 4,
+          "verre": 6,
+          "vetements": 7,
+          "wine": 10,
+          "wood": 1,
+          "wool": 3
+        },
+        "offers": [],
+        "current": {
+          "month": 1,
+          "goods": {},
+          "families": {}
+        },
+        "last": {
+          "month": 0,
+          "goods": {
+            "wood": {
+              "house": 0,
+              "work": 8,
+              "depot": 0,
+              "relief": 0,
+              "own": 0,
+              "privateSold": 0,
+              "privatePaid": 0,
+              "paid": 8,
+              "delivered": 0,
+              "lost": 0
+            },
+            "food": {
+              "house": 16,
+              "work": 0,
+              "depot": 0,
+              "relief": 0,
+              "own": 0,
+              "privateSold": 0,
+              "privatePaid": 0,
+              "paid": 16,
+              "delivered": 0,
+              "lost": 0
+            },
+            "combustible": {
+              "house": 4,
+              "work": 0,
+              "depot": 0,
+              "relief": 0,
+              "own": 0,
+              "privateSold": 0,
+              "privatePaid": 0,
+              "paid": 4,
+              "delivered": 0,
+              "lost": 0
+            }
+          },
+          "families": {
+            "1": {
+              "staple": {
+                "want": 4,
+                "got": 4,
+                "spent": 4,
+                "relief": 0,
+                "own": 0
+              },
+              "heat": {
+                "want": 2,
+                "got": 2,
+                "spent": 2,
+                "relief": 0,
+                "own": 0
+              },
+              "variety": {
+                "want": 1,
+                "got": 0,
+                "spent": 0,
+                "relief": 0,
+                "own": 0
+              }
+            },
+            "2": {
+              "staple": {
+                "want": 4,
+                "got": 4,
+                "spent": 4,
+                "relief": 0,
+                "own": 0
+              },
+              "heat": {
+                "want": 2,
+                "got": 2,
+                "spent": 2,
+                "relief": 0,
+                "own": 0
+              },
+              "variety": {
+                "want": 1,
+                "got": 0,
+                "spent": 0,
+                "relief": 0,
+                "own": 0
+              },
+              "hygiene": {
+                "want": 1,
+                "got": 0,
+                "spent": 0,
+                "relief": 0,
+                "own": 0
+              },
+              "drink": {
+                "want": 1,
+                "got": 0,
+                "spent": 0,
+                "relief": 0,
+                "own": 0
+              }
+            }
+          },
+          "quotes": {
+            "apple": 4,
+            "applemust": 1,
+            "argile": 1,
+            "biere": 8,
+            "bougies": 4,
+            "bran": 1,
+            "branchwood": 1,
+            "briques": 4,
+            "butter": 1,
+            "calcaire": 1,
+            "cercles": 4,
+            "chanvre": 2,
+            "charcuterie": 8,
+            "chaussures": 6,
+            "cheese": 10,
+            "chiffons": 2,
+            "cider": 1,
+            "colorant": 3,
+            "combustible": 1,
+            "cordage": 6,
+            "cuir": 6,
+            "cuivre": 6,
+            "drap": 9,
+            "drap_brut": 1,
+            "drap_foule": 1,
+            "dryfruit": 2,
+            "dryherbs": 1,
+            "eau": 1,
+            "eggs": 4,
+            "epiceries": 4,
+            "epices": 4,
+            "etain": 6,
+            "farine": 2,
+            "fer": 6,
+            "fil": 3,
+            "fioles": 3,
+            "fish": 4,
+            "fodder": 1,
+            "food": 1,
+            "fruit": 4,
+            "grain": 1,
+            "grapes": 2,
+            "grumes": 1,
+            "herbs": 2,
+            "honey": 6,
+            "houblon": 1,
+            "legumes": 4,
+            "liant": 2,
+            "manure": 1,
+            "meat": 6,
+            "meches": 2,
+            "meubles": 8,
+            "milk": 4,
+            "minerai_cuivre": 1,
+            "minerai_etain": 1,
+            "minerai_fer": 1,
+            "must": 1,
+            "orge": 2,
+            "outils": 4,
+            "pain": 6,
+            "papier": 5,
+            "parchemin": 8,
+            "peaux": 3,
+            "pieces": 10,
+            "planches": 3,
+            "poissonprepare": 8,
+            "potasse": 3,
+            "pots": 5,
+            "remedes": 5,
+            "repas": 8,
+            "sable": 1,
+            "sacs": 2,
+            "savon": 8,
+            "sel": 2,
+            "stone": 2,
+            "suif": 2,
+            "tanin": 2,
+            "tonneaux": 7,
+            "tuiles": 1,
+            "vegetables": 4,
+            "verre": 6,
+            "vetements": 7,
+            "wine": 10,
+            "wood": 1,
+            "wool": 3
+          }
+        }
+      },
+      "employment814": {
+        "enabled": true,
+        "jobs": [
+          {
+            "id": "1:2",
+            "k": 14468,
+            "owner": 1,
+            "role": "site:prod.boardwork:boards",
+            "rate": 0,
+            "since": 0,
+            "idle": 0
+          },
+          {
+            "id": "2:1",
+            "k": 14468,
+            "owner": 1,
+            "role": "site:prod.boardwork:boards",
+            "rate": 1,
+            "since": 0,
+            "idle": 0
+          }
+        ],
+        "paused": [],
+        "skills": {
+          "1:2": {
+            "site:prod.boardwork:boards": 4
+          },
+          "2:1": {
+            "site:prod.boardwork:boards": 4
+          }
+        },
+        "last": {
+          "month": 0,
+          "rows": [
+            {
+              "id": "1:2",
+              "role": "site:prod.boardwork:boards",
+              "k": 14468,
+              "owner": 1,
+              "rate": 0,
+              "days": 4,
+              "due": 0,
+              "paid": 0
+            },
+            {
+              "id": "2:1",
+              "role": "site:prod.boardwork:boards",
+              "k": 14468,
+              "owner": 1,
+              "rate": 1,
+              "days": 4,
+              "due": 1,
+              "paid": 1
+            },
+            {
+              "id": "1:1",
+              "role": "public:4",
+              "k": null,
+              "owner": 0,
+              "rate": 1,
+              "days": 0,
+              "due": 0,
+              "paid": 0
+            }
+          ]
+        }
+      },
+      "enterprise815": {
+        "enabled": true,
+        "current": {
+          "month": 1,
+          "sites": {}
+        },
+        "last": {
+          "month": 0,
+          "sites": {
+            "14468:1": {
+              "k": 14468,
+              "owner": 1,
+              "sales": 0,
+              "inputs": 8,
+              "wages": 1,
+              "maintenance": 0,
+              "investment": 20,
+              "refund": 0,
+              "days": 8,
+              "batches": 2,
+              "produced": {
+                "planches": 6
+              },
+              "sold": {}
+            }
+          }
+        }
+      }
+    },
+    "culture": {
+      "mapId": "TL06-CULTURES-01",
+      "revision": 1
+    }
+  }
+}

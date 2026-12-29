@@ -1,0 +1,83 @@
+from pathlib import Path
+import sys
+base=Path(__file__).parent
+src=Path(sys.argv[1] if len(sys.argv)>1 else 'delivery0814/Terres-Libres-TL-08.14.html')
+dst=Path(sys.argv[2] if len(sys.argv)>2 else 'delivery0815/Terres-Libres-TL-08.15.html')
+s=src.read_text()
+def repl(a,b):
+ global s
+ assert s.count(a)==1,(a[:150],s.count(a))
+ s=s.replace(a,b)
+repl('/* TL-08.14 — identified private employment and production experience; no second labour pool. */',(base/'enterprise815.js').read_text()+'\n/* TL-08.14 — identified private employment and production experience; no second labour pool. */')
+# Actual ownership is validated by the same construction registry, not a second title system.
+repl("!j.owner||j.building==='maison'","!j.owner||privateType815(j.building)")
+repl("!owner||p.type==='maison'","!owner||privateType815(p.type)")
+repl("!j.work87&&j.building==='maison','Le foncier privé n’est ouvert qu’aux logements dans cette version.'","!j.work87&&(j.building==='maison'||enterpriseOn815(h)&&productiveType815(j.building)),'Le foncier privé est limité aux logements et, après autorisation, aux installations productives compatibles.'")
+repl("if(!j.work87&&j.building==='maison')html+=","if(!j.work87&&(j.building==='maison'||enterpriseOn815(h)&&productiveType815(j.building)))html+=")
+repl("j.initialEscrow=j.escrow=wageReserve86(j);changeCash86(h,j.owner,-j.escrow,'investment');","j.initialEscrow=j.escrow=wageReserve86(j);changeCash86(h,j.owner,-j.escrow,'investment');flow815(h,j.parcelId,j.owner,'investment',cost+j.escrow);")
+repl("complete87(g,s,j);changeCash86(h,j.owner,j.escrow,'refund');finished.add(j);","complete87(g,s,j);changeCash86(h,j.owner,j.escrow,'refund');flow815(h,j.parcelId,j.owner,'refund',j.escrow);finished.add(j);")
+repl("l.condition=Math.min(1000,l.condition+60);","l.condition=Math.min(1000,l.condition+60);flow815(h,p.parcelId,owner,'maintenance',1+materialPrice);")
+# State regime precedes validation of jobs; no authorization inferred from parcel ownership.
+repl("hamlet.employment814=normalizeEmployment814(hamlet,h.employment814,geo);","hamlet.employment814={enabled:h.employment814?.enabled===true};\n  hamlet.enterprise815=normalizeEnterprise815(hamlet,h.enterprise815,geo);\n  hamlet.employment814=normalizeEmployment814(hamlet,h.employment814,geo);")
+repl("}else if(action.type==='employment814'){","}else if(action.type==='enterprise815'){enterpriseAction815(geo,s,action,note);\n }else if(action.type==='employment814'){")
+repl("const covered=served;closeEmployment814(h,note);closeMarket813(h);","const covered=served;closeEmployment814(h,note);closeMarket813(h);closeEnterprise815(h);")
+# All work still goes through tick8, all transport through its ship/cargo path.
+repl("p.v==='oxen'&&p.herd>=2&&!p.stop&&usable87(p)&&!activeWork87(h,p.parcelId)","p.v==='oxen'&&p.herd>=2&&!enterpriseSite815(h,p)&&!p.stop&&usable87(p)&&!activeWork87(h,p.parcelId)")
+repl("... (seller?", "... (seller?") if False else None
+repl("const ship=(p,o,d=0)=>{const seller=workshopOwner812(h,p);for(let [r,n] of entries(o))if(n>0)e.cargo.push(","const ship=(p,o,d=0)=>{const seller=workshopOwner812(h,p);for(let [r,n] of entries(o))if(n>0){goods815(h,p.parcelId,seller,'produced',r,n);e.cargo.push(")
+repl("...(seller?{seller812:seller}:{})})}","...(seller?{seller812:seller}:{})})}}")
+repl("const private814=employmentOn814(h)&&workSite814(h,p),","if(enterpriseSite815(h,p)){tickEnterprise815(s,p,ship);continue}\n const private814=employmentOn814(h)&&workSite814(h,p),")
+repl("order8(s,action);note(h,'Gestion du domaine · ordre enregistré.');","const p=atPlot88(h,action.k);if(!enterpriseSite815(h,p)||!privateOrder815(s,action,p))order8(s,action);note(h,'Gestion du domaine · ordre enregistré.');")
+# Market: agricultural goods not present in the old quote book are added without changing old prices.
+repl("const MARKET_GOODS813=[...new Set([...keys(price8),","const LEGACY_GOODS815=[...new Set([...keys(price8),")
+repl("const marketGood813=r=>MARKET_GOODS813.includes(r);","const MARKET_GOODS813=[...new Set([...LEGACY_GOODS815,...keys(A8.RRES).map(canonical84)])].filter(validResource8).sort();\nconst marketGood813=r=>MARKET_GOODS813.includes(r);")
+repl("check8(raw&&typeof raw==='object'&&!Array.isArray(raw)&&keys(raw).length===MARKET_GOODS813.length,'Tarifs locaux incomplets');\n return Object.fromEntries(MARKET_GOODS813.map(r=>[r,int8(raw[r],...bound813(r),'Tarif local invalide')]));","check8(raw&&typeof raw==='object'&&!Array.isArray(raw)&&keys(raw).every(r=>marketGood813(r))&&LEGACY_GOODS815.every(r=>Object.hasOwn(raw,r)),'Tarifs locaux incomplets');\n return Object.fromEntries(MARKET_GOODS813.map(r=>[r,int8(Object.hasOwn(raw,r)?raw[r]:price812(r),...bound813(r),'Tarif local invalide')]));")
+repl("const q=recipe8(p);if(!q)continue;for(const [r,n] of entries(q.inputs))want[canonical84(r)]=(want[canonical84(r)]||0)+n","const q=recipe8(p),priv=enterpriseSite815(h,p),m=h.month%12;const input=q?.inputs??(priv&&kind8(p)==='agri.field'&&!p.sown&&m<=2&&p.v!=='fallow'?{grain:2}:priv&&job8(p)===1&&p.herd?{fodder:Math.ceil(p.herd/2)}:{});for(const [r,n] of entries(input))want[canonical84(r)]=(want[canonical84(r)]||0)+n*(priv?posts815(p):1)")
+# Report sale only when actual buyer pays, never when cargo is created.
+repl("if(cost)transfer812(h,buyer,x.owner,cost,kind,x.owner?'sales':'other');","if(cost){transfer812(h,buyer,x.owner,cost,kind,x.owner?'sales':'other');if(x.o){flow815(h,x.o.k,x.owner,'sales',cost);goods815(h,x.o.k,x.owner,'sold',x.r,n)}}")
+repl("function workshopOwner812(h,p){return active812(h)&&activeTrade84(p)?p.build86?.owner||0:0}","function workshopOwner812(h,p){return active812(h)&&activeTrade84(p)?p.build86?.owner||0:enterpriseOwner815(h,p)}")
+repl("function prepareInputs813(h,p,raw,cost){","function prepareInputs813(h,p,raw,cost,opts={}){")
+repl("contract=direct?jobAt814(h,p.parcelId):null;","contract=direct?(opts.job||jobAt814(h,p.parcelId)):null;")
+repl("if(owner&&openPrivate813(h,p)){","if(owner&&!opts.allowPending&&openPrivate813(h,p)){")
+repl("if(owner&&sum8(entries(wearOutput87(p,recipe8(p).outputs)).map(([r,n])=>n*quote813(h,r)))<total)","if(owner&&!opts.allowLoss&&sum8(entries(opts.out??wearOutput87(p,recipe8(p).outputs)).map(([r,n])=>n*quote813(h,r)))<total)")
+repl("for(const [x,n] of plan)purchase813(h,x,owner,n,'inputs','work');\n if(direct)privatePay814(h,p,cost);","for(const [x,n] of plan)purchase813(h,x,owner,n,'inputs','work');\n flow815(h,p.parcelId,owner,'inputs',total-service);\n if(direct)privatePay814(h,p,cost,contract);")
+repl("if(!marketOn813(h)||!workshopOwner812(h,p))return '';","if(!marketOn813(h)||!activeTrade84(p)||!workshopOwner812(h,p))return '';")
+# Multi-post registry: same unique adult IDs; precise site-variant occupations.
+repl("Object.fromEntries(entries(homeTrade84).map(([id,q])=>['trade:'+id,q.name]))));","Object.fromEntries(entries(homeTrade84).map(([id,q])=>['trade:'+id,q.name])),professionSites815()));")
+repl("const tradeRole814=p=>'trade:'+p.activity04;","const tradeRole814=p=>activeTrade84(p)?'trade:'+p.activity04:siteRole815(p);")
+repl("const workSite814=(h,p)=>!!(workshopOwner812(h,p)&&activeTrade84(p));","const workSite814=(h,p)=>!!(p&&workshopOwner812(h,p)&&(activeTrade84(p)||enterpriseSite815(h,p)));")
+repl("people=new Set(),places=new Set(),busy=","people=new Set(),places=new Map(),busy=")
+repl("check8(!places.has(k),'Deux contrats pour le même atelier');places.add(k);","const site=atPlot88(h,k),n=places.get(k)||0;check8(n<(site?posts815(site):1),'Deux contrats pour le même atelier ou capacité dépassée');places.set(k,n+1);")
+repl("j.role.startsWith('trade:')&&(familyId86(j.id)","(j.role.startsWith('trade:')||enterpriseOn815(h)&&j.role.startsWith('site:'))&&(familyId86(j.id)")
+repl("p.activity04!==j.role.slice(6)","tradeRole814(p)!==j.role")
+repl("row.k!==null&&row.role.startsWith('trade:')&&row.days<=8","row.k!==null&&(row.role.startsWith('trade:')||enterpriseOn815(h)&&row.role.startsWith('site:'))&&row.days<=8")
+repl("||jobAt814(h,p.parcelId))return false;\n if(openPrivate813(h,p))return false;","||jobsAt815(h,p.parcelId).length>=posts815(p))return false;\n if(enterpriseSite815(h,p)){if(job8(p)>=2&&openPrivate813(h,p))return false}else if(openPrivate813(h,p))return false;")
+repl("function canHire814(h,p,id,pressure){","function canHire814(s,p,id,pressure){\n const h=s.hamlet;if(enterpriseSite815(h,p))return canHire815(s,p,id,pressure);")
+repl("for(const p of openings){\n  const free=availableIds86(h);if(!free.length)break;","for(const p of openings)while(vacancy814(h,p)){\n  const free=availableIds86(h);if(!free.length)break;")
+repl("free.find(id=>canHire814(h,p,id,pressure));if(!id)continue;","free.find(id=>canHire814(s,p,id,pressure));if(!id)break;")
+repl("function privatePay814(h,p,cost){\n const j=jobAt814(h,p.parcelId);","function privatePay814(h,p,cost,contract){\n const j=contract||jobAt814(h,p.parcelId);")
+repl("transfer812(h,j.owner,worker,due,'services','wages');recordWork814(h,j,cost,due);","transfer812(h,j.owner,worker,due,'services','wages');recordWork814(h,j,cost,due);flow815(h,p.parcelId,j.owner,'wages',due);flow815(h,p.parcelId,j.owner,'days',cost);")
+# Seasonal inactivity remains unpaid; contract releases follow normal idle rule.
+repl("&& !workSite814", "&& !workSite814") if False else None
+repl("const h=s.hamlet;if(!employmentOn814(h)||!workSite814(h,p))return '';","const h=s.hamlet;if(!employmentOn814(h)||!workSite814(h,p)||enterpriseSite815(h,p))return '';")
+repl("activeSite814(h,p)&&!jobAt814(h,p.parcelId)&&!v.paused.includes(p.parcelId)).length","activeSite814(h,p)&&!v.paused.includes(p.parcelId)).reduce((n,p)=>n+Math.max(0,posts815(p)-jobsAt815(h,p.parcelId).length),0)")
+repl("box8('Ateliers privés',shops.map","box8('Emplois privés par parcelle',shops.map")
+repl("'<p>Aucun atelier résidentiel privé.</p>'","'<p>Aucune activité privée.</p>'")
+# UI and map.
+repl("'Marché local','Marché','Bilan']","'Marché local','Marché','Exploitations','Bilan']")
+repl("}else if(v==='Marché local'){html=marketPanel813(s)","}else if(v==='Exploitations'){html=enterprisesPanel815(s)\n }else if(v==='Marché local'){html=marketPanel813(s)")
+repl("actions=plotHousehold812(s,plot)+plotEmployment814(s,plot)","actions=plotHousehold812(s,plot)+plotEnterprise815(s,plot)+plotEmployment814(s,plot)")
+repl("b(p.dedicated?'Libérer le poste':'Réserver un adulte','assign')+b(p.first","(enterpriseSite815(h,p)?'':b(p.dedicated?'Libérer le poste':'Réserver un adulte','assign'))+b(p.first")
+repl("p=>job8(p)===i&&p.dedicated&&!p.stop","p=>job8(p)===i&&p.dedicated&&!p.stop&&!workSite814(h,p)")
+repl("p=>job8(p)===i&&!p.stop).map(siteName84)","p=>job8(p)===i&&!p.stop&&!(employmentOn814(h)&&workSite814(h,p))).map(siteName84)")
+repl("const j=jobAt814(h,k),X=x*cell+ox","const j=jobAt814(h,k),count=jobsAt815(h,k).length,X=x*cell+ox")
+repl("j?(j.rate?'1 salarié':'À son compte')","j?(count>1?count+' employés':j.rate?'1 salarié':'À son compte')")
+repl("layer8==='Marché'?'Emplois':''","layer8==='Marché'?'Emplois':layer8==='Emplois'?'Exploitations':''")
+repl("layer8==='Emplois'?' · Emplois privés / postes vacants':' · Parcelles","layer8==='Emplois'?' · Emplois privés / postes vacants':layer8==='Exploitations'?' · Propriétaires des exploitations':' · Parcelles")
+repl("if(layer8==='Emplois'&&employmentOn814(h)&&workSite814(h,p)){","if(layer8==='Exploitations'&&enterpriseOn815(h)&&p&&productiveType815(p.type)){const o=enterpriseOwner815(h,p),X=x*cell+ox,Y=y*cell+oy;g.save();g.fillStyle=o?'#384d39ed':'#5f5642eb';g.fillRect(X+3,Y+cell*.76,cell-6,cell*.20);g.fillStyle='#fff3d4';g.font=Math.max(9,cell*.11)+'px Georgia';g.textAlign='center';g.fillText(o?'Ménage '+o:'Communal',X+cell/2,Y+cell*.91,cell-10);g.restore()}\n   if(layer8==='Emplois'&&employmentOn814(h)&&workSite814(h,p)){")
+repl("const KEY='tl0814.solo.saves.v13',V12_KEY=","const KEY='tl0815.solo.saves.v14',V13_KEY='tl0814.solo.saves.v13',V12_KEY=")
+repl("VERSION=13,MAX=100","VERSION=14,MAX=100")
+repl("![1,2,3,4,5,6,7,8,9,10,11,12,VERSION].includes","![1,2,3,4,5,6,7,8,9,10,11,12,13,VERSION].includes")
+repl("raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(V12_KEY);version=12}","raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(V13_KEY);version=13}if(raw===null){raw=storage.getItem(V12_KEY);version=12}")
+s=s.replace("const APP_VERSION='TL-08.14'","const APP_VERSION='TL-08.15'").replace('Terres Libres · TL-08.14','Terres Libres · TL-08.15')
+dst.write_text(s)
