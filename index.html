@@ -184,7 +184,7 @@ body{background:radial-gradient(ellipse at 75% 25%,#35483a,#172921 70%);font-fam
 /* TL08.4: contrast of save tiles on the dark home menu */
 .save-list .tile h3,.save-list .tile p{color:#f1e4c4}.save-list .tile p.muted{color:#c3ccb3}.save-list .tile .status{color:#47351e}
 .build-progress85{height:10px;border:1px solid #635d4b;border-radius:4px;background:#1a2c25;overflow:hidden;margin:.6rem 0}.build-progress85 span{display:block;height:100%;background:#cbb27b}.team-build85{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}.team-build85 button{flex:1 1 74px;min-width:0}.team-build85 button[aria-pressed=true]{background:#dfc083;color:#253124}.e8 .action-reason{color:#e5bba2}
-</style></head><body><div class="shell"><header class="top"><a class="brand" href="#accueil" aria-label="Accueil Terres Libres"><span class="mark"><span class="tl-icon" aria-hidden="true" style="--ix:0%;--iy:100%"></span></span>Terres Libres</a><span class="version">Version HTML · TL-08.6</span></header>
+</style></head><body><div class="shell"><header class="top"><a class="brand" href="#accueil" aria-label="Accueil Terres Libres"><span class="mark"><span class="tl-icon" aria-hidden="true" style="--ix:0%;--iy:100%"></span></span>Terres Libres</a><span class="version">Version HTML · TL-08.7</span></header>
 <main id="app" style="display:contents"></main><footer class="footer"><span>Terres Libres — Simulation historique</span><button class="text-btn" data-route="credits">À propos du projet</button></footer></div>
 <script>
 const TL06 = (() => {
@@ -458,7 +458,7 @@ const TL06 = (() => {
 })();;
 </script><script>
 'use strict';
-const APP_VERSION='TL-08.6', BASE='https://iune1312.github.io/terres-libres-demo/';
+const APP_VERSION='TL-08.7', BASE='https://iune1312.github.io/terres-libres-demo/';
 const app=document.getElementById('app');
 const ROUTES=['accueil','solo','multijoueur','ateliers','options','credits','sauvegardes','nouvelle','partie','personnage'];
 const defaults={scale:'1',contrast:'normal',motion:'system'};let options={...defaults};
@@ -470,7 +470,7 @@ function prepareWorld(){if(!world)world=TL06.rasterizeWorld();return world}
 function prepareTerrain(){prepareWorld();if(!renderer)renderer=TL06.buildRenderer(world,null,off);return world}
 function pathTo(file,local=false){return (location.protocol==='file:'&&!local?BASE:'')+file}
 const latest='Terres-Libres-V10.15-TL-05.7G.html';
-const LABS=[{title:'TL-08.5 — Construction',sub:'Version antérieure de la partie solo',file:'Terres-Libres-TL-08.5.html'},{title:'TL-08.4 — Quartiers et manufactures',sub:'Version antérieure de la partie solo',file:'Terres-Libres-TL-08.4.html'},{title:'TL-08.3 — Urbanisme intégré',sub:'Version antérieure de la partie solo',file:'Terres-Libres-TL-08.3.html'},{title:'TL-08.2 — Logistique et postes de travail',sub:'Version économique antérieure',file:'Terres-Libres-TL-08.2.html'},{title:'TL-08.1 — Première économie unifiée',sub:'Version antérieure de la simulation solo',file:'Terres-Libres-TL-08.1.html'},{title:'TL-08 — Économie de production',sub:'Version antérieure de la simulation solo',file:'Terres-Libres-TL-08.html'},{title:'TL-07.6 — Interface unifiée',sub:'Version antérieure du jeu solo',file:'Terres-Libres-TL-07.6.html'},{title:'TL-04.22B — Ateliers de transformation',sub:'Catalogue architectural et rendu des ateliers',file:'Terres-Libres-TL-04.22B.html'},{title:'TL-00.1 — Version intégrée',sub:'Version principale de test : carte, interface et ateliers compilés',file:'Terres-Libres-TL-00.1.html'},{title:'TL-05.7G — Relations',sub:'Interface de gestion, relations et diplomatie',file:latest},{title:'TL-05.7F — Société',sub:'Population, statuts et institutions',file:'Terres-Libres-V10.15-TL-05.7F.html'},{title:'TL-05.7E — Économie',sub:'Activités, stocks et économie',file:'Terres-Libres-V10.15-TL-05.7E.html'},{title:'TL-05.7D — Organisations',sub:'Organisations et institutions',file:'Terres-Libres-V10.15-TL-05.7D.html'},{title:'TL-05.7C — Personnages',sub:'Fiches des personnages',file:'Terres-Libres-V10.15-TL-05.7C.html'},{title:'TL-05.7B — Territoire',sub:'Administration territoriale',file:'Terres-Libres-V10.15-TL-05.7B.html'},{title:'TL-05.7A — Accueil en jeu',sub:'Tableau de bord',file:'Terres-Libres-V10.15-TL-05.7A.html'},{title:'TL-05.6',sub:'Version antérieure de l’interface',file:'Terres-Libres-V10.15-TL-05.6.html'},{title:'TL-05.5',sub:'Barres et navigation',file:'Terres-Libres-V10.15-TL-05.5.html'},{title:'TL-05.3',sub:'Prototype de l’interface',file:'Terres-Libres-V10.15-TL-05.3.html'}];
+const LABS=[{title:'TL-08.6 — Économie de la construction',sub:'Version antérieure de la partie solo',file:'Terres-Libres-TL-08.6.html'},{title:'TL-08.5 — Construction',sub:'Version antérieure de la partie solo',file:'Terres-Libres-TL-08.5.html'},{title:'TL-08.4 — Quartiers et manufactures',sub:'Version antérieure de la partie solo',file:'Terres-Libres-TL-08.4.html'},{title:'TL-08.3 — Urbanisme intégré',sub:'Version antérieure de la partie solo',file:'Terres-Libres-TL-08.3.html'},{title:'TL-08.2 — Logistique et postes de travail',sub:'Version économique antérieure',file:'Terres-Libres-TL-08.2.html'},{title:'TL-08.1 — Première économie unifiée',sub:'Version antérieure de la simulation solo',file:'Terres-Libres-TL-08.1.html'},{title:'TL-08 — Économie de production',sub:'Version antérieure de la simulation solo',file:'Terres-Libres-TL-08.html'},{title:'TL-07.6 — Interface unifiée',sub:'Version antérieure du jeu solo',file:'Terres-Libres-TL-07.6.html'},{title:'TL-04.22B — Ateliers de transformation',sub:'Catalogue architectural et rendu des ateliers',file:'Terres-Libres-TL-04.22B.html'},{title:'TL-00.1 — Version intégrée',sub:'Version principale de test : carte, interface et ateliers compilés',file:'Terres-Libres-TL-00.1.html'},{title:'TL-05.7G — Relations',sub:'Interface de gestion, relations et diplomatie',file:latest},{title:'TL-05.7F — Société',sub:'Population, statuts et institutions',file:'Terres-Libres-V10.15-TL-05.7F.html'},{title:'TL-05.7E — Économie',sub:'Activités, stocks et économie',file:'Terres-Libres-V10.15-TL-05.7E.html'},{title:'TL-05.7D — Organisations',sub:'Organisations et institutions',file:'Terres-Libres-V10.15-TL-05.7D.html'},{title:'TL-05.7C — Personnages',sub:'Fiches des personnages',file:'Terres-Libres-V10.15-TL-05.7C.html'},{title:'TL-05.7B — Territoire',sub:'Administration territoriale',file:'Terres-Libres-V10.15-TL-05.7B.html'},{title:'TL-05.7A — Accueil en jeu',sub:'Tableau de bord',file:'Terres-Libres-V10.15-TL-05.7A.html'},{title:'TL-05.6',sub:'Version antérieure de l’interface',file:'Terres-Libres-V10.15-TL-05.6.html'},{title:'TL-05.5',sub:'Barres et navigation',file:'Terres-Libres-V10.15-TL-05.5.html'},{title:'TL-05.3',sub:'Prototype de l’interface',file:'Terres-Libres-V10.15-TL-05.3.html'}];
 const extraLabs=[{title:'TL-06.2B — Continent expérimental',sub:'Architecture, métiers et communautés de test',file:'Terres-Libres-TL-06.2B.html',published:true,local:true},{title:'TL-04.16 — Urbanisme et habitat',sub:'Routes, parcelles, maisons et cours',file:'Terres-Libres-TL-04.16-Laboratoire.html',published:true,local:true},{title:'TL-03.10 — Cartographie',sub:'Dernière version cartographique de TL-03',file:'Terres-Libres-V10.15-TL-03.10.html',published:true,local:true}];
 const go=(route)=>{location.hash=route};
 const nav=(route,label,cls='')=>`<button class="${cls}" data-route="${route}">${label}</button>`;
@@ -1508,7 +1508,8 @@ function drawGround(g,s,courts=makeUrbanCourts(s),transparent=false){
  if(!transparent){fillBox(g,0,0,W*P,H*P,grass);g.fillStyle='#6f906d40';g.fillRect(0,0,W*P,H*P)}
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
   let c=at(s,x,y),X=x*P,Y=y*P,seed=seedAt(x,y),r=rng(seed),surface=parcelSurface(s,x,y);
-  if(c.kind==='agri'){if(typeof isIndustrial==='function'&&isIndustrial(c))industryLandscape(g,s,x,y,c);else ruralPlot(g,s,x,y,c);}
+  if(c.kind==='monument87'){monumentGround87(g,s,x,y,c)}
+  else if(c.kind==='agri'){if(typeof isIndustrial==='function'&&isIndustrial(c))industryLandscape(g,s,x,y,c);else ruralPlot(g,s,x,y,c);}
   else if(c.kind==='field'){
    let cs=['#b9a565','#8d9854','#a67b52'],base=cs[c.crop%3];fillBox(g,X+4,Y+4,P-8,P-8,base,'#81734d');g.save();g.beginPath();g.rect(X+7,Y+7,P-14,P-14);g.clip();for(let i=1;i<28;i++){let a=5+i*6;g.strokeStyle=i%3?'#5e4d3144':'#e5cd9470';g.lineWidth=1.6;g.beginPath();if(c.crop===1){g.moveTo(X,Y+a);g.lineTo(X+P,Y+a+2)}else{g.moveTo(X+a,Y);g.lineTo(X+a+2,Y+P)}g.stroke()}g.restore();
   }else if(isPlace(c)){groundPatch(g,X,Y,P,P,surface.material,seed);for(let d of [0,2,4,6])if(!isPlace(neighbor(s,x,y,d))){let [u,v]=DIRS[d];g.fillStyle='#7c7261';if(v)g.fillRect(X,Y+(v>0?P-2:0),P,2);else g.fillRect(X+(u>0?P-2:0),Y,2,P);}}
@@ -1536,6 +1537,13 @@ function drawGround(g,s,courts=makeUrbanCourts(s),transparent=false){
   if(h.family!=='rural'&&parcelSurface(s,x+u,y+v).material==='paved'){g.strokeStyle=stone;g.lineWidth=13;g.beginPath();let bx=X+u*(P*.5+7),by=Y+v*(P*.5+7);g.moveTo(bx-v*P/2,by-u*P/2);g.lineTo(bx+v*P/2,by+u*P/2);g.stroke();}
  }
  let paths=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(isRoad(at(s,x,y))){let c=at(s,x,y);for(const pts of pathSamples(s,x,y))paths.push({pts,c,surface:parcelSurface(s,x,y)});}
+ // Add monument entrance arms to the same road paths before shadow/fill.
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){let c=at(s,x,y);if(!isRoad(c))continue;
+  for(let d of [0,2,4,6]){let n=neighbor(s,x,y,d);if(!n?.mon87||!MON87[n.mon87.type].root||(4+2*n.mon87.dir)%8!==(d+4)%8)continue;
+   let [u,v]=DIRS[d],X=(x+.5)*P,Y=(y+.5)*P,w=roadWidth(c);
+   paths.push({pts:[[X,Y,w],[X+u*P/2,Y+v*P/2,w]],c,surface:parcelSurface(s,x,y)});
+  }
+ }
  for(const {pts,c} of paths)paintPath(g,pts,'#746a535f',c.level>=8?10:4);
  for(const {pts,c,surface} of paths)paintPath(g,pts,surface.material==='earth'?'#a88b62':groundFill(g,surface.material),0);
  for(const {pts,c,surface} of paths)if(surface.material==='paved'&&c.level>=6){g.globalAlpha=.15;paintPath(g,pts,roadColor[c.level-1],-2);g.globalAlpha=1;}
@@ -1564,7 +1572,8 @@ function drawMap(g,s,{grid=false,selection=null,labels=false,trees=true,fabricOv
 
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
   const c=at(s,x,y),seed=seedAt(x,y),r=rng(seed);
-  if(c.kind==='agri'){objects.push(...ruralObjects(g,s,x,y,c,region,trees));}
+  if(c.kind==='monument87'){monumentObjects87(g,s,x,y,c,region,objects)}
+  else if(c.kind==='agri'){objects.push(...ruralObjects(g,s,x,y,c,region,trees));}
   else if(isRoad(c)&&hasFrontages(c)){
    const q=roadFrontageLayout(s,x,y);
    for(const b of q){let entry=fabricPortalFor(net,s,x,y,b),model={...fabricVisualHeight(b),region};if(entry)objects.push({z:footprint(b).b,draw:()=>drawPortalBuilding(g,model,entry)});else appendHistoricParts(objects,g,model);}
@@ -4413,7 +4422,7 @@ function finRaster(g,mesh,dir){
  const [du,dv]=DIRS[dir];
  return finRasterArea(g,mesh,toProj,([nx,ny,nz])=>[dv*nx+du*ny,-du*nx+dv*ny,nz],-4,-4,P+8,P+8);
 }
-function finRasterArea(g,mesh,toProj,normal,left,top,width,height){
+function finRasterArea(g,mesh,toProj,normal,left,top,width,height,returnRaster=false){
  const transform=g.getTransform?.(),scale=Math.max(2,Math.min(4,Math.ceil(transform?Math.hypot(transform.a,transform.b):1)));
  const w=width*scale,h=height*scale;let cv=document.createElement('canvas');cv.width=w;cv.height=h;let ctx=cv.getContext('2d'),im=ctx.createImageData(w,h),pixels=im.data,zbuf=new Float32Array(w*h);zbuf.fill(-Infinity);
  for(const f of mesh.faces){
@@ -4436,7 +4445,7 @@ function finRasterArea(g,mesh,toProj,normal,left,top,width,height){
    }
   }
  }
- ctx.putImageData(im,0,0);g.drawImage(cv,left,top,width,height);
+ ctx.putImageData(im,0,0);if(returnRaster)return {cv,zbuf,scale};g.drawImage(cv,left,top,width,height);
 }
 function finAt(m,x,y){
  const p=q=>[q[0]+x,q[1]+y,q[2]];
@@ -5157,6 +5166,299 @@ function finishExtendedPlan(c,region,seed){
  return finDiversify(p,c,seed);
 }
 
+const CATHEDRAL_STONE=Object.freeze({
+ limestone:['#a68b70','#d1ba98','#dbc3a3','#ccb391','#e3ccab','#cfba9e'],
+ pale:['#aaa39a','#d7d3c9','#e5e0d4','#c8c3b9','#e9e5d9','#d3cfc5'],
+ sandstone:['#98765d','#c69b76','#d3aa86','#bb936f','#dfb693','#c9a07d'],
+ granite:['#77756d','#a7a49b','#bcb7ad','#97968e','#c5c0b7','#afaba2'],
+ brick:['#80604f','#b77d63','#c48b6e','#ab7059','#e2c7a6','#b98066']
+});
+const CATHEDRAL_ROOF=Object.freeze({
+ slate:[['#333640','#505361','#565967','#5e6069'],['#42434a','#656976','#747581','#706e74','#7c7c82']],
+ tile:[['#623b32','#985d48','#a66a50','#8d5544'],['#805244','#b77b5e','#c58a6b','#a96b54']],
+ copper:[['#45665c','#658577','#719183','#59796d'],['#5c8071','#8caa93','#96b39d','#7c9e8a']]
+});
+const CIVIC_PALETTE={
+ atlantique:{wall:'#b5ac99',trim:'#d1c5aa',base:'#8f897c',roof:'#646b73',cover:'slate',wood:'#685341',brick:'#9b7866'},
+ midi:{wall:'#c0a184',trim:'#d4b99a',base:'#a3907a',roof:'#a46d52',cover:'tile',wood:'#765741',brick:'#b17f60'},
+ champagne:{wall:'#b9ad99',trim:'#d0c3ab',base:'#8c8173',roof:'#847268',cover:'tile',wood:'#675344',brick:'#9e7764'},
+ hanse:{wall:'#a87763',trim:'#c5a68d',base:'#927e6b',roof:'#735a51',cover:'tile',wood:'#694e3e',brick:'#a4735f'}
+};
+function cvFace(m,x,y,z,w,h,col,mat='stone'){m.face([[x-w/2,y,z],[x+w/2,y,z],[x+w/2,y,z+h],[x-w/2,y,z+h]],col,mat);}
+function cvArch(m,x,y,z,w,h,p,kind='window'){
+ const r=w/2,sh=h-r,trim=kind==='door'?2.1:1.35,dark=kind==='door'?'#51483a':'#41494a';
+ // Stone jambs and voussoirs, with dark recessed openings and mullions.
+ cvFace(m,x,y+.10,z,w,sh,dark,'plain');
+ for(let i=0;i<10;i++){let a=i*Math.PI/10,b=(i+1)*Math.PI/10,point=(r,t)=>[x+Math.cos(t)*r,y+.12,z+sh+Math.sin(t)*r];m.face([[x,y+.12,z+sh],point(r,a),point(r,b)],dark,'plain');m.face([point(r,a),point(r+trim,a),point(r+trim,b),point(r,b)],i%2?p.trim:p.wall,'stone');}
+ for(let k of [-1,1])m.box(x+k*(r+trim/2),y+.45,z,trim,1.3,sh,p.trim,'stone');
+ if(kind==='door'){m.box(x,y+.27,z+1,w-1,.4,sh-1,'#65503d','plank');m.beam([x,y+.56,z+1],[x,y+.56,z+sh],.7,'#3f372e','wood');m.box(x+2,y+.68,z+sh*.49,1.3,.8,1.3,'#9b8b68','iron');}
+ else{m.box(x,y+.31,z+.6,.75,.6,sh-.1,p.trim,'stone');m.box(x,y+.42,z+.05,w+2.7,1.1,1.1,p.trim,'stone');if(w>=9)m.box(x,y+.34,z+sh*.5,w,.6,.65,p.trim,'stone');}
+}
+function cvSideWindow(m,x,y,z,w,h,p,side){
+ let a=x+side*.12;m.face([[a,y-w/2,z],[a,y+w/2,z],[a,y+w/2,z+h],[a,y-w/2,z+h]],'#41494a','plain');
+ for(let d of [-w/2-.6,w/2+.6])m.box(x+side*.2,y+d,z,1.1,1.3,h,p.trim,'stone');
+ m.box(x+side*.15,y,z+h,1.2,w+2.2,1.3,p.trim,'stone');m.box(x+side*.25,y,z,1.4,w+2.8,1.1,p.trim,'stone');if(w>7)m.box(x+side*.2,y,z,1.1,.85,h,p.trim,'stone');
+}
+function cvRoof(m,x,y,w,d,h,peak,p,frontGable=false){
+ let a=x-w/2,b=x+w/2,c=y-d/2,e=y+d/2,co=p.roof,mat=p.cover;
+ if(frontGable){
+  let slope=Math.hypot(w/2,peak-h);m.face([[a,c,h],[x,c,peak],[x,e,peak],[a,e,h]],co,mat,[[0,0],[0,slope],[d,slope],[d,0]]);m.face([[x,c,peak],[b,c,h],[b,e,h],[x,e,peak]],co,mat,[[0,slope],[0,0],[d,0],[d,slope]]);
+  for(let yy of [c,e]){m.face([[a,yy,h],[b,yy,h],[x,yy,peak]],p.wall,'stone');m.beam([a,yy,h],[x,yy,peak],1.6,p.trim,'stone');m.beam([x,yy,peak],[b,yy,h],1.6,p.trim,'stone');}
+  m.beam([x,c,peak+.25],[x,e,peak+.25],1.1,co,mat);
+ }else{
+  m.face([[a,c,h],[b,c,h],[b,y,peak],[a,y,peak]],co,mat);m.face([[a,y,peak],[b,y,peak],[b,e,h],[a,e,h]],co,mat);
+  for(let xx of [a,b])m.face([[xx,c,h],[xx,e,h],[xx,y,peak]],p.wall,'stone');
+  m.beam([a,y,peak+.25],[b,y,peak+.25],1.2,co,mat);
+ }
+}
+function cvChimney(m,x,y,z,p){m.box(x,y,z,5.5,6,12,p.brick,'brick');m.box(x,y,z+11,7,7.5,1.6,p.trim,'stone');m.box(x,y,z+12.6,4.1,4.5,.4,'#423a35','plain');}
+function cvMirror(m,y){const tr=q=>[q[0],2*y-q[1],q[2]];return {face:(q,col,mat)=>m.face(q.map(tr).reverse(),col,mat),box:(x,b,...r)=>m.box(x,2*y-b,...r),beam:(A,B,...r)=>m.beam(tr(A),tr(B),...r)};}
+function cvDormer(m,x,y,h,p,sign){
+ const width=12,depth=12,base=h-5,top=h+8;
+ m.box(x,y,base,width,depth,top-base,p.wall,'stone');
+ cvRoof(m,x,y,width+1,depth+1,top,top+7,p,true);
+ let z=base+5,face=y+sign*depth/2;
+ cvArch(mirrorIf(m,face,sign),x,face,z,5,8,p);
+}
+function mirrorIf(m,y,sign){return sign===1?m:cvMirror(m,y);}
+function cvBlock(m,a,b,w,d,h,p,opts={}){
+ let x=a+w/2,y=b+d/2,f=b+d,top=h,wall=opts.wood?'#bfb19b':p.wall;
+ m.box(x,y,0,w,d,h,wall,opts.wood?'plaster':p===CIVIC_PALETTE.hanse?'brick':'stone');
+ m.box(x,y,0,w+.3,d+.3,3,p.base,'stone');
+ m.box(x,y,h-2,w+.6,d+.6,2.1,p.trim,'stone');
+ let rows=h>=65?[11,31,51]:h>=43?[9,27]:[9],n=Math.max(2,Math.floor(w/24)),step=w/n;
+ for(let j=0;j<rows.length;j++){
+  for(let i=0;i<n;i++){
+   let xx=a+(i+.5)*step,z=rows[j];if(j===0&&opts.entry&&i===Math.floor(n/2))cvArch(m,xx,f,z-6,13,22,p,'door');else cvArch(m,xx,f,z,Math.min(11,step*.43),j===0?13:15,p);
+   if(!opts.joinBack)cvArch(cvMirror(m,b),xx,b,z,Math.min(9,step*.40),j===0?11:13,p);
+  }
+  if(j>0)m.box(x,f+.25,rows[j]-2,w,.8,1.15,p.trim,'stone');
+ }
+ for(let side of [-1,1])if(!(side<0?opts.joinLeft:opts.joinRight))for(let yy=b+13;yy<b+d-8;yy+=19)for(let z of rows)cvSideWindow(m,x+side*w/2,yy,z,7.5,12,p,side);
+ if(opts.wood){for(let xx=a+3;xx<a+w;xx+=step)m.box(xx,f+.35,h*.45,1.7,1.2,h*.50,p.wood,'wood');for(let z of [h*.45,h*.92])m.box(x,f+.35,z,w,1.4,1.8,p.wood,'wood');}
+ for(let xx of [a+1.7,a+w-1.7].filter((_,i)=>!(i===0?opts.joinLeft:opts.joinRight)))for(let z=4;z<h-3;z+=7)m.box(xx,f+.30,z,3.8,1.0,3.3,p.trim,'stone');
+ const rise=opts.rise||Math.min(28,d*.30);
+ cvRoof(m,x,y,w+.6,d+.7,h,h+rise,p,!!opts.gable);
+ if(opts.gable){cvArch(m,x,f+.44,h+2,7,Math.min(12,rise-3),p);if(!opts.joinBack)cvArch(cvMirror(m,b),x,b-.44,h+2,7,Math.min(12,rise-3),p);}
+ else if(h>=35&&w>=48&&d>=45){let n=Math.max(1,Math.floor(w/46));for(let j=0;j<n;j++){let xx=a+(j+.5)*w/n;if(opts.chimney&&Math.abs(xx-(a+w*.18))<9)continue;for(let sign of [-1,1]){let yy=y+sign*d*.25;cvDormer(m,xx,yy,h+rise*.5,p,sign);}}}
+ if(opts.chimney&&w>30)cvChimney(m,a+w*.18,b+d*.50,h+rise-5,p);
+}
+function cvLowWall(m,x,y,w,d,p,h=8){m.box(x,y,0,w,d,h,p.wall,'stone');m.box(x,y,h,w+.8,d+.8,1.2,p.trim,'stone');}
+function cvTower(m,x,y,w,d,h,p,grand){
+ m.box(x,y,0,w,d,h,p.wall,'stone');m.box(x,y,0,w+3,d+3,4,p.base,'stone');
+ for(let z of [25,h-36,h-5])m.box(x,y,z,w+1.8,d+1.8,2,p.trim,'stone');
+ for(let z of [12,35,57])if(z<h-27){cvArch(m,x,y+d/2,z,7,14,p);for(let a of [-1,1])cvSideWindow(m,x+a*w/2,y,z,6,12,p,a);}
+ cvArch(m,x,y+d/2,h-30,15,20,p);cvSideWindow(m,x+w/2,y,h-30,13,19,p,1);cvSideWindow(m,x-w/2,y,h-30,13,19,p,-1);
+ // Clock dial: face, ticks and hands are geometry, not an emblem.
+ let cy=y+d/2+.48,cz=h-43,R=7;for(let i=0;i<24;i++){let a=i*Math.PI/12,b=(i+1)*Math.PI/12;m.face([[x,cy,cz],[x+R*Math.cos(a),cy,cz+R*Math.sin(a)],[x+R*Math.cos(b),cy,cz+R*Math.sin(b)]],'#bcb49d','plain');}
+ for(let i=0;i<12;i++){let a=i*Math.PI/6;m.beam([x+Math.cos(a)*5.2,cy+.15,cz+Math.sin(a)*5.2],[x+Math.cos(a)*6.2,cy+.15,cz+Math.sin(a)*6.2],.55,'#625947','iron');}
+ m.beam([x,cy+.3,cz],[x+1,cy+.3,cz+4],.65,'#51493d','iron');m.beam([x,cy+.3,cz],[x-3,cy+.3,cz-1],.6,'#51493d','iron');
+ m.box(x,y,h,w+4,d+4,3,p.trim,'stone');
+ if(grand){let a=w/2+2,b=d/2+2,Z=h+3,T=h+39;for(let [A,B] of [[[-a,-b],[a,-b]],[[a,-b],[a,b]],[[a,b],[-a,b]],[[-a,b],[-a,-b]]])m.face([[x+A[0],y+A[1],Z],[x+B[0],y+B[1],Z],[x,y,T]],p.roof,p.cover);m.rod([x,y,T-1],[x,y,T+8],.9,'#806d48','iron',8);m.lathe(x,y,[[T+2,2],[T+5,2],[T+7,.6]],'#a08b5b','iron',10);}
+ else{for(let a of [-w/2+4,0,w/2-4])for(let b of [-d/2+2,d/2-2])m.box(x+a,y+b,h+3,6,4,6,p.wall,'stone');for(let a of [-w/2+2,w/2-2])m.box(x+a,y,h+3,4,6,6,p.wall,'stone');cvRoof(m,x,y,w-9,d-9,h+3,h+14,p);}
+}
+function pubRoof(m,x,y,w,d,h,peak,col,mat,closed=false){
+ let a=x-w/2,b=x+w/2,c=y-d/2,e=y+d/2;
+ m.face([[a,c,h],[b,c,h],[b,y,peak],[a,y,peak]],col,mat);
+ m.face([[a,y,peak],[b,y,peak],[b,e,h],[a,e,h]],col,mat);
+ for(let xx of [a,b]){m.beam([xx,c,h],[xx,y,peak],1.2,'#766044','wood');m.beam([xx,y,peak],[xx,e,h],1.2,'#766044','wood');
+ if(closed)m.face([[xx,c,h],[xx,e,h],[xx,y,peak]],'#b3a087','plaster');}
+ m.beam([a,y,peak+.35],[b,y,peak+.35],1.25,col,mat);
+}
+function pubBench(m,x,y,z=0){for(let dx of [-8,8])m.box(x+dx,y,z,2.4,5,4,'#88765a','wood');m.box(x,y,z+4,22,6,1.3,'#9b815b','plank');}
+function pubPillar(m,a,b,h,stone){if(stone){m.box(a,b,0,5.5,5.5,2.1,'#a99d88','stone');m.box(a,b,2.1,3.8,3.8,h-4.1,'#b3a58b','stone');m.box(a,b,h-2,5.4,5.4,2,'#a79a80','stone');}
+ else{m.box(a,b,0,4.6,4.6,2,'#a49984','stone');m.box(a,b,2,3.1,3.1,h-2,'#886d4b','wood');}}
+/* TL-04.31 — original, dimensionally compatible 25 m architectural assemblies. */
+function monAppearance(p,region){
+ const q=CIVIC_PALETTE[region]||CIVIC_PALETTE.atlantique;
+ if(!monChurch(p)&&monModel(p).kind!=='service')return q;
+ let S=CATHEDRAL_STONE[p.stone],R=CATHEDRAL_ROOF[p.roof];return {...q,wall:S[1],trim:S[3],base:S[0],brick:S[0],roof:R[0][2],cover:p.roof==='copper'?'iron':p.roof,wood:'#67523d'};
+}
+function monTurnMesh(m,d){
+ const T=([x,y,z])=>d===1?[160-y,x,z]:d===2?[160-x,160-y,z]:d===3?[y,160-x,z]:[x,y,z];
+ const B=(x,y)=>T([x,y,0]);
+ return {face:(q,...a)=>m.face(q.map(T),...a),box:(x,y,z,w,h,...a)=>m.box(...B(x,y).slice(0,2),z,d%2?h:w,d%2?w:h,...a),
+ beam:(a,b,...s)=>m.beam(T(a),T(b),...s),rod:(a,b,...s)=>m.rod(T(a),T(b),...s),lathe:(x,y,...a)=>m.lathe(...B(x,y).slice(0,2),...a),disk:(x,y,...a)=>m.disk(...B(x,y).slice(0,2),...a),vessel:(x,y,...a)=>m.vessel(...B(x,y).slice(0,2),...a)};
+}
+// Longitudinal profile: 21m total width, central nave 9.7m, aisles 5.2m,
+// 15m masonry, 20m ridge. Ends exactly at the cadastral edge.
+function churchCap(m,y,p,front=true,rose=false){
+ let a=front?m:cvMirror(m,y),z=96;
+ a.face([[49,y,z],[111,y,z],[80,y,130]],p.wall,'stone');
+ if(rose){
+  let Y=y+.32,c=77,r=15;for(let i=0;i<32;i++){let t=i*Math.PI/16,u=(i+1)*Math.PI/16,pt=(R,v)=>[80+R*Math.cos(v),Y,c+R*Math.sin(v)];a.face([[80,Y,c],pt(r,t),pt(r,u)],'#444b50','glass');a.face([pt(r,t),pt(r+2,t),pt(r+2,u),pt(r,u)],p.trim,'stone');if(i%4===0)a.beam([80,Y+.2,c],pt(r,t),1.25,p.trim,'stone');}
+ }
+ cvArch(a,80,y,7,24,44,p,'door');
+}
+function churchShell(m,x,a,b,w,h,col,closeN,closeS){
+ let l=x-w/2,r=x+w/2;
+ m.face([[l,a,0],[l,b,0],[l,b,h],[l,a,h]],col,'stone');
+ m.face([[r,b,0],[r,a,0],[r,a,h],[r,b,h]],col,'stone');
+ if(closeN)m.face([[r,a,0],[l,a,0],[l,a,h],[r,a,h]],col,'stone');
+ if(closeS)m.face([[l,b,0],[r,b,0],[r,b,h],[l,b,h]],col,'stone');
+ m.face([[l,a,h],[r,a,h],[r,b,h],[l,b,h]],col,'stone');
+}
+function churchBody(m,a,b,p,opts={}){
+ let h=96,r=130,c=80,w=62,aw=33, low=50,span=b-a,y=(a+b)/2;
+ // Exact mating planes; joined ends omit their decorative gable and end portal.
+ churchShell(m,c,a,b,w,h,p.wall,opts.capN,opts.capS);
+ for(let sign of [-1,1]){
+  const X=c+sign*(w/2+aw/2),edge=c+sign*(w/2+aw),join=c+sign*w/2;
+  churchShell(m,X,a,b,aw,low,p.wall,opts.capN,opts.capS);
+  m.face([[join,a,64],[edge,a,low],[edge,b,low],[join,b,64]],p.roof,p.cover);
+  m.box(edge-sign*.4,y,low-1.6,2.4,span,2,p.trim,'stone');
+  m.box(join,y,h-1.8,2.1,span,2.6,p.trim,'stone');
+  let steps=Math.max(1,Math.floor(span/34)),step=span/steps;
+  for(let i=0;i<steps;i++){
+   let yy=a+(i+.5)*step;
+   // Clerestory and aisle windows; deep tracery recesses and sill blocks.
+   cvSideWindow(m,join,yy,74,9,17,p,sign);cvSideWindow(m,edge,yy,20,10,19,p,sign);
+   if(opts.buttress!==false){
+    let bx=edge+sign*5;
+    m.box(bx,yy,0,8,7,36,p.base,'stone');
+    m.box(bx,yy,36,6,6,17,p.wall,'stone');
+    m.box(bx,yy,53,8,8,2,p.trim,'stone');
+    m.beam([bx,yy,51],[join+sign*2,yy,83],4,p.trim,'stone',5);
+    m.beam([bx,yy,54],[join+sign*2,yy,86],2,p.wall,'stone');
+    m.box(bx,yy,55,5,5,7,p.wall,'stone');
+    m.face([[bx-3,yy-3,62],[bx+3,yy-3,62],[bx,yy,73]],p.trim,'stone');
+    m.face([[bx+3,yy-3,62],[bx+3,yy+3,62],[bx,yy,73]],p.trim,'stone');
+    m.face([[bx+3,yy+3,62],[bx-3,yy+3,62],[bx,yy,73]],p.trim,'stone');
+    m.face([[bx-3,yy+3,62],[bx-3,yy-3,62],[bx,yy,73]],p.trim,'stone');
+   }
+  }
+ }
+ m.face([[49,a,h],[80,a,r],[80,b,r],[49,b,h]],p.roof,p.cover,[[a,0],[a,46],[b,46],[b,0]]);
+ m.face([[80,a,r],[111,a,h],[111,b,h],[80,b,r]],p.roof,p.cover,[[a,46],[a,0],[b,0],[b,46]]);
+ m.beam([80,a,r+.1],[80,b,r+.1],1.2,p.roof,p.cover);
+ if(opts.capN)churchCap(m,a,p,false,false);
+ if(opts.capS)churchCap(m,b,p,true,!!opts.rose);
+}
+function churchTower(m,x,y,p){
+ m.box(x,y,0,38,44,163,p.wall,'stone');m.box(x,y,0,40,46,5,p.base,'stone');
+ for(let z of [42,83,124,159])m.box(x,y,z,40,46,2.7,p.trim,'stone');
+ for(let z of [18,55,94,133]){cvArch(m,x,y+22,z,11,22,p);for(let n of [-1,1])cvSideWindow(m,x+n*19,y,z,10,20,p,n);}
+ m.box(x,y,163,42,48,4,p.trim,'stone');
+ for(let a of [-17,17])for(let b of [-20,20]){
+  m.box(x+a,y+b,167,5,5,9,p.wall,'stone');m.rod([x+a,y+b,176],[x+a,y+b,188],1.1,p.trim,'stone',6);
+ }
+ cvRoof(m,x,y,31,38,167,194,p,true);
+}
+function churchMesh(s,p,region){
+ let m=finBuilder(seedAt(p.x,p.y,431)),q=monAppearance(p,region),
+ joined=d=>monJoint(s,p,(d+p.dir*2)%8);
+ switch(p.type){
+  case 'church.west':
+   churchBody(m,0,151,q,{capN:!joined(0),capS:true,rose:true});
+   churchTower(m,29,125,q);churchTower(m,131,125,q);break;
+  case 'church.nave':churchBody(m,0,160,q,{capN:!joined(0),capS:!joined(4)});break;
+  case 'church.crossing':
+   churchBody(m,0,160,q,{capN:!joined(0),capS:!joined(4),buttress:false});
+   churchBody(monTurnMesh(m,1),0,160,q,{capN:!joined(2),capS:!joined(6),buttress:false});
+   // The intersecting four gabled roofs form an actual cruciform crossing.
+   m.box(80,80,95,24,24,43,q.wall,'stone');m.box(80,80,137,28,28,3,q.trim,'stone');
+   cvRoof(m,80,80,29,29,140,165,q);break;
+  case 'church.transept':
+   churchBody(m,6,160,q,{capN:true,capS:!joined(4)});
+   cvArch(cvMirror(m,6),80,6,30,18,37,q);break;
+  case 'church.choir':{
+   churchBody(m,65,160,q,{capS:!joined(4)});
+   let cx=80,cy=65;
+   const ring=(r,z)=>Array.from({length:9},(_,i)=>{let a=Math.PI+i*Math.PI/8;return [cx+r*Math.cos(a),cy+r*Math.sin(a),z]});
+   for(let [R,H,base] of [[64,50,0],[31,96,0]]){
+    let A=ring(R,base),B=ring(R,H),C=ring(R===64?31:0,R===64?64:130);
+    for(let i=0;i<8;i++){m.face([A[i],A[i+1],B[i+1],B[i]],q.wall,'stone');m.face([B[i],B[i+1],C[i+1],C[i]],q.roof,q.cover);
+     let [x,y]=B[i];m.box(x,y,0,4.2,4.2,H+1,q.trim,'stone');
+     let c=(i+.5)*Math.PI/8+Math.PI,a=cx+(R+.2)*Math.cos(c),b=cy+(R+.2)*Math.sin(c),t=[-Math.sin(c),Math.cos(c)];
+     if(R===31)m.face([[a-t[0]*3,b-t[1]*3,73],[a+t[0]*3,b+t[1]*3,73],[a+t[0]*3,b+t[1]*3,88],[a-t[0]*3,b-t[1]*3,88]],'#42484a','glass');
+    }
+   }break;}
+ }
+ // The slate courses share a world-space texture phase across roof joints.
+ let F=eqFrame(p.x*P+80,p.y*P+80,(4+2*p.dir)%8);
+ for(let f of m.faces)if(f.mat===q.cover&&f.col===q.roof){
+  f.seed=43191;
+  f.uv=f.q.map(a=>{let [x,y,z]=F.world([a[0]-80,a[1]-80,a[2]]);return [Math.abs(f.n[0])>Math.abs(f.n[1])?y:x,Math.abs(f.n[0])>Math.abs(f.n[1])?x:y];});
+ }
+ return m;
+}
+function monServiceMesh(s,p,region){
+ let m=finBuilder(seedAt(p.x,p.y,431)),q=monAppearance(p,region),level=p.level,high=24+(level-1)*11;
+ // Buildings occupy working edges, leaving a continuous yard in front.
+ let block=(a,b,w,d,h,o={})=>cvBlock(m,a,b,w,d,h,q,o);
+ const timber='#71553a',iron='#57544d';
+ if(p.type==='fort.barracks'){block(5,9,150,76,high+11,{entry:true,rise:26,chimney:true});block(5,85,42,66,high-1,{entry:true,wood:true,rise:17});}
+ else if(p.type==='fort.store'){block(5,9,150,84,high+2,{rise:25,entry:true,wood:true});for(let i=0;i<4;i++){let x=22+i*23;m.box(x,111,0,17,14,10,timber,'plank');m.beam([x-7,104,11],[x+7,118,11],1.6,timber,'wood');}}
+ else if(p.type==='fort.smithy'){block(8,9,100,67,high,{entry:true,rise:23,chimney:true});m.box(123,36,0,25,26,10,q.wall,'stone');m.box(123,36,10,19,19,3,'#463c31','coal');m.box(122,40,13,9,8,3,'#54433c','iron');m.box(120,36,13,3,4,2,'#b07a4d','iron');m.box(123,12,0,12,12,37,q.brick,'brick');for(let x of [25,75]){m.box(x,104,0,20,10,4,timber,'wood');m.box(x,104,4,14,5,4,iron,'iron');m.beam([x-6,104,8],[x+9,104,8],2.4,iron,'iron');}}
+ else if(p.type==='fort.kitchen'){block(6,7,97,79,high+3,{rise:26,entry:true,chimney:true});block(104,7,50,79,high-2,{entry:true,rise:17});for(let x of [25,52,79]){m.vessel(x,111,0,6,10,timber,'plank','#705b45',.68,16);m.box(x,111,3,12.6,12.6,1,iron,'iron');}}
+ else if(p.type==='church.sacristy'){block(4,5,106,108,high+8,{entry:true,gable:true,rise:29});cvLowWall(m,135,80,4,138,q,8);}
+ return m;
+}
+function monYardMesh(p,region){
+ let m=finBuilder(seedAt(p.x,p.y,431)),q=CIVIC_PALETTE[region]||CIVIC_PALETTE.atlantique,T='#806347',I='#55534a';
+ // Trough, stacked firewood, a worktable and sheltered supplies at perimeter.
+ for(let x of [17,33,49])for(let z of [2,6,10])m.rod([x,12,z],[x,36,z],2.4,T,'wood',9);
+ for(let x of [18,52])m.box(x,18,0,4,38,4,T,'wood');
+ m.box(127,23,0,17,36,9,T,'plank');m.box(127,23,9,18,37,1,I,'iron');m.box(127,23,10,14,33,.3,'#6d8383','water');
+ for(let x of [22,52])m.box(x,125,0,3,4,8,T,'wood');m.box(37,125,8,40,15,2,T,'plank');
+ for(let x of [27,38,49])m.beam([x,121,10],[x+4,130,10],.8,I,'iron');
+ return m;
+}
+function monCivicMesh(s,p,region){
+ let m=finBuilder(seedAt(p.x,p.y,430)),q=CIVIC_PALETTE[region]||CIVIC_PALETTE.atlantique,front=P-2,dir=(4+2*p.dir)%8,d=monModel(p);
+ // One reserved grid cell; modules meet adjoining fronts without artificial green gaps.
+ const rear=neighbor(s,p.x,p.y,(dir+4)%8),rearPart=rear?.kind==='monument87'?monPartAt(s,p.x+DIRS[(dir+4)%8][0],p.y+DIRS[(dir+4)%8][1]):null;
+ const group=monAt(s,p.x,p.y),solid=q=>q&&monModel(q).kind==='civic'&&!['civic.gallery','civic.tower'].includes(q.type);
+ const contact=d=>{let [u,v]=DIRS[d],q=monPartAt(s,p.x+u,p.y+v);return monAt(s,p.x+u,p.y+v)===group&&solid(q)&&q.dir===p.dir;};
+ let joinLeft=contact((dir+2)%8),joinRight=contact((dir+6)%8),joinBack=rearPart&&rear.monId===at(s,p.x,p.y).monId&&monModel(rearPart).kind==='civic',depth=joinBack?158:103,back=front-depth,h=36+(p.level-1)*15;
+ const xl=joinLeft?0:1,xr=joinRight?160:159;
+ const options={joinLeft,joinRight,joinBack};
+ if(p.type==='civic.tower'){cvBlock(m,1,front-80,48,80,31,q,{rise:17});cvBlock(m,111,front-80,48,80,31,q,{rise:17});cvTower(m,80,front-45,62,86,80+(p.level-1)*30,q,p.level>=2);}
+ else if(p.type==='civic.gallery'){
+  for(let x=5;x<=155;x+=25){pubPillar(m,x,front-7,29,true);pubPillar(m,x,front-45,29,true);}
+  for(let y of [front-7,front-45])m.beam([1,y,29],[159,y,29],3,q.trim,'stone');
+  pubRoof(m,80,front-26,158,43,29,42,q.roof,q.cover,true);
+ }
+ else if(p.type==='court.stable'){cvBlock(m,1,front-75,158,75,25,q,{entry:true,wood:true,rise:19,chimney:false});}
+ else{
+  // More pronounced identity per function: court's paired arches, council gable,
+  // archive roof and half-timbered guild front, not code colors.
+  let opts={...options,entry:true,rise:25+(p.level-1)*4,chimney:true,gable:p.type==='civic.hall'||p.type==='civic.council',wood:p.type==='civic.guild'};
+  if(p.type==='civic.hall'&&p.level===3){cvBlock(m,xl,back,41-xl,depth,h-16,q,{rise:19,chimney:true,joinRight:true,joinLeft,joinBack});cvBlock(m,41,back,78,depth,h,q,{entry:true,gable:true,rise:39,joinLeft:true,joinRight:true,joinBack});cvBlock(m,119,back,xr-119,depth,h-16,q,{rise:19,chimney:true,joinLeft:true,joinRight,joinBack});}
+  else cvBlock(m,xl,back,xr-xl,depth,p.type==='civic.archive'?h-8:h,q,opts);
+ }
+ return m;
+}
+// Small bounded cache of native depth bands. Each band is clipped to its
+// pixel ownership; high roofs may project onto neighbouring cadastral cells.
+const MON_MESH_CACHE=new Map();
+function monMeshBands(g,s,p,region,mesh){
+ let dir=(4+2*p.dir)%8,F=eqFrame(80,80,dir),[u,v]=DIRS[dir],proj=a=>{let q=[a[0]-80,a[1]-80,a[2]];return [...F.p(q),F.depth(q)];};
+ let dst=mesh.faces.flatMap(f=>f.q.map(proj)),l=Math.floor(Math.min(...dst.map(a=>a[0])))-2,t=Math.floor(Math.min(...dst.map(a=>a[1])))-2,r=Math.ceil(Math.max(...dst.map(a=>a[0])))+2,b=Math.ceil(Math.max(...dst.map(a=>a[1])))+2;
+ let {cv,zbuf,scale}=finRasterArea(g,mesh,proj,n=>[v*n[0]+u*n[1],-u*n[0]+v*n[1],n[2]],l,t,r-l,b-t,true);
+ const width=cv.width,height=cv.height,src=cv.getContext('2d').getImageData(0,0,width,height),owner=new Int16Array(width*height),bands=new Map(),lift=CAMERA127.heightLift;
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){let k=y*width+x;if(!src.data[k*4+3])continue;let dy=t+(y+.5)/scale,Y=(dy+lift*zbuf[k])/(1+lift*lift),band=Math.floor(Y/20),q=bands.get(band);owner[k]=band;if(q){q.a=Math.min(q.a,y);q.b=Math.max(q.b,y);}else bands.set(band,{a:y,b:y});}
+ let items=[],bytes=0;for(let [z,q] of bands){let h=q.b-q.a+1,img=off(width,h),ctx=img.getContext('2d'),im=ctx.createImageData(width,h);for(let yy=q.a;yy<=q.b;yy++)for(let x=0;x<width;x++){let k=yy*width+x;if(owner[k]===z&&src.data[4*k+3]){let i=((yy-q.a)*width+x)*4;im.data.set(src.data.subarray(4*k,4*k+4),i);}}ctx.putImageData(im,0,0);items.push({img,z:(z+.5)*20,x:l,y:t+q.a/scale,w:width/scale,h:h/scale});bytes+=width*h*4;}
+ return {items,bytes};
+}
+function monMeshObjects(g,s,p,region,objects){
+ let d=monModel(p),adj=[0,2,4,6].map(z=>{let [u,v]=DIRS[z],q=monPartAt(s,p.x+u,p.y+v);return q&&monAt(s,p.x+u,p.y+v)===monAt(s,p.x,p.y)?[q.type,q.dir,q.level,q.stone,q.roof]:null;}),key=JSON.stringify([p.type,p.dir,p.level,p.stone,p.roof,p.x+originX04,p.y+originY04,region,adj]);
+ let raster=MON_MESH_CACHE.get(key);
+ if(raster){MON_MESH_CACHE.delete(key);MON_MESH_CACHE.set(key,raster);}
+ else{let mesh=d.kind==='church'?churchMesh(s,p,region):d.kind==='service'?monServiceMesh(s,p,region):d.kind==='yard'?monYardMesh(p,region):monCivicMesh(s,p,region);raster=monMeshBands(g,s,p,region,mesh);let bytes=[...MON_MESH_CACHE.values()].reduce((n,q)=>n+q.bytes,0);while(MON_MESH_CACHE.size&&(bytes+raster.bytes>24*1024*1024||MON_MESH_CACHE.size>=36)){let k=MON_MESH_CACHE.keys().next().value;bytes-=MON_MESH_CACHE.get(k).bytes;MON_MESH_CACHE.delete(k);}if(raster.bytes<24*1024*1024)MON_MESH_CACHE.set(key,raster);}
+ for(let a of raster.items)objects.push({z:p.y*P+a.z,draw:()=>g.drawImage(a.img,p.x*P+a.x,p.y*P+a.y,a.w,a.h)});
+}
+
+/* Adapt original TL04.32 single-cell meshes to the solo district's cell records. */
+const monModel=p=>MON87[p?.type];
+const monPartAt=(s,x,y)=>at(s,x,y)?.mon87||null;
+const monAt=(s,x,y)=>at(s,x,y)?.monId??null;
+const monChurch=p=>monModel(p)?.kind==='church';
+function monPorts(p){return monChurch(p)?monModel(p).ports.map(d=>(d+2*p.dir)%8):[];}
+function monJoint(s,p,d){if(!monPorts(p).includes(d))return false;let [u,v]=DIRS[d],q=monPartAt(s,p.x+u,p.y+v);return monChurch(q)&&monAt(s,p.x,p.y)===monAt(s,q.x,q.y)&&monPorts(q).includes((d+4)%8);}
+function monumentGround87(g,s,x,y,c){let urban=[0,2,4,6].some(d=>{let n=neighbor(s,x,y,d);return isPlace(n)||isRoad(n)&&n.level>=3||isHome(n)&&n.family!=='rural'||n?.monId===c.monId&&MON87[n.mon87?.type]?.family==='civil'});groundPatch(g,x*P,y*P,P,P,urban||MON87[c.mon87.type].family==='civil'?'paved':'gravel',seedAt(x,y,430))}
+function monumentObjects87(g,s,x,y,c,region,objects){let p=c.mon87;if(MON87[p.type].kind!=='court')monMeshObjects(g,s,p,region,objects);else objects.push({z:y*P+P-3,draw:()=>{let m=finBuilder(seedAt(x,y,430));pubBench(m,30,135);pubBench(m,130,135);let F=eqFrame(x*P+80,y*P+80,4),to=a=>{let q=[a[0]-80,a[1]-80,a[2]];return [...F.p(q),F.depth(q)]};finRasterArea(g,m,to,n=>n,x*P,y*P,P,P)}})}
+
 const cache8=new Map()
 function image(type,variant,level,season,herd=0,age=2,dir=4,region="midi"){
  let key=[...arguments].join('/')
@@ -5291,9 +5593,9 @@ function cost04(p,op,value){
   if(op==='module')return {wood:3,stone:1,labour:1};
   throw Error('Travaux inconnus')
 }
-function order04(s,a){
-  const h=s.hamlet,p=h.plots.find(p=>p.parcelId===a.k),map=occupied04(s);
-  check8(isUrban04(p),'Parcelle urbaine inconnue');check8(!p.build86?.owner,'Travaux privés : nouveau contrat requis (à intégrer).');
+function transform04(s,p,a){
+  const map=occupied04(s);
+  check8(isUrban04(p),'Parcelle urbaine inconnue');
   if(a.op==='upgrade'){check8(p.type!=='place'&&lev04(p)<maxUrban85(p),'Niveau maximal');p.urbanLevel=lev04(p)+1}
   else if(a.op==='frontage'){check8(p.type==='maison'&&lev04(p)>=3,'Habitat de niveau 3 minimum');if(a.value===null){check8(p.street04!==undefined,'Maison non intégrée à la voie');delete p.street04}else{check8(Number.isInteger(a.value)&&neighbors04(p.parcelId).includes(a.value)&&map.get(a.value)?.type==='chemin'&&p.street04!==a.value,'Voie riveraine indisponible');p.street04=a.value}}
   else if(a.op==='trade'){check8(p.type==='maison'&&lev04(p)>=3&&family04(p)!=='rural'&&(a.value===null||Object.hasOwn(homeTrade84,a.value)),'Il faut une maison urbaine de niveau 3 et un métier compatible');check8((p.activity04??null)!==a.value,'Métier déjà installé');if(a.value!==null){check8(tradeAccess84(p,map),'Local sans accès à la voirie');p.activity04=a.value;p.status='En attente';p.age=0;delete p.stop;delete p.dedicated;delete p.first}else{delete p.activity04;delete p.age;delete p.status;delete p.stop;delete p.dedicated;delete p.first;p.lastWorked=-1}}
@@ -5302,11 +5604,7 @@ function order04(s,a){
   else if(a.op==='surface'){check8(Object.hasOwn(URBAN04.surfaces,a.value)&&surface04(p)!==a.value,'Revêtement indisponible');p.surface04=a.value}
   else if(a.op==='module'){check8(p.type==='maison'&&['annex','arcade'].includes(a.value),'Module inconnu');const has=module04(p).includes(a.value);check8(has||a.value!=='arcade'||arcade04(p,map),'Une arcade nécessite une maison urbaine donnant sur une place ou une rue au niveau 5');p.modules04=has?module04(p).filter(x=>x!==a.value):[...module04(p),a.value]}
   else throw Error('Travaux inconnus');
-  // Price based on pre-upgrade stage; changes occur on a normalized copy.
-  const prior=a.op==='upgrade'?{...p,urbanLevel:p.urbanLevel-1}:p,cost=cost04(prior,a.op,a.value);
-  check8(h.stock.wood>=cost.wood&&h.stock.stone>=cost.stone,'Matériaux insuffisants');
-  check8(TLGAME.remaining(h)>=cost.labour,'Travail insuffisant ce mois-ci');
-  h.stock.wood-=cost.wood;h.stock.stone-=cost.stone;h.labourUsed+=cost.labour;
+  return p;
 }
 function roadNetwork04(s){
   const map=occupied04(s),seen=new Set(),q=neighbors04(s.parcelId).filter(k=>map.get(k)?.type==='chemin');
@@ -5320,7 +5618,7 @@ function transport04(s,k,network){
 function detail04(s,p){
   const map=occupied04(s),n=lev04(p),buttons=(op,choices,current)=>Object.entries(choices).filter(([v])=>v!==current).map(([v,label])=>btn(op,label,v)).join('');
   const btn=(op,label,value)=>{const a={type:'urban04',op,k:p.parcelId,value},cost=cost04(p,op,value),detail=[cost.wood?cost.wood+' bois':'',cost.stone?cost.stone+' pierre':'',cost.labour+' travail'].filter(Boolean).join(' · ');
-    return gameActionButton(geo,s,a,label,detail)};
+    return gameActionButton(geo,s,a,'Planifier · '+label,detail)};
   let body='<p>'+ (p.type==='maison'?n+' / 10 · '+URBAN04.families[family04(p)]+' · '+(n*4-(activeTrade84(p)?4:0))+' places':p.type==='chemin'?URBAN04.levels[n-1]+' · niveau '+n+' / 4 · '+URBAN04.widths[width04(p)]+' · '+links04(geo,p.parcelId,map).length+' raccord(s)':'Place publique · 625 m²')+'</p>';
   if(p.type!=='place'&&n<maxUrban85(p))body+=btn('upgrade',p.type==='chemin'?'Améliorer : '+URBAN04.levels[n]:'Agrandir au niveau '+(n+1));
   if(p.type==='chemin')body+='<h4>Largeur de la voie</h4>'+buttons('width',URBAN04.widths,width04(p));
@@ -5390,7 +5688,7 @@ const inv8=(h,k)=>['food','wood','stone'].includes(canonical84(k))?h.stock:h.e.s
 const get8=(h,k)=>inv8(h,k)[canonical84(k)]||0
 function put8(h,k,n){k=canonical84(k);let o=inv8(h,k);check8(get8(h,k)+n>=0,'Manque de '+item8(k));o[k]=get8(h,k)+n}
 const log8=(h,msg)=>{h.e.logs.unshift(TLGAME.date(h.month)+' · '+msg);h.e.logs.length=Math.min(48,h.e.logs.length)}
-const cap8=h=>120+sum8(h.plots.map(p=>['agri.barn','grenier','agri.farm'].includes(p.type)?90*p.level:0))
+const cap8=h=>120+sum8(h.plots.filter(p=>!p.life87?.abandoned).map(p=>['agri.barn','grenier','agri.farm'].includes(p.type)?90*p.level:0))
 const price84extra={potasse:3,suif:2,meches:2,chiffons:2,peaux:3,tanin:2,argile:1,sable:1,liant:2,planches:3,cercles:4,tonneaux:7,verre:6,bougies:4,savon:4,papier:5,parchemin:8,fil:3,outils:4,epices:4,sacs:2,fioles:3,herbs:2,meat:3,repas:4,charcuterie:4,poissonprepare:4,epiceries:4,remedes:5,vetements:7,chaussures:6,meubles:8};
 const price8={...price84extra,grain:1,wood:2,stone:2,food:2,sel:2,chanvre:2,colorant:3,farine:2,pain:3,wool:3,drap:9,cuir:6,pots:5,fer:6,pieces:10,wine:5,cheese:5,biere:4,cordage:6,briques:4,fish:2,cuivre:6,etain:6}
 function order8(s,a){
@@ -5432,7 +5730,7 @@ function order8(s,a){
 }
 function tick8(s){
  let h=s.hamlet,e=h.e,m=h.month%12,cl=weather8(s,h.month),pop=TLGAME.population(h),before=h.stock.food
- let ox=h.plots.find(p=>p.v==='oxen'&&p.herd>=2&&!p.stop),boost=e.teams[0].gear&&ox&&get8(h,'fodder')>=2
+ let ox=h.plots.find(p=>p.v==='oxen'&&p.herd>=2&&!p.stop&&usable87(p)&&!activeWork87(h,p.parcelId)),boost=e.teams[0].gear&&ox&&get8(h,'fodder')>=2
  let budget=e.teams.map((t,i)=>t.n*(8+(i===0?boost?6:0:t.gear?4:0)+Math.min(3,Math.floor(t.xp/10))))
  e.teams.forEach(t=>t.days=0);let delivered=0
  e.cargo=e.cargo.filter(q=>{
@@ -5450,7 +5748,7 @@ function tick8(s){
  if(i<0)continue
  p.age++;p.status='Repos'
  if(t==='land.wood'&&m===0)p.left=Math.min(140,p.left+8)
- if(p.stop){p.status='Suspendu';continue}
+ if(activeWork87(h,p.parcelId)){p.status='Travaux en cours';continue}if(!usable87(p)){p.status='Hors service';continue}if(p.stop){p.status='Suspendu';continue}
  let pool=budget;if(p.dedicated){if(reserved[i]>=e.teams[i].n){p.status='Poste vacant';continue}const days=Math.floor(budget[i]/(e.teams[i].n-reserved[i]));reserved[i]++;budget[i]-=days;pool=[];pool[i]=days}
  if(i===0&&v==='fallow'){p.soil=Math.min(100,p.soil+2);p.status='Jachère';continue}
  if(i===0&&p.sown&&m>=8){p.sown=false;p.status='Moisson perdue';log8(h,p.status);continue}
@@ -5484,14 +5782,14 @@ function tick8(s){
  let missing=entries(input).filter(([r,n])=>get8(h,r)<n+(r==='grain'?e.reserve:0))
  if(missing.length){p.status='Manque · '+fmt8(Object.fromEntries(missing));continue}
  for(let [r,n] of entries(input))put8(h,r,-n)
- if(keys(out).length){ship(p,out,q?.delay||0);p.status=fmt8(out)}
+ if(keys(out).length){out=wearOutput87(p,out);ship(p,out,q?.delay||0);p.status=fmt8(out)}
  e.teams[i].days+=cost;pool[i]-=cost;e.teams[i].xp++;p.lastWorked=h.month
- if(p.level>1&&q&&!q.deposit)for(let j=1;j<p.level&&pool[i]>=cost&&entries(input).every(([r,n])=>get8(h,r)>=n+(r==='grain'?e.reserve:0));j++){for(let [r,n] of entries(input))put8(h,r,-n);ship(p,out,q.delay||0);e.teams[i].days+=cost;pool[i]-=cost}
+ if(p.level>1&&q&&!q.deposit)for(let j=1;j<p.level&&pool[i]>=cost&&entries(input).every(([r,n])=>get8(h,r)>=n+(r==='grain'?e.reserve:0));j++){for(let [r,n] of entries(input))put8(h,r,-n);ship(p,wearOutput87(p,q.outputs),q.delay||0);e.teams[i].days+=cost;pool[i]-=cost}
  }
- if(e.auto&&get8(h,'farine')>=8&&get8(h,'combustible')>=3&&!h.plots.some(p=>(p.type==='prod.bakery'||p.activity04==='boulangerie')&&!p.stop)&&TLGAME.remaining(h)>0){put8(h,'farine',-8);put8(h,'combustible',-3);put8(h,'pain',9);h.labourUsed++;log8(h,'Cuisson domestique · 9 pains')}
+ if(e.auto&&get8(h,'farine')>=8&&get8(h,'combustible')>=3&&!h.plots.some(p=>(p.type==='prod.bakery'||p.activity04==='boulangerie')&&!p.stop&&usable87(p)&&!activeWork87(h,p.parcelId))&&TLGAME.remaining(h)>0){put8(h,'farine',-8);put8(h,'combustible',-3);put8(h,'pain',9);h.labourUsed++;log8(h,'Cuisson domestique · 9 pains')}
  if(e.auto)for(let r of ['fish','milk','meat','eggs','vegetables','pain','repas','charcuterie','poissonprepare','fruit','apple','cheese','butter','dryfruit','honey','legumes','orge','grain']){
  let n=Math.max(0,Math.min(get8(h,r)-(r==='grain'?e.reserve:0),Math.min(pop*2,TLGAME.storage(h))-h.stock.food));put8(h,r,-n);put8(h,'food',n)}
- let lost=0;for(let r of ['fish','milk','meat','grapes','fruit','vegetables','eggs','pain']){let n=Math.floor(get8(h,r)*(h.plots.some(p=>p.type==='prod.cellar')?.08:.23));put8(h,r,-n);lost+=n}
+ let lost=0;for(let r of ['fish','milk','meat','grapes','fruit','vegetables','eggs','pain']){let n=Math.floor(get8(h,r)*(h.plots.some(p=>p.type==='prod.cellar'&&usable87(p)&&!activeWork87(h,p.parcelId))?.08:.23));put8(h,r,-n);lost+=n}
  for(let b of e.neighbors){
  if(!active8(h,b)){if(b.foundedAt===h.month+1)log8(h,'Fondation du hameau voisin de '+b.name);continue}
  if(m===5)b.grain+=b.fields*45
@@ -5521,20 +5819,20 @@ function detail8(p,h){
  (i===0?`<p>Fertilité ${Number(p.soil)} % · ${p.sown?'Semé':'Sol disponible'}</p>`+b('Fumer · 2 fumier','manure')+(p.irrigated?'Irrigué':b('Irriguer · 2 bois','drain')):'')+
  (i===1?`<p>${Number(p.herd)} / ${animals8[p.v]*p.level} bêtes</p>`+b('Acheter · 4 d','herd')+b('Abattre','meat'):'')+
  '<div style="clear:both"></div>'+(!p.sown&&!p.herd&&p.type!=='prod.mine'&&!['bois','pierre'].includes(p.type)?entries(d.variants).filter(([v])=>v!==p.v).map(([v,n])=>button8(n,'variant',{k,v})).join(''):'')+
- (i>=0?b(p.stop?'Reprendre':'Suspendre','stop')+b(p.dedicated?'Libérer le poste':'Réserver un adulte','assign')+b(p.first?'Prioritaire ✓':'Prioriser','first')+link8('Équipes'):'')+b('Pivoter','turn')+(p.level<Math.min(3,A8.ruralMaxLevel(kind8(p)))?b('Agrandir · 5 bois, 3 pierre','upgrade'):''))
+ (i>=0?b(p.stop?'Reprendre':'Suspendre','stop')+b(p.dedicated?'Libérer le poste':'Réserver un adulte','assign')+b(p.first?'Prioritaire ✓':'Prioriser','first')+link8('Équipes'):'')+b('Pivoter','turn')+(!agricultureNoLevel87(p)&&p.level<Math.min(3,A8.ruralMaxLevel(kind8(p)))?b('Planifier agrandissement · 5 bois, 3 pierre','upgrade'):''))
 }
 function shop8(s,k){
  let h=s.hamlet,html='',open=true
  for(let [cat,filter] of [['Habitat, voirie et champs',t=>!builds8[t]],['Exploitations et élevage',t=>t.startsWith('agri.')],['Manufactures et artisanat',t=>Object.hasOwn(A8.INDUSTRY_EXTENSION,t)],['Transformation et industries',t=>builds8[t]&&!t.startsWith('agri.')&&!Object.hasOwn(A8.INDUSTRY_EXTENSION,t)]]){
  html+='<details '+(open?'open':'')+'><summary>'+cat+'</summary>'
  open=false
- for(let [t,d] of entries(TLGAME.BUILD).filter(([t])=>filter(t))){
+ for(let [t,d] of entries(TLGAME.BUILD).filter(([t])=>filter(t)&&!MON87[t])){
  let reason='';try{TLGAME.canPlan(geo,s,k,t)}catch(err){reason=err.message}
  let a=quote85(s,t),p=site8({type:t,parcelId:k})
  html+=`<button class="buy8" data-action="${esc(JSON.stringify({type:'project85',op:'plan',building:t,k}))}" ${reason?'disabled':''}>${p.v?shopIcon8(p,h.month):''}<b>Planifier · ${esc(d.name)}</b><br>${a.wood} bois · ${a.stone} pierre · ${a.days} journées<small>${esc(reason||d.desc)}</small></button>`
  }
  html+='</details>'}
- return '<div class="e8">'+html+'</div>'
+ return '<div class="e8">'+html+monumentShop87(s,k)+'</div>'
 }
 function dashboard8(s){
  let h=s.hamlet,e=h.e,b=button8,pop=TLGAME.population(h),v=tab8,html='',m=h.month,sites=h.plots.filter(isSite84)
@@ -5583,7 +5881,7 @@ function routes04(s){
  const map=occupied04(s),dist=new Map([[s.parcelId,0]]),previous=new Map(),heap=[[0,s.parcelId]];
  const push=v=>{let i=heap.length;heap.push(v);while(i){const p=(i-1)>>1;if(heap[p][0]<=v[0])break;heap[i]=heap[p];i=p}heap[i]=v};
  const pop=()=>{const v=heap[0],last=heap.pop();if(heap.length){let i=0;while(i*2+1<heap.length){let j=i*2+1;if(j+1<heap.length&&heap[j+1][0]<heap[j][0])j++;if(heap[j][0]>=last[0])break;heap[i]=heap[j];i=j}heap[i]=last}return v};
- const cost=k=>{const p=map.get(k);return p.type==='chemin'?lev04(p)>=3?1:lev04(p)>=2?1.5:2:p.type==='place'?2:p.type==='camp'?0:4};
+ const cost=k=>{const p=map.get(k);return p.type==='chemin'?(lev04(p)>=3?1:lev04(p)>=2?1.5:2)*(1+Math.max(0,800-condition87(p))/800):p.type==='place'?2:p.type==='camp'?0:4};
  while(heap.length){
   const [d,k]=pop();if(d!==dist.get(k))continue;
   const next=[...neighbors04(k).filter(n=>map.has(n)),...neighbors04(k,true).filter(n=>diagonal04(geo,k,n,map))];
@@ -5607,6 +5905,7 @@ function district04(s,visible){
    const k=TL06.idx(x,y),p=map.get(k);let c;
    if(p?.type==='maison')c={kind:'home',level:lev04(p),family:family04(p),activity:p.activity04||'none',modules:module04(p),surfacePolicy:surface04(p),landOwner:'commun'};
    else if(p?.type==='chemin')c={kind:'road',level:roadVisual85(lev04(p)),width:width04(p),template:'auto',rotation:0,mask:null,streets:[],arms:{},frontages:{},surfacePolicy:surface04(p),landOwner:'commun'};
+   else if(p?.mon87)c={kind:'monument87',monId:p.mon87.group,mon87:{...p.mon87,type:p.type,x:x-left,y:y-top,stone:'limestone',roof:'slate'}};
    else if(p?.type==='place')c={kind:'place',level:1,surfacePolicy:surface04(p),landOwner:'commun'};
    else if(p?.v){c={kind:'agri',type:kind8(p),variant:p.v,level:p.level,dir:p.dir,herd:p.herd,age:Math.min(3,Math.floor(p.age/12)),landOwner:'commun'};if(recipe8(p)?.deposit)deposits[cells.length]={key:recipe8(p).deposit,remaining:p.left,initial:Math.max(120,p.left)}}
    else c={kind:p?.type==='camp'?'camp':p||geo.inspect(k)?.water?'blocked':'empty'};
@@ -5632,6 +5931,240 @@ function validateFrontages04(s){
  for(const k of roads){const {x,y}=TLGAME.coords(k),d=district04(s,{sx:x,sy:y,ex:x+1,ey:y+1});
   check8(A8.validateDistrict04(d.cells,d.w,d.h,{x:d.left,y:d.top},x,y),'Ce tracé ne laisse plus la place aux façades existantes.')}
 }
+/* TL-08.7: alterations share the exact same crew, stock, escrow and progress
+   register as construction. Buildings remain on the cadastral map until commit. */
+const MON87=Object.freeze({
+ 'church.west':{name:'Église · façade et tours',kind:'church',family:'religieux',ports:[0],root:true},
+ 'church.nave':{name:'Église · travée de nef',kind:'church',family:'religieux',ports:[0,4]},
+ 'church.crossing':{name:'Église · croisée du transept',kind:'church',family:'religieux',ports:[0,2,4,6]},
+ 'church.choir':{name:'Église · chœur et chevet',kind:'church',family:'religieux',ports:[4]},
+ 'church.transept':{name:'Église · bras du transept',kind:'church',family:'religieux',ports:[4]},
+ 'church.sacristy':{name:'Sacristie et trésor',kind:'service',family:'religieux'},
+ 'civic.hall':{name:'Maison commune / hôtel de ville',kind:'civic',family:'civil',root:true},
+ 'civic.justice':{name:'Salle de justice',kind:'civic',family:'civil'},
+ 'civic.guild':{name:'Maison de corporation',kind:'civic',family:'civil'},
+ 'civic.archive':{name:'Archives et registres',kind:'civic',family:'civil'},
+ 'civic.council':{name:'Salle du conseil',kind:'civic',family:'civil'},
+ 'civic.tower':{name:'Beffroi communal',kind:'civic',family:'civil'},
+ 'civic.wing':{name:'Aile administrative',kind:'civic',family:'civil'},
+ 'civic.gallery':{name:'Galerie publique',kind:'civic',family:'civil'},
+ 'civic.courtyard':{name:'Cour institutionnelle',kind:'court',family:'civil'}
+});
+const monBuild87=Object.fromEntries(entries(MON87).map(([id,d])=>[id,{name:d.name,desc:'Module '+d.family+' · ensemble architectural',wood:d.kind==='court'?2:d.root?12:6,stone:d.kind==='court'?4:d.root?22:14,labour:d.kind==='court'?2:d.root?5:3}]));
+const monDirs87=[[0,-1],[1,0],[0,1],[-1,0]];
+function dirBetween87(a,b){const x=TLGAME.coords(a),y=TLGAME.coords(b);return monDirs87.findIndex(([u,v])=>x.x+u===y.x&&x.y+v===y.y)}
+const ports87=(type,m)=>(MON87[type]?.ports||[]).map(d=>(d/2+m.dir)%4);
+function monPair87(a,b){
+ const d=dirBetween87(a.parcelId,b.parcelId);if(d<0)return false;
+ return !MON87[a.type].ports||!MON87[b.type].ports||ports87(a.type,a.mon87).includes(d)&&ports87(b.type,b.mon87).includes((d+2)%4)
+}
+function monMeta87(g,h,p,m){
+ check8(m&&Object.hasOwn(MON87,p.type),'Module inconnu');
+ return {group:int8(m.group,0,g.total-1,'Ensemble invalide'),dir:int8(m.dir,0,3,'Orientation invalide'),level:int8(m.level??1,1,MON87[p.type].kind==='civic'||MON87[p.type].kind==='service'?3:1,'Stade monumental invalide')};
+}
+function validateMon87(s){
+ const plots=s.hamlet.plots.filter(p=>MON87[p.type]),byGroup=new Map();
+ for(const p of plots){check8(p.mon87,'Module sans ensemble');const root=plots.find(q=>q.parcelId===p.mon87.group);check8(root&&MON87[root.type].root&&root.mon87.group===root.parcelId&&MON87[root.type].family===MON87[p.type].family,'Ensemble monumental incohérent');check8(!MON87[p.type].root||p===root,'Deux noyaux monumentaux');if(!byGroup.has(root.parcelId))byGroup.set(root.parcelId,[]);byGroup.get(root.parcelId).push(p)}
+ for(const [id,parts] of byGroup){
+  const root=parts.find(p=>p.parcelId===id),seen=new Set([id]),q=[root];
+  check8(neighbors04(id).some(k=>dirBetween87(id,k)===(root.mon87.dir+2)%4&&s.hamlet.plots.some(p=>p.parcelId===k&&['chemin','place'].includes(p.type))),'Façade monumentale sans rue ou place');
+  for(let i=0;i<q.length;i++)for(const p of parts)if(!seen.has(p.parcelId)&&monPair87(q[i],p)){seen.add(p.parcelId);q.push(p)}
+  check8(seen.size===parts.length,'Un module isolerait une partie du monument');
+  for(const p of parts)for(const r of parts)if(p!==r&&dirBetween87(p.parcelId,r.parcelId)>=0&&MON87[p.type].ports&&MON87[r.type].ports)check8(monPair87(p,r),'Raccord de nef incompatible');
+  const church=parts.filter(p=>MON87[p.type].ports);
+  if(church.length){const used=new Set([id]),todo=[root];for(let i=0;i<todo.length;i++)for(const p of church)if(!used.has(p.parcelId)&&monPair87(todo[i],p)){used.add(p.parcelId);todo.push(p)}check8(church.every(p=>used.has(p.parcelId)),'Les travées doivent se raccorder directement à la nef')}
+ }
+}
+function candidateMon87(g,s,k,type,group,dir){
+ const h=s.hamlet;
+ check8(Object.hasOwn(MON87,type),'Module inconnu');
+ check8(MON87[type].root?group===k:group!==k,'Un module doit rejoindre un ensemble existant');
+ let m=monMeta87(g,h,{type},{group,dir,level:1});
+ validateMon87({...s,hamlet:{...h,plots:[...h.plots,{type,parcelId:k,mon87:m}]}});
+ return m
+}
+const wearable87=p=>!['champ','land.wood','bois','agri.field','agri.pasture','agri.garden','agri.orchard','agri.vine'].includes(p.type);
+const condition87=p=>p.life87?.condition??1000;
+const conditionText87=p=>Math.round(condition87(p)/10)+' %';
+const activeWork87=(h,k)=>projects85(h).some(j=>j.parcelId===k&&j.work87&&j.phase!=='planned');
+const usable87=p=>!p.life87?.abandoned&&condition87(p)>200;
+function normalizeLife87(h,p,raw){
+ const v=raw??{condition:1000,policy:'normal',abandoned:false,protected:false,wood:TLGAME.BUILD[p.type].wood,stone:TLGAME.BUILD[p.type].stone};
+ check8(v&&['normal','intensive','none'].includes(v.policy),'Politique d’entretien invalide');check8(!v.abandoned||!['chemin','place'].includes(p.type),'Une voie publique ne peut être abandonnée');
+ return {condition:int8(v.condition,0,1000,'État de conservation invalide'),policy:v.policy,abandoned:bool8(v.abandoned,'Abandon invalide'),protected:bool8(v.protected,'Protection invalide'),wood:int8(v.wood,0,100000,'Capital bois invalide'),stone:int8(v.stone,0,100000,'Capital pierre invalide')};
+}
+function currentLife87(h,p){return p.life87??normalizeLife87(h,p)}
+const usableBeds87=h=>8+sum8(h.plots.filter(p=>p.type==='maison'&&!p.life87?.abandoned).map(p=>Math.max(0,Math.floor((4*lev04(p)-(activeTrade84(p)?4:0))*Math.min(1,condition87(p)/750)))));
+const wearFactor87=p=>wearable87(p)?Math.min(1,Math.max(0,condition87(p)/800)):1;
+const wearOutput87=(p,o)=>Object.fromEntries(entries(o).map(([r,n])=>[r,Math.max(0,Math.floor(n*wearFactor87(p)))]).filter(([r,n])=>n));
+function workLabel87(j){
+ const w=j.work87;if(!w)return TLGAME.BUILD[j.building].name;
+ const names={upgrade:'Agrandissement',family:'Transformation architecturale',frontage:'Façade riveraine',trade:w.value===null?'Fermeture du commerce':'Spécialisation commerciale',width:'Élargissement de la voie',surface:'Revêtement',module:'Modification de module',variant:'Reconversion productive',turn:'Réorientation',drain:'Irrigation',restore:'Restauration',demolish:'Démolition',monLevel:'Enrichissement monumental',monTurn:'Réorientation monumentale'};
+ return (names[w.op]||'Travaux')+' · '+TLGAME.BUILD[j.building].name;
+}
+const agricultureNoLevel87=p=>p.type==='champ'||p.type.startsWith('agri.')&&!['agri.barn'].includes(p.type);
+function transform87(s,p,w){
+ let q=structuredClone(p);const h=s.hamlet;
+ switch(w.kind){
+ case 'urban': transform04(s,q,{op:w.op,value:w.value});break;
+ case 'rural':
+  check8(rural8[kind8(p)]&&!activeTrade84(p),'Installation inconnue');
+  if(w.op==='upgrade'){check8(!agricultureNoLevel87(p),'Les sites agricoles progressent par aménagements, pas par niveaux');check8(p.level<Math.min(3,A8.ruralMaxLevel(kind8(p))),'Stade maximal');q.level++}
+  else if(w.op==='variant'){check8(!p.herd&&!p.sown&&p.type!=='prod.mine'&&Object.hasOwn(rural8[kind8(p)].variants,w.value)&&w.value!==p.v,'Variante incompatible ou cycle en cours');q.v=w.value;q.age=0}
+  else if(w.op==='turn')q.dir=(p.dir+2)%8;
+  else if(w.op==='drain'){check8(job8(p)===0&&!p.irrigated,'Irrigation indisponible');q.irrigated=true}
+  else throw Error('Travaux ruraux inconnus');break;
+ case 'monument':
+  check8(MON87[p.type],'Module inconnu');
+  if(w.op==='monLevel'){check8(['civic','service'].includes(MON87[p.type].kind)&&p.mon87.level<3,'Stade monumental maximal');q.mon87.level++}
+  else if(w.op==='monTurn')q.mon87.dir=(q.mon87.dir+1)%4;
+  else throw Error('Travaux monumentaux inconnus');break;
+ case 'life':
+  if(w.op==='demolish'){check8(!p.herd&&!p.sown,'Terminez le cycle et retirez le cheptel');return null}
+  if(w.op==='restore'){check8(wearable87(p)&&(condition87(p)<1000||p.life87?.abandoned),'Aucune restauration nécessaire');q.life87={...currentLife87(h,p),condition:1000,abandoned:false};break}
+  throw Error('Travaux inconnus');
+ default:throw Error('Nature de chantier inconnue')
+ }
+ return q
+}
+function validateChange87(g,s,p,next){
+ const h=s.hamlet,plots=h.plots.flatMap(q=>q===p?(next?[next]:[]):[q]),trial={...s,hamlet:{...h,plots}};
+ const map=occupied04(trial);
+ check8(connected04(g,s.parcelId,map),'Ces travaux isoleraient une parcelle bâtie');
+ check8(connected04(g,s.parcelId,projectMap85(trial)),'Ces travaux isoleraient une réservation');
+ validateFrontages04(trial);validateMon87(trial);
+ for(const r of plots)if(activeTrade84(r)){
+   check8(tradeAccess84(r,map),'Commerce sans accès à une rue ou place.');
+   const host=r.street04??r.parcelId,{x,y}=TLGAME.coords(host),here=TLGAME.coords(r.parcelId),side=r.street04===undefined?null:here.y<y?0:here.x>x?2:here.y>y?4:6;
+   const d=district04(trial,{sx:x,sy:y,ex:x+1,ey:y+1});
+   check8(A8.validateTrade84(d.cells,d.w,d.h,{x:d.left,y:d.top},x,y,side,r.activity04),'Local trop petit ou voie non desservie.');
+ }
+ for(const r of plots)if(r.type==='maison'&&module04(r).includes('arcade'))check8(arcade04(r,map),'Arcades sans façade riveraine.');
+ check8(TLGAME.beds(trial.hamlet)>=TLGAME.population(h)+(h.pending?4:0),'Relogement nécessaire avant ces travaux');
+ check8(TLGAME.storage(trial.hamlet)>=h.stock.food,'Transférez les vivres avant ces travaux');
+ check8(cap8(trial.hamlet)>=sum8(Object.values(h.e.stock))||cap8(trial.hamlet)>=cap8(h),'Transférez les marchandises avant ces travaux');
+ const reachable=TLGAME.reachable(g,s.parcelId,plots);
+ check8(h.e.survey.every(k=>reachable.has(k)),'Prospection rendue inaccessible');
+ return trial;
+}
+function workCost87(s,p,w){
+ let c;
+ if(w.kind==='urban')c=cost04(p,w.op,w.value);
+ else if(w.kind==='rural')c=w.op==='upgrade'?{wood:5,stone:3,labour:2}:w.op==='drain'?{wood:2,stone:0,labour:1}:w.op==='turn'?{wood:1,stone:0,labour:1}:{wood:2,stone:1,labour:1};
+ else if(w.kind==='monument')c=w.op==='monLevel'?{wood:5,stone:10,labour:3}:{wood:2,stone:3,labour:2};
+ else if(w.op==='demolish')c={wood:0,stone:0,labour:Math.max(1,Math.ceil((currentLife87(s.hamlet,p).wood+currentLife87(s.hamlet,p).stone)/15))};
+ else if(w.op==='restore'){const l=currentLife87(s.hamlet,p);c={wood:Math.ceil(l.wood*w.damage/2000),stone:Math.ceil(l.stone*w.damage/2000),labour:Math.max(1,Math.ceil(w.damage/300))}}
+ else throw Error('Devis inconnu');
+ const materials={wood:c.wood,stone:c.stone};if(w.kind==='monument'&&w.op==='monLevel')materials.liant=4;
+ return {...c,days:c.labour*8,materials}
+}
+function workDescriptor87(s,p,w){
+ check8(w&&['urban','rural','monument','life'].includes(w.kind)&&typeof w.op==='string','Travaux inconnus');
+ const permitted={urban:['upgrade','frontage','trade','family','width','surface','module'],rural:['upgrade','variant','turn','drain'],monument:['monLevel','monTurn'],life:['restore','demolish']};check8(permitted[w.kind].includes(w.op),'Opération de travaux inconnue');
+ const v={kind:w.kind,op:w.op,value:w.value??null};
+ if(v.kind==='life'&&v.op==='restore')v.damage=int8(w.damage??Math.max(100,1000-condition87(p)),100,1000,'Devis de restauration invalide');
+ return v
+}
+function workTarget87(g,s,j){
+ const p=s.hamlet.plots.find(p=>p.parcelId===j.parcelId);check8(p&&p.type===j.building,'Ouvrage à modifier introuvable');
+ check8((p.build86?.owner||0)===j.owner,'Le propriétaire a changé');
+ check8(!p.life87?.protected||j.work87.op==='restore','Ouvrage protégé : seule la restauration est autorisée');
+ const next=transform87(s,p,j.work87);validateChange87(g,s,p,next);return {p,next}
+}
+function projectQuote87(s,j,tech=j.tech??'basic'){
+ if(j.work87){
+  check8(tech==='basic','La technique du bâtiment existant est conservée');
+  const p=s.hamlet.plots.find(p=>p.parcelId===j.parcelId);check8(p,'Ouvrage absent');
+  return workCost87(s,p,j.work87);
+ }
+ const q=quote86(s,j.building,tech);
+ if(MON87[j.building]&&MON87[j.building].kind!=='court')q.materials.liant=4;
+ return q
+}
+function planWork87(g,s,k,kind,op,value,note){
+ const h=s.hamlet,p=h.plots.find(p=>p.parcelId===k);
+ check8(p&&!projectAt85(h,k),'Ouvrage introuvable ou autre chantier déjà réservé');
+ const w=workDescriptor87(s,p,{kind,op,value}),owner=p.build86?.owner||0,j={parcelId:k,building:p.type,phase:'planned',tech:'basic',owner,work87:w,crew86:[],escrow:0,initialEscrow:0,paid:0,qualityWork:0,legacy:false,done:0,workers:0,priority:h.defaultPriority85};
+ workTarget87(g,s,j);const q=projectQuote87(s,j);Object.assign(j,{wood:q.wood,stone:q.stone,days:q.days});h.projects85.push(j);note(h,'Projet réservé : '+workLabel87(j)+'.');
+}
+function newMonPlan87(g,s,a,note){
+ const h=s.hamlet,k=a.k??a.parcelId,type=a.building,m=MON87[type],group=a.group??k;
+ canPlan85(g,s,k,type);
+ let spec,why='';for(const dir of a.dir===undefined?[0,1,2,3]:[a.dir])try{spec=candidateMon87(g,s,k,type,group,dir);break}catch(e){why=e.message}
+ check8(spec,why||'Implantation monumentale incompatible');
+ const {materials,...c}=contract86(s,type);const j={parcelId:k,building:type,phase:'planned',...c,mon87:spec,done:0,workers:0,priority:h.defaultPriority85};h.projects85.push(j);note(h,'Projet monumental réservé : '+m.name+'.');
+}
+function lifecycleAction87(g,s,a,note){
+ const h=s.hamlet,p=h.plots.find(p=>p.parcelId===a.k);
+ if(a.op==='plan')return planWork87(g,s,a.k,a.kind,a.work,a.value,note);
+ check8(p&&!projectAt85(h,a.k),'Ouvrage introuvable ou chantier réservé');
+ const l=p.life87=currentLife87(h,p);
+ if(a.op==='policy'){check8(['normal','intensive','none'].includes(a.value),'Politique inconnue');l.policy=a.value}
+ else if(a.op==='protect')l.protected=!l.protected;
+ else if(a.op==='abandon'){
+  check8(!l.protected&&!l.abandoned&&!['chemin','place'].includes(p.type)&&!p.herd&&!p.sown,'Abandon incompatible');
+  const q={...p,life87:{...l,abandoned:true}};validateChange87(g,s,p,q);l.abandoned=true;
+ }else if(a.op==='reopen'){check8(l.abandoned&&condition87(p)>200,'Restauration nécessaire');l.abandoned=false}
+ else throw Error('Ordre patrimonial inconnu');
+ note(h,'Patrimoine : '+TLGAME.BUILD[p.type].name+'.');
+}
+function complete87(g,s,j){
+ const h=s.hamlet;
+ if(j.work87){
+  const {p,next}=workTarget87(g,s,j),l=currentLife87(h,p),q=projectQuote87(s,j);
+  if(!next){
+   // Reclaim half the remaining sound material at most; no cash minting.
+   const ratio=.5*condition87(p)/1000;
+   for(const r of ['wood','stone']){let n=Math.min(100000-get8(h,r),Math.floor(l[r]*ratio));if(n>0){if(j.owner){const value=n*price8[r];if(h.e.money>=value){changeCash86(h,0,-value);changeCash86(h,j.owner,value)}else n=0}if(n)put8(h,r,n)}}
+   h.plots=h.plots.filter(x=>x!==p);return null;
+  }
+  next.build86=p.build86?{...p.build86,paid:Math.min(1000000,p.build86.paid+j.paid)}:{owner:0,tech:'basic',quality:55,resistance:65,paid:j.paid};
+  if(j.work87.op!=='restore'){const oldMass=Math.max(1,l.wood+l.stone),added=q.wood+q.stone;next.build86.quality=Math.round((next.build86.quality*oldMass+Math.round(j.qualityWork/j.days)*added)/(oldMass+added))}
+  next.life87={...currentLife87(h,next),wood:Math.min(100000,l.wood+(j.work87.op==='restore'?0:q.wood)),stone:Math.min(100000,l.stone+(j.work87.op==='restore'?0:q.stone))};
+  h.plots[h.plots.indexOf(p)]=next;return next;
+ }
+ const p=site8({parcelId:j.parcelId,type:j.building,lastWorked:-1});
+ if(j.mon87)p.mon87=structuredClone(j.mon87);
+ assetMeta86(h,p,{owner:j.owner,tech:j.tech,quality:Math.round(j.qualityWork/j.days),paid:j.paid});
+ p.life87=normalizeLife87(h,p,{condition:1000,policy:'normal',abandoned:false,protected:false,wood:j.wood,stone:j.stone});h.plots.push(p);return p
+}
+function upkeep87(s){
+ const h=s.hamlet,cl=weather8(s,h.month);
+ for(const p of h.plots){
+  if(!wearable87(p))continue;
+  const l=p.life87=currentLife87(h,p),b=p.build86,used=p.lastWorked===h.month-1&&h.month>0;
+  let wear=Math.max(1,Math.round((3+(cl==='Pluvieux'?2:0)+(used?2:0)+(l.abandoned?2:0))*100/(b?.resistance||65)*(1+(65-(b?.quality||55))/100)));
+  l.condition=Math.max(0,l.condition-wear);
+  if(l.abandoned||l.policy==='none'||h.month%3!==0||l.condition>(l.policy==='intensive'?950:900)||projectAt85(h,p.parcelId))continue;
+  const owner=b?.owner||0,r=p.type==='chemin'||p.type==='place'||(b?.tech==='masonry')||MON87[p.type]?'stone':'wood',n=1,materialPrice=owner?price8[r]:0,id=availableIds86(h)[0];
+  if(!id||get8(h,r)<n||cash86(h,owner)<1+materialPrice)continue;
+  if(materialPrice){changeCash86(h,owner,-materialPrice);changeCash86(h,0,materialPrice)}
+  changeCash86(h,owner,-1);changeCash86(h,familyId86(id),1);put8(h,r,-n);h.labourUsed++;h.training86.push(id);l.condition=Math.min(1000,l.condition+60);
+  log8(h,'Entretien : '+TLGAME.BUILD[p.type].name+' · 1 '+item8(r)+' et 1 d.');
+ }
+}
+function patrimony87(s,p){
+ const h=s.hamlet,l=currentLife87(h,p),act=(op,label,more={})=>gameActionButton(geo,s,{type:'life87',op,k:p.parcelId,...more},label);
+ let body='<p><b>'+conditionText87(p)+'</b> · '+(l.abandoned?'Abandonné':usable87(p)?'En service':'Très dégradé')+' · '+ownerName86(p.build86?.owner||0)+'</p><div class="build-progress85"><span style="width:'+l.condition/10+'%"></span></div>';
+ if(p.type==='maison')body+='<p>Capacité utile : '+(l.abandoned?0:Math.floor((4*lev04(p)-(activeTrade84(p)?4:0))*Math.min(1,l.condition/750)))+' / '+(4*lev04(p)-(activeTrade84(p)?4:0))+' places.</p>';
+ if(projectAt85(h,p.parcelId))return box8('État et patrimoine',body);
+ if(wearable87(p))body+='<h4>Entretien automatique</h4><p>Le propriétaire finance le matériau et 1 denier ; un adulte libre est nécessaire.</p>'+[['none','Aucun'],['normal','Normal'],['intensive','Renforcé']].filter(([id])=>id!==l.policy).map(([value,label])=>act('policy',label,{value})).join('')+'<p>Politique actuelle : '+({none:'Aucun',normal:'Normal',intensive:'Renforcé'})[l.policy]+'</p>'+act('plan','Planifier la restauration',{kind:'life',work:'restore'});
+ body+=act('protect',l.protected?'Lever la protection patrimoniale':'Protéger le bâtiment')+(l.abandoned?act('reopen','Réoccuper'):act('abandon','Abandonner sans démolir'))+act('plan','Planifier la démolition',{kind:'life',work:'demolish'});
+ if(MON87[p.type])body+='<h4>Ensemble monumental · '+MON87[p.type].family+'</h4><p>Module '+p.mon87.level+' · orientation '+['Sud','Ouest','Nord','Est'][p.mon87.dir]+'</p>'+act('plan','Enrichir le module',{kind:'monument',work:'monLevel'})+act('plan','Pivoter le module',{kind:'monument',work:'monTurn'})+'<p>Sélectionnez une parcelle voisine pour ajouter un module compatible.</p>';
+ return box8('État et patrimoine',body)
+}
+function monumentShop87(s,k){
+ const h=s.hamlet,gs=[...new Set(h.plots.filter(p=>p.mon87&&neighbors04(k).includes(p.parcelId)).map(p=>p.mon87.group))];
+ let body=entries(MON87).filter(([t,d])=>d.root).map(([t,d])=>gameActionButton(geo,s,{type:'project85',op:'plan',building:t,k},'Planifier · '+d.name)).join('');
+ for(const group of gs){const root=h.plots.find(p=>p.parcelId===group);body+='<h4>'+esc(MON87[root.type].name)+'</h4>'+entries(MON87).filter(([t,d])=>!d.root&&d.family===MON87[root.type].family).map(([t,d])=>gameActionButton(geo,s,{type:'project85',op:'plan',building:t,k,group},'Ajouter · '+d.name)).join('')}
+ return '<details><summary>Monuments modulaires</summary>'+body+'</details>'
+}
+function drawWork87(g,j,x,y,cell){
+ g.save();g.translate(x,y);g.scale(cell/160,cell/160);g.strokeStyle=j.phase==='paused'?'#ad8e75':'#e3c88a';g.lineWidth=2;g.setLineDash(j.phase==='planned'?[6,5]:[]);g.strokeRect(4,4,152,152);g.setLineDash([]);
+ if(j.phase!=='planned'){for(let i of [9,145])for(let n=0;n<4;n++){let py=41+n*25;g.fillStyle='#755b3c';g.fillRect(i,py,4,26);g.strokeStyle='#b29566';g.lineWidth=1.5;g.beginPath();g.moveTo(i,py);g.lineTo(i+9,py+25);g.stroke()}g.fillStyle='#2d3025da';g.fillRect(44,8,72,16);g.fillStyle='#f0e2c2';g.font='12px Georgia';g.textAlign='center';g.fillText(progress85(j)+' %',80,20)}
+ g.restore()
+}
+
 /* Construction contracts TL-08.6. Integer deniers, actual household adult slots.
    Materials are bought/consumed once at launch; the only work progress is global. */
 const ROLES86=Object.freeze({
@@ -5679,11 +6212,12 @@ function reason86(g,s,j){
  try{
   ready85(g,s,j);
   if(j.phase==='planned'){
-   const h=s.hamlet,q=quote86(s,j.building,j.tech);
+   const h=s.hamlet,q=projectQuote87(s,j);
    check8(j.workers>0,'Affectez des adultes disponibles.');
    let missing=entries(q.materials).filter(([r,n])=>get8(h,r)<n).map(([r,n])=>[r,n-get8(h,r)]);
    check8(!missing.length,'Matériaux manquants : '+fmt8(Object.fromEntries(missing)));
    const t=TECH86[j.tech];
+   if(j.mon87&&MON87[j.building].kind!=='court')check8(j.crew86.some(w=>w.role==='mason'&&skill86(h,w.id,'mason')>=8)&&j.crew86.some(w=>w.role==='master'&&skill86(h,w.id,'master')>=8),'Un maçon et un maître d’œuvre formés sont nécessaires.');
    if(t.role)check8(j.crew86.some(w=>w.role===t.role&&skill86(h,w.id,w.role)>=8),'Un '+ROLES86[t.role].name.toLowerCase()+' formé (8 expérience) est nécessaire.');
    if(j.tech==='masonry')check8(j.crew86.some(w=>w.role==='master'&&skill86(h,w.id,'master')>=8),'Un maître d’œuvre formé (8 expérience) est nécessaire.');
    const needed=wageReserve86(j)+(j.owner?materialCost86(j,q):0);
@@ -5738,6 +6272,8 @@ function apply86(g,s,a,note){
   changeCash86(h,0,-2);changeCash86(h,familyId86(a.id),2);gain86(h,a.id,a.role,4);h.training86.push(a.id);h.labourUsed++;
   note(h,'Formation : '+ROLES86[a.role].name+' · ménage '+familyId86(a.id)+'.');return
  }
+ if(a.op==='plan'&&MON87[a.building])return newMonPlan87(g,s,a,note);
+ if(a.op==='monDir'){check8(j?.mon87&&j.phase==='planned','Projet monumental indisponible');j.mon87=candidateMon87(g,s,k,j.building,j.mon87.group,a.value);return}
  if(a.op==='plan'){
    canPlan85(g,s,k,a.building);
    const {materials,...c}=contract86(s,a.building);
@@ -5755,14 +6291,14 @@ function apply86(g,s,a,note){
  else if(a.op==='release')release(a.id);
  else if(a.op==='role'){const w=j.crew86.find(w=>w.id===a.id);check8(w&&allowedRoles86(j).includes(a.role),'Métier ou membre d’équipe invalide');w.role=a.role}
  else if(a.op==='tech'){
-  const q=quote86(s,j.building,a.value);j.tech=a.value;j.wood=q.wood;j.stone=q.stone;j.days=q.days;
+  const q=projectQuote87(s,j,a.value);j.tech=a.value;j.wood=q.wood;j.stone=q.stone;j.days=q.days;
   for(const w of j.crew86)if(!allowedRoles86(j).includes(w.role))w.role='labourer'
  }else if(a.op==='owner'){
-  check8(j.building==='maison','Le foncier privé n’est ouvert qu’aux logements dans cette version.');
+  check8(!j.work87&&j.building==='maison','Le foncier privé n’est ouvert qu’aux logements dans cette version.');
   j.owner=int8(a.value,0,h.households.length,'Propriétaire inconnu');
  }else{
   const reason=reason86(g,s,j);check8(!reason,reason);
-  const q=quote86(s,j.building,j.tech),cost=j.owner?materialCost86(j,q):0;
+  const q=projectQuote87(s,j),cost=j.owner?materialCost86(j,q):0;
   if(cost){changeCash86(h,j.owner,-cost);changeCash86(h,0,cost)}
   j.initialEscrow=j.escrow=wageReserve86(j);changeCash86(h,j.owner,-j.escrow);
   for(const [r,n] of entries(q.materials))put8(h,r,-n);
@@ -5787,25 +6323,24 @@ function tick86(g,s,note){
   }
   if(j.done===j.days){
    try{ready85(g,s,j)}catch(e){continue}
-   const p=site8({parcelId:j.parcelId,type:j.building,lastWorked:-1});
-   assetMeta86(h,p,{owner:j.owner,tech:j.tech,quality:Math.round(j.qualityWork/j.days),paid:j.paid});
-   h.plots.push(p);changeCash86(h,j.owner,j.escrow);finished.add(j);
-   note(h,TLGAME.BUILD[j.building].name+' achevé(e) · qualité '+p.build86.quality+' % · '+j.paid+' d versés. Équipe libérée.');
+   complete87(g,s,j);changeCash86(h,j.owner,j.escrow);finished.add(j);
+   note(h,workLabel87(j)+' achevé(e) · '+j.paid+' d versés. Équipe libérée.');
   }
  }
  h.projects85=h.projects85.filter(j=>!finished.has(j));
 }
 function detail86(g,s,j){
- const h=s.hamlet,q=quote86(s,j.building,j.tech),why=reason86(g,s,j),pct=progress85(j);
+ const h=s.hamlet,q=projectQuote87(s,j),why=reason86(g,s,j),pct=progress85(j);
  const act=(op,label,extra={},detail='')=>gameActionButton(g,s,{type:'project85',op,k:j.parcelId,...extra},label,detail);
  const line=(name,value)=>'<div class="row8"><span>'+esc(name)+'</span><b>'+esc(String(value))+'</b></div>';
- let html='<p><strong>'+esc(PROJECT85.phases[j.phase])+'</strong> · '+esc(TLGAME.BUILD[j.building].name)+'</p>'+line('Maître d’ouvrage',ownerName86(j.owner))+line('Technique',TECH86[j.tech].name)+line('Travail',j.done+' / '+j.days+' unités · '+pct+' %')+
+ let html='<p><strong>'+esc(PROJECT85.phases[j.phase])+'</strong> · '+esc(workLabel87(j))+'</p>'+line('Maître d’ouvrage',ownerName86(j.owner))+line('Technique',j.work87?'Technique existante conservée':TECH86[j.tech].name)+line('Travail',j.done+' / '+j.days+' unités · '+pct+' %')+
  '<div class="build-progress85" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+pct+'%"></span></div>';
  html+='<h4>Matériaux '+(j.phase==='planned'?'à réunir':'déjà débités')+'</h4>'+entries(q.materials).filter(([r,n])=>n).map(([r,n])=>line(item8(r),n+(j.phase==='planned'?' / '+get8(h,r)+' en stock':''))).join('');
  if(j.phase==='planned'){
   html+=link8('Stocks','Consulter stocks')+link8('Marché','Acheter au marché');
-  html+='<details><summary>Technique et résistance</summary>'+allowedTech86(j.building).map(t=>act('tech',TECH86[t].name,{value:t},'Résistance indicative '+TECH86[t].resistance+' / 100')).join('')+'</details>';
-  if(j.building==='maison')html+='<details><summary>Maître d’ouvrage · '+ownerName86(j.owner)+'</summary>'+[0,...h.households.map(f=>f.id)].map(o=>act('owner',ownerName86(o),{value:o},cash86(h,o)+' d disponibles')).join('')+'<p>Le propriétaire est attribué manuellement ; un ménage achète les matériaux au stock public avant lancement.</p></details>';
+  if(!j.work87)html+='<details><summary>Technique et résistance</summary>'+allowedTech86(j.building).map(t=>act('tech',TECH86[t].name,{value:t},'Résistance indicative '+TECH86[t].resistance+' / 100')).join('')+'</details>';
+  if(!j.work87&&j.building==='maison')html+='<details><summary>Maître d’ouvrage · '+ownerName86(j.owner)+'</summary>'+[0,...h.households.map(f=>f.id)].map(o=>act('owner',ownerName86(o),{value:o},cash86(h,o)+' d disponibles')).join('')+'<p>Le propriétaire est attribué manuellement ; un ménage achète les matériaux au stock public avant lancement.</p></details>';
+  if(j.mon87)html+='<h4>Orientation du module</h4>'+[0,1,2,3].map(d=>act('monDir',['Sud','Ouest','Nord','Est'][d],{value:d})).join('');
   html+='<h4>Financement</h4>'+line('Fonds disponibles',cash86(h,j.owner)+' d')+line('Achat des matériaux',j.owner?materialCost86(j,q)+' d':'Stock communautaire')+line('Réserve contractuelle',wageReserve86(j)+' d')+'<p>Paie progressive selon journées travaillées. Le solde non utilisé est restitué.</p>';
  }else html+='<h4>Financement</h4>'+line('Salaires versés',j.paid+' d')+line('Salaires réservés',j.escrow+' d')+(j.legacy?'<p>Contrat hérité de TL-08.5 : aucun débit rétroactif.</p>':'');
  html+='<h4>Équipe · '+j.workers+'</h4>'+j.crew86.map(w=>'<details><summary>Ménage '+familyId86(w.id)+' · adulte '+w.id.split(':')[1]+' · '+ROLES86[w.role].name+' · '+skill86(h,w.id,w.role)+' exp.</summary>'+line('Paie',w.paid+' d · '+w.days+' jours')+(j.phase==='planned'?allowedRoles86(j).filter(r=>r!==w.role).map(r=>act('role',ROLES86[r].name,{id:w.id,role:r},ROLES86[r].rate+' d / 4 jours')).join('')+act('release','Libérer cet adulte',{id:w.id}):'')+'</details>').join('');
@@ -5831,7 +6366,7 @@ const projects85=h=>h.projects85||[];
 const projectAt85=(h,k)=>projects85(h).find(j=>j.parcelId===k);
 const assigned85=h=>projects85(h).reduce((n,j)=>n+j.workers,0);
 const rawAdults85=h=>Math.max(2,h.households.reduce((n,x)=>n+x.adults,0));
-const projectedPlots85=h=>[...h.plots,...projects85(h).map(j=>({parcelId:j.parcelId,type:j.building,lastWorked:-1}))];
+const projectedPlots85=h=>[...h.plots,...projects85(h).filter(j=>!j.work87).map(j=>({parcelId:j.parcelId,type:j.building,lastWorked:-1}))];
 const projectMap85=s=>new Map([[s.parcelId,{type:'camp'}],...projectedPlots85(s.hamlet).map(p=>[p.parcelId,p])]);
 const quote85=(s,type)=>{const c=TLGAME.price(s.character,type);return {wood:c.wood,stone:c.stone,days:c.labour*PROJECT85.daysPerAdultMonth}};
 const progress85=j=>Math.min(100,Math.floor(j.done/j.days*100));
@@ -5855,13 +6390,15 @@ function checkGeometry85(g,s,k,type,map){
 }
 function canPlan85(g,s,k,type){
  const h=s.hamlet;
- check8(h.plots.length+projects85(h).length<URBAN04.limit,'Limite de parcelles atteinte.');
+ check8(h.plots.length+projects85(h).filter(j=>!j.work87).length<URBAN04.limit,'Limite de parcelles atteinte.');
  siteChecks85(g,s,k,type);
  check8(!projectAt85(h,k),'Un projet réserve déjà cette parcelle.');
  checkGeometry85(g,s,k,type,projectMap85(s));
  return quote85(s,type);
 }
 function ready85(g,s,j){
+ if(j.work87){workTarget87(g,s,j);return}
+ if(j.mon87)candidateMon87(g,s,j.parcelId,j.building,j.mon87.group,j.mon87.dir);
  siteChecks85(g,s,j.parcelId,j.building);
  try{checkGeometry85(g,s,j.parcelId,j.building,occupied04(s))}
  catch(e){throw Error('Implantation réelle : '+e.message)}
@@ -5872,20 +6409,24 @@ function normalizeProjects85(g,s,raw,defaultPriority){
  h.defaultPriority85=int8(defaultPriority??2,1,3,'Priorité territoriale invalide');
  check8(raw===undefined||Array.isArray(raw),'Registre de projets invalide');
  const input=raw??[];
- check8(input.length+h.plots.length<=URBAN04.limit,'Trop de projets et parcelles');
+ check8(input.filter(j=>!j?.work87).length+h.plots.length<=URBAN04.limit,'Trop de projets et parcelles');
  const reserved=new Set(),usedWorkers=new Set(h.training86);
  h.projects85=input.map(p=>{
    check8(p&&typeof p==='object'&&!Array.isArray(p),'Projet invalide');
    check8(typeof p.building==='string'&&Object.hasOwn(TLGAME.BUILD,p.building),'Construction de projet inconnue');
    const k=int8(p.parcelId,0,g.total-1,'Parcelle de projet invalide');
-   siteChecks85(g,s,k,p.building);
+   const target=h.plots.find(q=>q.parcelId===k);
+   if(p.work87)check8(target&&target.type===p.building,'Ouvrage de chantier absent');else siteChecks85(g,s,k,p.building);
    check8(!reserved.has(k),'Deux projets réservent la même parcelle');reserved.add(k);
    check8(Object.hasOwn(PROJECT85.phases,p.phase),'État de projet inconnu');
-   const cost=quote86(s,p.building,p.tech??'basic');
+   const work87=p.work87?workDescriptor87(s,target,p.work87):null;
+   const cost=projectQuote87(s,{...p,work87});
    check8(p.wood===cost.wood&&p.stone===cost.stone&&p.days===cost.days,'Devis de chantier incompatible');
    const j={parcelId:k,building:p.building,phase:p.phase,wood:p.wood,stone:p.stone,days:p.days,done:int8(p.done,0,p.days,'Progression invalide'),workers:int8(p.workers,0,rawAdults85(h),'Effectif de chantier invalide'),priority:int8(p.priority,1,3,'Priorité invalide')};
    check8(j.phase==='planned'?j.done===0:j.workers>0,'Chantier sans travailleurs ou projet déjà travaillé');
-   return normalizeContract86(s,p,j,usedWorkers);
+   if(work87)j.work87=work87;
+   if(!work87&&MON87[p.building])j.mon87=monMeta87(g,h,{type:p.building},p.mon87);
+   const result=normalizeContract86(s,p,j,usedWorkers);if(work87)check8(result.owner===(target.build86?.owner||0),'Propriétaire de chantier invalide');return result;
  });
  check8(slots8(h)+assigned85(h)+h.labourUsed<=rawAdults85(h),'Effectif total supérieur à la population adulte');
  check8(connected04(g,s.parcelId,projectMap85(s)),'Projet isolé du réseau de parcelles.');
@@ -5938,7 +6479,7 @@ function projectsPanel85(s){
  const list=all.filter(j=>filter85==='all'||j.phase===filter85).sort((a,b)=>b.priority-a.priority||a.parcelId-b.parcelId);
  const setDefault=[1,2,3].filter(n=>n!==h.defaultPriority85).map(n=>gameActionButton(geo,s,{type:'project85',op:'default',value:n},PROJECT85.priorities[n-1])).join('');
  return box8('Projets et chantiers', '<p>Trésorerie : '+h.e.money+' d · salaires en réserve : '+sum8(all.map(j=>j.escrow))+' d</p><p>'+all.length+' projets · '+assigned85(h)+' adultes réservés · '+TLGAME.remaining(h)+' adultes libres</p><div class="team-build85">'+filters.map(([id,label])=>'<button data-project-filter="'+id+'" aria-pressed="'+(filter85===id)+'">'+label+'</button>').join('')+'</div>'+
- (list.map(j=>{const p=TLGAME.coords(j.parcelId);return '<button class="buy8" data-site="'+j.parcelId+'"><b>'+esc(TLGAME.BUILD[j.building].name)+'</b><br>'+esc(PROJECT85.phases[j.phase])+' · '+progress85(j)+' % · '+j.workers+' adultes · '+esc(ownerName86(j.owner))+'<small>'+p.x+', '+p.y+' · '+PROJECT85.priorities[j.priority-1]+'</small></button>'}).join('')||'<p>Aucun projet correspondant. Sélectionnez une parcelle sur la carte pour en planifier un.</p>')+
+ (list.map(j=>{const p=TLGAME.coords(j.parcelId);return '<button class="buy8" data-site="'+j.parcelId+'"><b>'+esc(workLabel87(j))+'</b><br>'+esc(PROJECT85.phases[j.phase])+' · '+progress85(j)+' % · '+j.workers+' adultes · '+esc(ownerName86(j.owner))+'<small>'+p.x+', '+p.y+' · '+PROJECT85.priorities[j.priority-1]+'</small></button>'}).join('')||'<p>Aucun projet correspondant. Sélectionnez une parcelle sur la carte pour en planifier un.</p>')+
  '<h4>Priorité par défaut · '+PROJECT85.priorities[h.defaultPriority85-1]+'</h4><div class="team-build85">'+setDefault+'</div>');
 }
 // Render a reservation, or in-progress work, without drawing the finished asset.
@@ -6015,7 +6556,7 @@ function drawProject85(g,j,x,y,cell,arms=[]){
 
 const TLGAME=(()=>{
  const RADIUS=6,MAX_HOUSEHOLDS=120,MAX_STOCK=100000;
- const BUILD=Object.freeze({...builds8,
+ const BUILD=Object.freeze({...builds8,...monBuild87,
   maison:{name:'Maison',desc:'Loge quatre personnes.',wood:8,stone:3,labour:2,beds:4},
   champ:{name:'Champ',desc:'Récoltes variables selon la saison et le terrain.',wood:3,stone:0,labour:2},
   bois:{name:'Coupe de bois',desc:'Produit du bois avec une unité de travail.',wood:4,stone:0,labour:2},
@@ -6053,8 +6594,8 @@ const TLGAME=(()=>{
  }
  function site(geo,k){assert(geo.inspect(k)&&!geo.inspect(k).water,'La fondation doit se trouver sur la terre ferme.');assert(reachable(geo,k).size>=12,'Cette parcelle est trop isolée pour créer un hameau. Choisissez un site avec au moins 12 parcelles terrestres accessibles.')}
  const population=h=>h.households.reduce((a,b)=>a+b.size,0);
- const beds=h=>8+h.plots.reduce((a,b)=>a+(b.type==="maison"?4*lev04(b)-(activeTrade84(b)?4:0):BUILD[b.type]?.beds||0),0);
- const storage=h=>80+h.plots.reduce((a,b)=>a+(BUILD[b.type]?.storage||0),0);
+ const beds=h=>8+h.plots.filter(p=>!p.life87?.abandoned).reduce((a,b)=>a+(b.type==="maison"?4*lev04(b)-(activeTrade84(b)?4:0):BUILD[b.type]?.beds||0),0);
+ const storage=h=>80+h.plots.filter(p=>!p.life87?.abandoned).reduce((a,b)=>a+(BUILD[b.type]?.storage||0),0);
  const labour=h=>Math.max(2,h.households.reduce((a,b)=>a+b.adults,0)-(h.morale<35?1:0));
  const remaining=h=>Math.max(0,labour(h)-h.labourUsed-(h.e?slots8(h):0)-assigned85(h));
  const counts=h=>Object.keys(LANG).map(id=>({id,people:h.households.filter(x=>x.cultureId===id).reduce((a,b)=>a+b.size,0)})).filter(c=>c.people).sort((a,b)=>b.people-a.people||a.id.localeCompare(b.id));
@@ -6076,9 +6617,9 @@ const TLGAME=(()=>{
   assert(h&&typeof h==='object','État du hameau absent.');const month=integer(h.month,0,120000,'Date de simulation invalide.');
   assert(Array.isArray(h.plots)&&h.plots.length<=URBAN04.limit,'Parcelles bâties invalides.');
   const used=new Set([k]),plots=[];
-  for(const p of h.plots){assert(p&&own(BUILD,p.type)&&Number.isInteger(p.parcelId)&&p.parcelId>=0&&p.parcelId<geo.total&&!geo.inspect(p.parcelId)?.water&&!used.has(p.parcelId),'Construction en eau, hors carte ou en doublon.');used.add(p.parcelId);const lastWorked=integer(p.lastWorked,-1,month,'Travail de parcelle invalide.');assert(lastWorked===-1||isSite84(p),'Activité de parcelle incompatible.');plots.push(site8({...p,lastWorked}))}
+  for(const p of h.plots){assert(p&&own(BUILD,p.type)&&Number.isInteger(p.parcelId)&&p.parcelId>=0&&p.parcelId<geo.total&&!geo.inspect(p.parcelId)?.water&&!used.has(p.parcelId),'Construction en eau, hors carte ou en doublon.');used.add(p.parcelId);const lastWorked=integer(p.lastWorked,-1,month,'Travail de parcelle invalide.');assert(lastWorked===-1||isSite84(p),'Activité de parcelle incompatible.');const q=site8({...p,lastWorked});if(MON87[q.type])q.mon87=monMeta87(geo,h,q,p.mon87);q.life87=normalizeLife87(h,q,p.life87);plots.push(q)}
   const townMap=new Map([[k,{type:'camp'}],...plots.map(p=>[p.parcelId,p])]);
-  assert(connected04(geo,k,townMap),'Construction isolée du réseau local.');validateFrontages04({parcelId:k,hamlet:{plots}});
+  assert(connected04(geo,k,townMap),'Construction isolée du réseau local.');validateMon87({parcelId:k,hamlet:{plots}});validateFrontages04({parcelId:k,hamlet:{plots}});
   for(const p of plots)if(activeTrade84(p)){
     assert(tradeAccess84(p,townMap),'Commerce sans accès à une rue ou place.');
     const host=p.street04??p.parcelId,{x,y}=coords(host),here=coords(p.parcelId),side=p.street04===undefined?null:here.y<y?0:here.x>x?2:here.y>y?4:6;
@@ -6138,8 +6679,9 @@ const TLGAME=(()=>{
   }
   return z;
  }else if(action.type==='project85'){apply86(geo,s,action,note);
- }else if(action.type==='urban04'){order04(s,action);note(h,'Travaux de voirie ou d’habitat sur '+coords(action.k).x+', '+coords(action.k).y+'.');
- }else if(action.type==='eco'){order8(s,action);note(h,'Gestion du domaine · ordre enregistré.');
+ }else if(action.type==='urban04'){planWork87(geo,s,action.k,'urban',action.op,action.value,note);
+ }else if(action.type==='life87'){lifecycleAction87(geo,s,action,note);
+ }else if(action.type==='eco'){if(['upgrade','variant','turn','drain'].includes(action.op))planWork87(geo,s,action.k,'rural',action.op,action.v,note);else{check8(!['herd','meat'].includes(action.op)||!projectAt85(h,action.k),'Chantier réservé sur cette installation');order8(s,action);note(h,'Gestion du domaine · ordre enregistré.');}
  }else if(action.type==='build'){
   // Older interface commands are routed to the same planning path, never instant construction.
   apply86(geo,s,{op:'plan',building:action.building,k:action.parcelId},note);
@@ -6148,9 +6690,9 @@ const TLGAME=(()=>{
   }else if(action.type==='work'){
    assert(remaining(h)>=1,'Plus de travail disponible ce mois-ci.');const p=h.plots.find(p=>p.parcelId===action.parcelId);assert(p,'Aucune activité à cette parcelle.');const y=workYield(geo,s,p);assert(y&&y.qty>0,'Cette activité ne produit rien ce mois-ci.');assert(p.lastWorked!==h.month,'Cette parcelle a déjà été exploitée ce mois-ci.');const added=addStock(h,y.resource,y.qty);p.lastWorked=h.month;h.labourUsed++;note(h,BUILD[p.type].name+' : +'+added+' '+({food:'vivres',wood:'bois',stone:'pierre'})[y.resource]+'.');
   }else if(action.type==='invite'){
-   const cost=inviteCost(s.character);assert(!h.pending,'Un ménage est déjà en chemin.');assert(h.households.length<MAX_HOUSEHOLDS,'Capacité de simulation atteinte.');assert(beds(h)-population(h)>=4,'Quatre places libres sont nécessaires.');assert(h.morale>=55,'La cohésion doit atteindre 55.');assert(h.stock.food>=population(h)+cost,'Conservez les vivres du mois en plus du coût d’accueil.');assert(remaining(h)>=1,'Plus de travail disponible ce mois-ci.');
+   const cost=inviteCost(s.character);assert(!h.pending,'Un ménage est déjà en chemin.');assert(h.households.length<MAX_HOUSEHOLDS,'Capacité de simulation atteinte.');assert(usableBeds87(h)-population(h)>=4,'Quatre places libres sont nécessaires.');assert(h.morale>=55,'La cohésion doit atteindre 55.');assert(h.stock.food>=population(h)+cost,'Conservez les vivres du mois en plus du coût d’accueil.');assert(remaining(h)>=1,'Plus de travail disponible ce mois-ci.');
    const cultureId=originCulture(geo,s.parcelId,h.households.length*13+h.month);h.stock.food-=cost;h.labourUsed++;h.pending={cultureId,languageId:cultureId};note(h,'Un nouveau ménage a accepté de rejoindre la communauté.');
-  }else if(action.type==='month'){tick8(s);tick86(geo,s,note);
+  }else if(action.type==='month'){upkeep87(s);tick8(s);tick86(geo,s,note);
    assert(h.month<120000,'Limite temporelle atteinte.');const need=population(h),supplied=need;let served=0
  for(let j=0;j<h.households.length;j++){
  const m=h.households[(j+h.month)%h.households.length],r=h.e.families[m.id]??={food:0,cash:0,miss:0}
@@ -6162,7 +6704,7 @@ const TLGAME=(()=>{
  const covered=served;h.month++;h.labourUsed=0;h.training86=[];
    h.morale=Math.max(0,Math.min(100,h.morale+(covered===need?4:-Math.ceil(18*(need-covered)/need))));
    note(h,covered===need?'Le mois précédent : '+need+' vivres consommés.':'Pénurie le mois précédent : '+covered+' vivres pour '+need+' personnes. La cohésion diminue.');
-   if(h.pending&&covered===need){h.households.push({id:h.households.length+1,size:4,adults:2,...h.pending});h.pending=null;note(h,'Un ménage de quatre personnes s’est installé.')}
+   if(h.pending&&covered===need&&usableBeds87(h)-population(h)>=4){h.households.push({id:h.households.length+1,size:4,adults:2,...h.pending});h.pending=null;note(h,'Un ménage de quatre personnes s’est installé.')}
    else if(h.pending)note(h,'L’arrivée du ménage est reportée en raison de la pénurie.');
   while(slots8(h)>Math.max(0,labour(h)-assigned85(h)))h.e.teams.find(t=>t.n).n--;  }else fail('Action inconnue.');
   return normalize(geo,s)
@@ -6171,7 +6713,7 @@ const TLGAME=(()=>{
 })();
 
 const SOLO=(()=>{
- const KEY='tl086.solo.saves.v6',V5_KEY='tl085.solo.saves.v5',V4_KEY='tl084.solo.saves.v4',V3_KEY='tl082.solo.saves.v3',PREVIOUS_KEY='tl08.solo.saves.v2',LEGACY_KEY='tl07.solo.saves.v2',EARLY_KEY='tl07.solo.saves.v1',TYPE='terres-libres/solo',VERSION=6,MAX=100,MAX_FILE=3000000;
+ const KEY='tl087.solo.saves.v7',V6_KEY='tl086.solo.saves.v6',V5_KEY='tl085.solo.saves.v5',V4_KEY='tl084.solo.saves.v4',V3_KEY='tl082.solo.saves.v3',PREVIOUS_KEY='tl08.solo.saves.v2',LEGACY_KEY='tl07.solo.saves.v2',EARLY_KEY='tl07.solo.saves.v1',TYPE='terres-libres/solo',VERSION=7,MAX=100,MAX_FILE=3000000;
  function fail(message){throw Error(message)}
  function validName(value){if(typeof value!=='string')fail('Nom de partie invalide.');const name=value.trim();if(!name||name.length>60||/[\u0000-\u001f\u007f]/.test(name))fail('Choisissez un nom de 1 à 60 caractères.');return name}
  function iso(s){if(typeof s!=='string'||s.length!==24||!Number.isFinite(Date.parse(s))||new Date(s).toISOString()!==s)fail('Date de sauvegarde invalide.');return s}
@@ -6180,7 +6722,7 @@ const SOLO=(()=>{
   const mapId=geo.id,mapRevision=geo.revision;
   function parcel(value){if(!Number.isInteger(value)||value<0||value>=geo.total)fail('Parcelle de fondation invalide.');const p=geo.inspect(value);if(!p||p.water)fail('La parcelle de fondation est en eau.');return value}
   function normalize(s){
-   if(!s||typeof s!=='object'||s.kind!==TYPE||![1,2,3,4,5,VERSION].includes(s.schemaVersion))fail('Format de sauvegarde incompatible.');
+   if(!s||typeof s!=='object'||s.kind!==TYPE||![1,2,3,4,5,6,VERSION].includes(s.schemaVersion))fail('Format de sauvegarde incompatible.');
    if(typeof s.id!=='string'||!/^[a-f0-9]{32}$/.test(s.id))fail('Identifiant de partie invalide.');
    if(!Number.isSafeInteger(s.revision)||s.revision<1)fail('Révision de partie invalide.');
    if(s.world?.id!==mapId||s.world?.revision!==mapRevision)fail('Cette sauvegarde correspond à une autre version du continent.');
@@ -6204,7 +6746,7 @@ const SOLO=(()=>{
    return {kind:TYPE,schemaVersion:VERSION,id:s.id,revision:s.revision,name:validName(s.name),createdAt,updatedAt,world:{id:mapId,revision:mapRevision},state};
   }
   function read(){
-   let raw,version=VERSION;try{raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(V5_KEY);version=5}if(raw===null){raw=storage.getItem(V4_KEY);version=4}if(raw===null){raw=storage.getItem(V3_KEY);version=3}if(raw===null){raw=storage.getItem(PREVIOUS_KEY);version=2}if(raw===null){raw=storage.getItem(LEGACY_KEY);version=2}if(raw===null){raw=storage.getItem(EARLY_KEY);version=1}}catch{fail('Le navigateur ne permet pas de lire les sauvegardes locales.')}
+   let raw,version=VERSION;try{raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(V6_KEY);version=6}if(raw===null){raw=storage.getItem(V5_KEY);version=5}if(raw===null){raw=storage.getItem(V4_KEY);version=4}if(raw===null){raw=storage.getItem(V3_KEY);version=3}if(raw===null){raw=storage.getItem(PREVIOUS_KEY);version=2}if(raw===null){raw=storage.getItem(LEGACY_KEY);version=2}if(raw===null){raw=storage.getItem(EARLY_KEY);version=1}}catch{fail('Le navigateur ne permet pas de lire les sauvegardes locales.')}
    if(raw===null)return [];
    let v;try{v=JSON.parse(raw)}catch{fail('Le registre de sauvegardes est illisible. Il est conservé sans modification.')}
    if(!v||v.schemaVersion!==version||!Array.isArray(v.saves)||v.saves.length>MAX||v.saves.some(s=>s?.schemaVersion!==version))fail('Registre de sauvegardes incompatible. Il est conservé sans modification.');
@@ -6308,7 +6850,7 @@ function renderGame(record){
   else if(!near.has(selected))actions=shop8(s,selected);
   else if(plot){const wy=TLGAME.workYield(geo,s,plot);actions=wy?actionButton({type:'work',parcelId:selected},wy.qty?`Exploiter · +${wy.qty} ${RESNAME[wy.resource].toLowerCase()}`:'Pas de récolte cette saison','1 travail · une fois par mois'):empty(esc(TLGAME.BUILD[plot.type].desc))}
   else actions=`<h4>Récolter</h4><div class="action-grid">${Object.entries(TLGAME.GATHER).map(([resource,name])=>actionButton({type:'gather',parcelId:selected,resource},name,'+'+TLGAME.gatherYield(geo,s,selected,resource)+' '+RESNAME[resource].toLowerCase()+' · 1 travail')).join('')}</div>`+(home?'':shop8(s,selected));
- if(plot)actions=builtDetail86(plot)+(isUrban04(plot)?detail04(s,plot):detail8(plot,h)||actions);else if(!project&&near.has(selected))actions=box8('Terre · '+fertility8(selected)+' %', (h.e.survey.includes(selected)?'Sous-sol · '+item8('minerai_'+({iron:'fer',tin:'etain',copper:'cuivre'}[rock8(selected)])):button8('Prospecter · 1 travail','survey',{k:selected}))+((parcel.coast||parcel.riverBank)?button8('Pêcher','fish',{k:selected}):'')+link8('Équipes'))+actions;
+ if(plot)actions=builtDetail86(plot)+patrimony87(s,plot)+(project?detail86(geo,s,project):isUrban04(plot)?detail04(s,plot):MON87[plot.type]?'':detail8(plot,h)||actions);else if(!project&&near.has(selected))actions=box8('Terre · '+fertility8(selected)+' %', (h.e.survey.includes(selected)?'Sous-sol · '+item8('minerai_'+({iron:'fer',tin:'etain',copper:'cuivre'}[rock8(selected)])):button8('Prospecter · 1 travail','survey',{k:selected}))+((parcel.coast||parcel.riverBank)?button8('Pêcher','fish',{k:selected}):'')+link8('Équipes'))+actions;
   content=`<div class="tl-dossier-grid territory-grid">${section('Parcelle sélectionnée',`<div class="tl-banner compact">${tlScene(2)}<div><h2>${home?'Campement fondateur':esc(project?TLGAME.BUILD[project.building].name+' · '+PROJECT85.phases[project.phase]:plotLabel(plot))}</h2><p>${parcel?esc(parcel.terrain)+' · '+parcel.x+', '+parcel.y:'—'}</p></div></div>${parcel?`<dl class="facts"><dt>Altitude</dt><dd>${parcel.heightM} m</dd><dt>Boisement</dt><dd>${parcel.woodlandPct} %</dd><dt>Surface</dt><dd>625 m²</dd><dt>Accès</dt><dd>${near.has(selected)?'Accessible':planningNear.has(selected)?'Zone de planification':'Hors zone accessible'}</dd></dl>`:''}${home?'<p>Abri provisoire des deux premiers ménages (8 places).</p>':''}<button class="tl-link" data-map-mode="local">Revenir à la carte ›</button>`)}${section('Actions sur la parcelle',actions,'tl-actions')}</div>`;
  }else if(gameTab==='Person'){
   content=`<div class="tl-banner tl-person-banner">${tlPortrait()}<div><small>Personnage fondateur</small><h2>${esc(c.name)}</h2><p>${esc(TLGAME.BACKGROUNDS[c.background].name)} · ${esc(CULTNAME(c.cultureId))}</p></div></div><div class="tl-dossier-grid">${section('Identité',`<dl class="facts"><dt>Âge</dt><dd>${c.age+Math.floor(h.month/12)} ans</dd><dt>Culture</dt><dd>${esc(CULTNAME(c.cultureId))}</dd><dt>Langue</dt><dd>${esc(TLGAME.LANG[c.languageId])}</dd><dt>Origine</dt><dd>${({locale:'Région',voyage:'Voyage',migration:'Migration'})[c.origin]}</dd><dt>Pronom</dt><dd>${({elle:'Elle',il:'Il',iel:'Iel',nom:'Par le nom'})[c.pronouns]}</dd></dl>`)}${section('Parcours et savoir-faire',`<h4>${esc(TLGAME.BACKGROUNDS[c.background].name)}</h4><p>${esc(TLGAME.BACKGROUNDS[c.background].desc)}</p>${goTab('Population','Voir le ménage et la communauté')}`)}</div>`;
@@ -6425,7 +6967,7 @@ function drawSettlement(canvas,s,selected,reachable,mode){
  const region=URBAN04.cultureStyles[geo.context(s.parcelId).dominantId]||'midi';
  const district=districtImage04(s,{sx,sy,ex,ey},cell,region),d=districtCache04;
  g.drawImage(district,d.left*cell+ox,d.top*cell+oy,d.w*cell,d.h*cell);
- const plannedMap85=projectMap85(s);for(const j of projects85(h)){const p=TLGAME.coords(j.parcelId);if(p.x>=sx&&p.x<ex&&p.y>=sy&&p.y<ey){let ends=j.building==='chemin'?links04(geo,j.parcelId,plannedMap85):[];if(j.building==='chemin'&&!ends.length)ends=neighbors04(j.parcelId).filter(n=>plannedMap85.has(n));const arms=ends.map(n=>{const q=TLGAME.coords(n);return [q.x-p.x,q.y-p.y]});drawProject85(g,j,p.x*cell+ox,p.y*cell+oy,cell,arms)}}
+ const plannedMap85=projectMap85(s);for(const j of projects85(h)){const p=TLGAME.coords(j.parcelId);if(p.x>=sx&&p.x<ex&&p.y>=sy&&p.y<ey){let ends=j.building==='chemin'?links04(geo,j.parcelId,plannedMap85):[];if(j.building==='chemin'&&!ends.length)ends=neighbors04(j.parcelId).filter(n=>plannedMap85.has(n));const arms=ends.map(n=>{const q=TLGAME.coords(n);return [q.x-p.x,q.y-p.y]});j.work87?drawWork87(g,j,p.x*cell+ox,p.y*cell+oy,cell):drawProject85(g,j,p.x*cell+ox,p.y*cell+oy,cell,arms)}}
  for(let y=sy;y<ey;y++)for(let x=sx;x<ex;x++){
    const k=TL06.idx(x,y),p=map.get(k);if(geo.inspect(k).water)continue;
    if(layer8==='Fertilité'&&reachable.has(k)){g.fillStyle='hsla('+fertility8(k)*1.25+',65%,40%,.5)';g.fillRect(x*cell+ox,y*cell+oy,cell,cell)}
