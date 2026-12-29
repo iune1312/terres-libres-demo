@@ -184,7 +184,7 @@ body{background:radial-gradient(ellipse at 75% 25%,#35483a,#172921 70%);font-fam
 /* TL08.4: contrast of save tiles on the dark home menu */
 .save-list .tile h3,.save-list .tile p{color:#f1e4c4}.save-list .tile p.muted{color:#c3ccb3}.save-list .tile .status{color:#47351e}
 .build-progress85{height:10px;border:1px solid #635d4b;border-radius:4px;background:#1a2c25;overflow:hidden;margin:.6rem 0}.build-progress85 span{display:block;height:100%;background:#cbb27b}.team-build85{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}.team-build85 button{flex:1 1 74px;min-width:0}.team-build85 button[aria-pressed=true]{background:#dfc083;color:#253124}.e8 .action-reason{color:#e5bba2}
-</style></head><body><div class="shell"><header class="top"><a class="brand" href="#accueil" aria-label="Accueil Terres Libres"><span class="mark"><span class="tl-icon" aria-hidden="true" style="--ix:0%;--iy:100%"></span></span>Terres Libres</a><span class="version">Version HTML · TL-08.5</span></header>
+</style></head><body><div class="shell"><header class="top"><a class="brand" href="#accueil" aria-label="Accueil Terres Libres"><span class="mark"><span class="tl-icon" aria-hidden="true" style="--ix:0%;--iy:100%"></span></span>Terres Libres</a><span class="version">Version HTML · TL-08.6</span></header>
 <main id="app" style="display:contents"></main><footer class="footer"><span>Terres Libres — Simulation historique</span><button class="text-btn" data-route="credits">À propos du projet</button></footer></div>
 <script>
 const TL06 = (() => {
@@ -458,7 +458,7 @@ const TL06 = (() => {
 })();;
 </script><script>
 'use strict';
-const APP_VERSION='TL-08.5', BASE='https://iune1312.github.io/terres-libres-demo/';
+const APP_VERSION='TL-08.6', BASE='https://iune1312.github.io/terres-libres-demo/';
 const app=document.getElementById('app');
 const ROUTES=['accueil','solo','multijoueur','ateliers','options','credits','sauvegardes','nouvelle','partie','personnage'];
 const defaults={scale:'1',contrast:'normal',motion:'system'};let options={...defaults};
@@ -470,7 +470,7 @@ function prepareWorld(){if(!world)world=TL06.rasterizeWorld();return world}
 function prepareTerrain(){prepareWorld();if(!renderer)renderer=TL06.buildRenderer(world,null,off);return world}
 function pathTo(file,local=false){return (location.protocol==='file:'&&!local?BASE:'')+file}
 const latest='Terres-Libres-V10.15-TL-05.7G.html';
-const LABS=[{title:'TL-08.4 — Quartiers et manufactures',sub:'Version antérieure de la partie solo',file:'Terres-Libres-TL-08.4.html'},{title:'TL-08.3 — Urbanisme intégré',sub:'Version antérieure de la partie solo',file:'Terres-Libres-TL-08.3.html'},{title:'TL-08.2 — Logistique et postes de travail',sub:'Version économique antérieure',file:'Terres-Libres-TL-08.2.html'},{title:'TL-08.1 — Première économie unifiée',sub:'Version antérieure de la simulation solo',file:'Terres-Libres-TL-08.1.html'},{title:'TL-08 — Économie de production',sub:'Version antérieure de la simulation solo',file:'Terres-Libres-TL-08.html'},{title:'TL-07.6 — Interface unifiée',sub:'Version antérieure du jeu solo',file:'Terres-Libres-TL-07.6.html'},{title:'TL-04.22B — Ateliers de transformation',sub:'Catalogue architectural et rendu des ateliers',file:'Terres-Libres-TL-04.22B.html'},{title:'TL-00.1 — Version intégrée',sub:'Version principale de test : carte, interface et ateliers compilés',file:'Terres-Libres-TL-00.1.html'},{title:'TL-05.7G — Relations',sub:'Interface de gestion, relations et diplomatie',file:latest},{title:'TL-05.7F — Société',sub:'Population, statuts et institutions',file:'Terres-Libres-V10.15-TL-05.7F.html'},{title:'TL-05.7E — Économie',sub:'Activités, stocks et économie',file:'Terres-Libres-V10.15-TL-05.7E.html'},{title:'TL-05.7D — Organisations',sub:'Organisations et institutions',file:'Terres-Libres-V10.15-TL-05.7D.html'},{title:'TL-05.7C — Personnages',sub:'Fiches des personnages',file:'Terres-Libres-V10.15-TL-05.7C.html'},{title:'TL-05.7B — Territoire',sub:'Administration territoriale',file:'Terres-Libres-V10.15-TL-05.7B.html'},{title:'TL-05.7A — Accueil en jeu',sub:'Tableau de bord',file:'Terres-Libres-V10.15-TL-05.7A.html'},{title:'TL-05.6',sub:'Version antérieure de l’interface',file:'Terres-Libres-V10.15-TL-05.6.html'},{title:'TL-05.5',sub:'Barres et navigation',file:'Terres-Libres-V10.15-TL-05.5.html'},{title:'TL-05.3',sub:'Prototype de l’interface',file:'Terres-Libres-V10.15-TL-05.3.html'}];
+const LABS=[{title:'TL-08.5 — Construction',sub:'Version antérieure de la partie solo',file:'Terres-Libres-TL-08.5.html'},{title:'TL-08.4 — Quartiers et manufactures',sub:'Version antérieure de la partie solo',file:'Terres-Libres-TL-08.4.html'},{title:'TL-08.3 — Urbanisme intégré',sub:'Version antérieure de la partie solo',file:'Terres-Libres-TL-08.3.html'},{title:'TL-08.2 — Logistique et postes de travail',sub:'Version économique antérieure',file:'Terres-Libres-TL-08.2.html'},{title:'TL-08.1 — Première économie unifiée',sub:'Version antérieure de la simulation solo',file:'Terres-Libres-TL-08.1.html'},{title:'TL-08 — Économie de production',sub:'Version antérieure de la simulation solo',file:'Terres-Libres-TL-08.html'},{title:'TL-07.6 — Interface unifiée',sub:'Version antérieure du jeu solo',file:'Terres-Libres-TL-07.6.html'},{title:'TL-04.22B — Ateliers de transformation',sub:'Catalogue architectural et rendu des ateliers',file:'Terres-Libres-TL-04.22B.html'},{title:'TL-00.1 — Version intégrée',sub:'Version principale de test : carte, interface et ateliers compilés',file:'Terres-Libres-TL-00.1.html'},{title:'TL-05.7G — Relations',sub:'Interface de gestion, relations et diplomatie',file:latest},{title:'TL-05.7F — Société',sub:'Population, statuts et institutions',file:'Terres-Libres-V10.15-TL-05.7F.html'},{title:'TL-05.7E — Économie',sub:'Activités, stocks et économie',file:'Terres-Libres-V10.15-TL-05.7E.html'},{title:'TL-05.7D — Organisations',sub:'Organisations et institutions',file:'Terres-Libres-V10.15-TL-05.7D.html'},{title:'TL-05.7C — Personnages',sub:'Fiches des personnages',file:'Terres-Libres-V10.15-TL-05.7C.html'},{title:'TL-05.7B — Territoire',sub:'Administration territoriale',file:'Terres-Libres-V10.15-TL-05.7B.html'},{title:'TL-05.7A — Accueil en jeu',sub:'Tableau de bord',file:'Terres-Libres-V10.15-TL-05.7A.html'},{title:'TL-05.6',sub:'Version antérieure de l’interface',file:'Terres-Libres-V10.15-TL-05.6.html'},{title:'TL-05.5',sub:'Barres et navigation',file:'Terres-Libres-V10.15-TL-05.5.html'},{title:'TL-05.3',sub:'Prototype de l’interface',file:'Terres-Libres-V10.15-TL-05.3.html'}];
 const extraLabs=[{title:'TL-06.2B — Continent expérimental',sub:'Architecture, métiers et communautés de test',file:'Terres-Libres-TL-06.2B.html',published:true,local:true},{title:'TL-04.16 — Urbanisme et habitat',sub:'Routes, parcelles, maisons et cours',file:'Terres-Libres-TL-04.16-Laboratoire.html',published:true,local:true},{title:'TL-03.10 — Cartographie',sub:'Dernière version cartographique de TL-03',file:'Terres-Libres-V10.15-TL-03.10.html',published:true,local:true}];
 const go=(route)=>{location.hash=route};
 const nav=(route,label,cls='')=>`<button class="${cls}" data-route="${route}">${label}</button>`;
@@ -5293,7 +5293,7 @@ function cost04(p,op,value){
 }
 function order04(s,a){
   const h=s.hamlet,p=h.plots.find(p=>p.parcelId===a.k),map=occupied04(s);
-  check8(isUrban04(p),'Parcelle urbaine inconnue');
+  check8(isUrban04(p),'Parcelle urbaine inconnue');check8(!p.build86?.owner,'Travaux privés : nouveau contrat requis (à intégrer).');
   if(a.op==='upgrade'){check8(p.type!=='place'&&lev04(p)<maxUrban85(p),'Niveau maximal');p.urbanLevel=lev04(p)+1}
   else if(a.op==='frontage'){check8(p.type==='maison'&&lev04(p)>=3,'Habitat de niveau 3 minimum');if(a.value===null){check8(p.street04!==undefined,'Maison non intégrée à la voie');delete p.street04}else{check8(Number.isInteger(a.value)&&neighbors04(p.parcelId).includes(a.value)&&map.get(a.value)?.type==='chemin'&&p.street04!==a.value,'Voie riveraine indisponible');p.street04=a.value}}
   else if(a.op==='trade'){check8(p.type==='maison'&&lev04(p)>=3&&family04(p)!=='rural'&&(a.value===null||Object.hasOwn(homeTrade84,a.value)),'Il faut une maison urbaine de niveau 3 et un métier compatible');check8((p.activity04??null)!==a.value,'Métier déjà installé');if(a.value!==null){check8(tradeAccess84(p,map),'Local sans accès à la voirie');p.activity04=a.value;p.status='En attente';p.age=0;delete p.stop;delete p.dedicated;delete p.first}else{delete p.activity04;delete p.age;delete p.status;delete p.stop;delete p.dedicated;delete p.first;p.lastWorked=-1}}
@@ -5538,12 +5538,13 @@ function shop8(s,k){
 }
 function dashboard8(s){
  let h=s.hamlet,e=h.e,b=button8,pop=TLGAME.population(h),v=tab8,html='',m=h.month,sites=h.plots.filter(isSite84)
- let tabs=['Domaine','Chantiers','Équipes','Stocks','Convois','Marché','Bilan']
+ let tabs=['Domaine','Chantiers','Métiers','Équipes','Stocks','Convois','Marché','Bilan']
  let row=(l,r)=>`<div class="row8"><span>${l}</span><b>${r}</b></div>`
  if(v==='Domaine'){
  html=box8('Campagne de '+TLGAME.date(m),`<p>${weather8(s,m)} · ${h.stock.food} vivres · ${pop} consommés par mois</p><p>${!sites.length?'Sélectionnez une terre voisine du camp. Un potager produit dès le printemps. Semez vos champs avant juin.':!e.teams[4].n?'Les livraisons attendent un convoyeur.':'Les équipes travaillent au changement de mois. Les lots arrivent au plus tôt le mois suivant.'}</p>`+tips8(s)+link8('Équipes','Organiser le travail')+'<button data-game-tab="map">Voir la carte</button>')+
  box8('Installations · '+sites.length,sites.map(p=>`<button class="buy8" data-site="${p.parcelId}">${activeTrade84(p)?tlIcon('home'):icon8(p,m)}<b>${esc(siteName84(p))}</b><br>${esc(p.status)}<small>${p.stop?'Suspendu':crewNames[job8(p)]||'Annexe'} · ${p.parcelId%320}, ${Math.floor(p.parcelId/320)}</small></button>`).join('')||'Aucune installation')
  }else if(v==='Chantiers'){html=projectsPanel85(s)
+ }else if(v==='Métiers'){html=professions86(s)
  }else if(v==='Équipes'){
  html=box8(slots8(h)+' production · '+assigned85(h)+' chantiers · '+TLGAME.remaining(h)+' libres',b('Répartir selon les besoins','plan')+b('Libérer les équipes','free')+'<p>Chaque adulte affecté assure 8 journées de travail par mois au départ. Les adultes réservés aux chantiers ne sont pas redistribués. Les affectations de production sont reconduites.</p>')+
  e.teams.map((t,i)=>box8(crewNames[i],row(b('−','minus',{i})+' <b>'+t.n+' adultes</b> '+b('+','plus',{i}),Number(t.xp)+' opérations')+'<p>'+sites.filter(p=>job8(p)===i&&p.dedicated&&!p.stop).length+' postes réservés · '+Number(t.days||0)+' journées utilisées le mois dernier</p><p>'+sites.filter(p=>job8(p)===i&&!p.stop).map(siteName84).join(' · ')+(i===4?e.cargo.length+' lots en attente':'')+'</p>'+b((t.gear?'Retirer · ':'Équiper · ')+['Charrue et 2 bœufs','Matériel de traite','Pics','Outillage','Charrette'][i]+(t.gear?'':' · 3 bois, 1 pierre'),'gear',{i}))).join('')
@@ -5631,6 +5632,196 @@ function validateFrontages04(s){
  for(const k of roads){const {x,y}=TLGAME.coords(k),d=district04(s,{sx:x,sy:y,ex:x+1,ey:y+1});
   check8(A8.validateDistrict04(d.cells,d.w,d.h,{x:d.left,y:d.top},x,y),'Ce tracé ne laisse plus la place aux façades existantes.')}
 }
+/* Construction contracts TL-08.6. Integer deniers, actual household adult slots.
+   Materials are bought/consumed once at launch; the only work progress is global. */
+const ROLES86=Object.freeze({
+ labourer:{name:'Manœuvre',rate:1},mason:{name:'Maçon',rate:2},carpenter:{name:'Charpentier',rate:2},
+ stonecutter:{name:'Tailleur de pierre',rate:2},roofer:{name:'Couvreur',rate:2},master:{name:'Maître d’œuvre',rate:3}
+});
+const TECH86=Object.freeze({
+ basic:{name:'Construction simple',role:null,quality:55,resistance:65},
+ timber:{name:'Ossature bois ouvragée',role:'carpenter',quality:68,resistance:80},
+ masonry:{name:'Maçonnerie liée',role:'mason',quality:72,resistance:92}
+});
+const adultIds86=h=>h.households.flatMap(f=>Array.from({length:f.adults},(_,i)=>f.id+':'+(i+1)));
+const familyId86=id=>Number(id.split(':')[0]);
+const family86=(h,id)=>h.e.families[id]??={food:0,cash:0,miss:0};
+const ownerName86=o=>o?'Ménage '+o:'Communauté';
+const cash86=(h,o)=>o?(h.e.families[o]?.cash||0):h.e.money;
+function changeCash86(h,o,delta){
+ const n=cash86(h,o)+delta;check8(Number.isSafeInteger(n)&&n>=0&&n<=1000000000,'Deniers insuffisants ou plafond comptable');
+ if(o)family86(h,o).cash=n;else h.e.money=n;
+}
+const allowedTech86=t=>['maison','grenier','agri.barn','agri.farm'].includes(t)||rural8[t]?.role==='processor' ? ['basic','timber','masonry']:['basic'];
+function quote86(s,type,tech='basic'){
+ check8(allowedTech86(type).includes(tech),'Technique incompatible avec cet ouvrage');
+ const old=quote85(s,type),m={wood:old.wood,stone:old.stone};
+ let days=old.days;
+ if(tech==='timber'){m.wood=Math.max(1,Math.ceil(old.wood*.6));m.planches=Math.max(2,Math.ceil(old.wood*.6));m.outils=1;days+=4}
+ if(tech==='masonry'){m.stone=old.stone+2;m.briques=4;m.liant=4;m.sable=4;days+=8}
+ return {wood:m.wood,stone:m.stone,days,materials:m};
+}
+function allowedRoles86(j){
+ if(j.tech==='timber')return ['labourer','carpenter','roofer','master'];
+ if(j.tech==='masonry')return ['labourer','mason','stonecutter','roofer','master'];
+ if(['chemin','place','pierre','prod.quarry','prod.mine'].includes(j.building))return ['labourer','mason','stonecutter','master'];
+ if(j.building==='champ'||j.building.startsWith('agri.')&&!['agri.barn','agri.farm'].includes(j.building)||['bois','land.wood'].includes(j.building))return ['labourer','carpenter','master'];
+ return Object.keys(ROLES86);
+}
+const skill86=(h,id,role)=>h.skills86[id]?.[role]||0;
+function gain86(h,id,role,xp){const rec=h.skills86[id]??={};rec[role]=Math.min(1000,(rec[role]||0)+xp)}
+const projectCrew86=h=>projects85(h).flatMap(j=>j.crew86||[]);
+const availableIds86=h=>adultIds86(h).filter(id=>!h.training86.includes(id)&&!projectCrew86(h).some(w=>w.id===id)).slice(0,TLGAME.remaining(h));
+const contract86=(s,type)=>({...quote86(s,type),tech:'basic',owner:0,crew86:[],escrow:0,initialEscrow:0,paid:0,qualityWork:0,legacy:false});
+function materialCost86(j,q){return sum8(entries(q.materials).map(([r,n])=>n*(price8[r]||0)))}
+const wageReserve86=j=>j.legacy?0:Math.ceil(j.days*Math.max(1,...j.crew86.map(w=>ROLES86[w.role].rate))/4)+Math.max(0,j.crew86.length-1);
+function reason86(g,s,j){
+ try{
+  ready85(g,s,j);
+  if(j.phase==='planned'){
+   const h=s.hamlet,q=quote86(s,j.building,j.tech);
+   check8(j.workers>0,'Affectez des adultes disponibles.');
+   let missing=entries(q.materials).filter(([r,n])=>get8(h,r)<n).map(([r,n])=>[r,n-get8(h,r)]);
+   check8(!missing.length,'Matériaux manquants : '+fmt8(Object.fromEntries(missing)));
+   const t=TECH86[j.tech];
+   if(t.role)check8(j.crew86.some(w=>w.role===t.role&&skill86(h,w.id,w.role)>=8),'Un '+ROLES86[t.role].name.toLowerCase()+' formé (8 expérience) est nécessaire.');
+   if(j.tech==='masonry')check8(j.crew86.some(w=>w.role==='master'&&skill86(h,w.id,'master')>=8),'Un maître d’œuvre formé (8 expérience) est nécessaire.');
+   const needed=wageReserve86(j)+(j.owner?materialCost86(j,q):0);
+   check8(cash86(h,j.owner)>=needed,'Fonds insuffisants : '+needed+' d nécessaires, '+cash86(h,j.owner)+' disponibles.');
+  }return '';
+ }catch(e){return e.message}
+}
+function normalizeSkills86(h,raw,character){
+ const ids=new Set(adultIds86(h));h.skills86={};
+ if(raw===undefined){if(character.background==='artisan'){h.skills86['1:1']={carpenter:12,mason:8,master:8}}return}
+ check8(raw&&typeof raw==='object'&&!Array.isArray(raw),'Registre de métiers invalide');
+ for(const [id,rec] of entries(raw)){check8(ids.has(id)&&rec&&typeof rec==='object'&&!Array.isArray(rec),'Travailleur inconnu');h.skills86[id]={};for(const [role,xp] of entries(rec)){check8(Object.hasOwn(ROLES86,role),'Métier inconnu');h.skills86[id][role]=int8(xp,0,1000,'Expérience invalide')}}
+}
+function normalizeContract86(s,p,j,used){
+ const h=s.hamlet,ids=adultIds86(h),old=p.tech===undefined;
+ j.tech=p.tech??'basic';
+ j.owner=int8(p.owner??0,0,h.households.length,'Maître d’ouvrage inconnu');
+ check8(!j.owner||j.building==='maison','Seuls les logements privés sont disponibles');
+ j.legacy=old&&j.phase!=='planned'?true:p.legacy??false;bool8(j.legacy,'Contrat hérité invalide');
+ check8(!j.legacy||j.phase!=='planned'&&j.tech==='basic'&&!j.owner,'Contrat hérité incohérent');
+ const crew=old?ids.filter(id=>!used.has(id)).slice(0,j.workers).map(id=>({id,role:'labourer',days:0,paid:0})):p.crew86;
+ check8(Array.isArray(crew)&&crew.length===j.workers,'Effectif contractuel incohérent');
+ j.crew86=crew.map(w=>{
+  check8(ids.includes(w.id)&&!used.has(w.id),'Travailleur inconnu ou affecté deux fois');used.add(w.id);
+  check8(allowedRoles86(j).includes(w.role),'Métier incompatible');
+  const days=int8(w.days,0,1000000,'Journées individuelles invalides'),paid=int8(w.paid,0,1000000,'Rémunération invalide');
+  check8(paid===(j.legacy?0:Math.ceil(days*ROLES86[w.role].rate/4)),'Paie individuelle incohérente');
+  return {id:w.id,role:w.role,days,paid}
+ });
+ j.escrow=int8(p.escrow??0,0,1000000,'Réserve de salaire invalide');j.initialEscrow=int8(p.initialEscrow??0,0,1000000,'Contrat financier invalide');
+ j.paid=int8(p.paid??0,0,1000000,'Total des salaires invalide');j.qualityWork=int8(p.qualityWork??(old?j.done*55:0),0,j.done*100,'Qualité invalide');
+ check8(j.paid===sum8(j.crew86.map(w=>w.paid))&&j.escrow+j.paid===j.initialEscrow,'Comptabilité du chantier incohérente');
+ check8(j.initialEscrow===(j.phase==='planned'?0:wageReserve86(j)),'Réserve contractuelle incohérente');
+ check8(j.phase!=='planned'||(!j.qualityWork&&j.crew86.every(w=>!w.days)),'Travail avant lancement');
+ return j
+}
+function assetMeta86(h,p,raw){
+ if(!raw)return;
+ const owner=int8(raw.owner,0,h.households.length,'Propriétaire inconnu');
+ check8(!owner||p.type==='maison','Propriété privée incompatible');
+ check8(allowedTech86(p.type).includes(raw.tech),'Technique bâtie inconnue');
+ p.build86={owner,tech:raw.tech,quality:int8(raw.quality,0,100,'Qualité du bâti invalide'),resistance:TECH86[raw.tech].resistance,paid:int8(raw.paid,0,1000000,'Coût salarial invalide')};
+}
+function apply86(g,s,a,note){
+ const h=s.hamlet,k=a.k??a.parcelId,j=projectAt85(h,k);
+ if(a.op==='train'){
+  check8(availableIds86(h).includes(a.id),'Adulte non disponible');
+  check8(Object.hasOwn(ROLES86,a.role),'Métier inconnu');
+  check8(skill86(h,a.id,a.role)<8,'Formation de base déjà acquise; pratiquez le métier');
+  check8(h.e.money>=2,'La communauté doit financer 2 deniers de formation');
+  // Training costs are compensation paid to the learner's household, not destroyed.
+  changeCash86(h,0,-2);changeCash86(h,familyId86(a.id),2);gain86(h,a.id,a.role,4);h.training86.push(a.id);h.labourUsed++;
+  note(h,'Formation : '+ROLES86[a.role].name+' · ménage '+familyId86(a.id)+'.');return
+ }
+ if(a.op==='plan'){
+   canPlan85(g,s,k,a.building);
+   const {materials,...c}=contract86(s,a.building);
+   h.projects85.push({parcelId:k,building:a.building,phase:'planned',...c,done:0,workers:0,priority:h.defaultPriority85});
+   note(h,'Projet réservé : '+TLGAME.BUILD[a.building].name+'.');return
+ }
+ if(!['assign','recruit','release','role','tech','owner','start'].includes(a.op)){applyProject85(g,s,a,note);return}
+ check8(j&&j.phase==='planned','Projet absent ou équipe engagée jusqu’à achèvement.');
+ const add=id=>{check8(availableIds86(h).includes(id),'Adulte indisponible');j.crew86.push({id,role:'labourer',days:0,paid:0});j.workers++};
+ const release=id=>{check8(j.crew86.some(w=>w.id===id),'Adulte non affecté');j.crew86=j.crew86.filter(w=>w.id!==id);j.workers--};
+ if(a.op==='assign'){
+  const d=int8(a.delta,-j.workers,TLGAME.remaining(h),'Effectif indisponible');check8(d!==0,'Affectation vide');
+  if(d>0)for(let i=0;i<d;i++)add(availableIds86(h)[0]);else for(let i=0;i<-d;i++)release(j.crew86.at(-1).id);
+ }else if(a.op==='recruit')add(a.id);
+ else if(a.op==='release')release(a.id);
+ else if(a.op==='role'){const w=j.crew86.find(w=>w.id===a.id);check8(w&&allowedRoles86(j).includes(a.role),'Métier ou membre d’équipe invalide');w.role=a.role}
+ else if(a.op==='tech'){
+  const q=quote86(s,j.building,a.value);j.tech=a.value;j.wood=q.wood;j.stone=q.stone;j.days=q.days;
+  for(const w of j.crew86)if(!allowedRoles86(j).includes(w.role))w.role='labourer'
+ }else if(a.op==='owner'){
+  check8(j.building==='maison','Le foncier privé n’est ouvert qu’aux logements dans cette version.');
+  j.owner=int8(a.value,0,h.households.length,'Propriétaire inconnu');
+ }else{
+  const reason=reason86(g,s,j);check8(!reason,reason);
+  const q=quote86(s,j.building,j.tech),cost=j.owner?materialCost86(j,q):0;
+  if(cost){changeCash86(h,j.owner,-cost);changeCash86(h,0,cost)}
+  j.initialEscrow=j.escrow=wageReserve86(j);changeCash86(h,j.owner,-j.escrow);
+  for(const [r,n] of entries(q.materials))put8(h,r,-n);
+  j.phase='active';note(h,'Chantier ouvert : '+TLGAME.BUILD[j.building].name+' · matériaux débités, '+j.escrow+' d réservés.');return
+ }
+ note(h,'Projet : '+TLGAME.BUILD[j.building].name+' · '+j.workers+' adultes réservés.');
+}
+function tick86(g,s,note){
+ const h=s.hamlet,finished=new Set();
+ let available=Math.max(0,TLGAME.labour(h)-h.labourUsed-slots8(h)-projects85(h).filter(j=>j.phase!=='active').reduce((n,j)=>n+j.workers,0));
+ for(const j of projects85(h).filter(j=>j.phase==='active').sort((a,b)=>b.priority-a.priority||a.parcelId-b.parcelId)){
+  const crew=j.crew86.slice(0,Math.min(available,j.workers));available-=crew.length;
+  for(const w of crew){
+   if(j.done>=j.days)break;
+   const xp=skill86(h,w.id,w.role),master=j.crew86.some(v=>v.role==='master'&&skill86(h,v.id,'master')>=8);
+   // One effective unit of work per day, with a skill/master bonus, capped at 50%.
+   const rate=j.legacy?1:1+Math.min(.375,Math.floor(xp/8)*.125)+(master?.125:0);
+   const days=Math.min(8,Math.ceil((j.days-j.done)/rate)),work=Math.min(j.days-j.done,Math.floor(days*rate));
+   const score=j.legacy?55:Math.min(100,TECH86[j.tech].quality+Math.min(24,xp)+(master?6:0));
+   j.done+=work;j.qualityWork+=work*score;w.days+=days;
+   if(!j.legacy){const earned=Math.ceil(w.days*ROLES86[w.role].rate/4)-w.paid;check8(j.escrow>=earned,'Réserve salariale insuffisante');j.escrow-=earned;j.paid+=earned;w.paid+=earned;changeCash86(h,familyId86(w.id),earned);gain86(h,w.id,w.role,days)}
+  }
+  if(j.done===j.days){
+   try{ready85(g,s,j)}catch(e){continue}
+   const p=site8({parcelId:j.parcelId,type:j.building,lastWorked:-1});
+   assetMeta86(h,p,{owner:j.owner,tech:j.tech,quality:Math.round(j.qualityWork/j.days),paid:j.paid});
+   h.plots.push(p);changeCash86(h,j.owner,j.escrow);finished.add(j);
+   note(h,TLGAME.BUILD[j.building].name+' achevé(e) · qualité '+p.build86.quality+' % · '+j.paid+' d versés. Équipe libérée.');
+  }
+ }
+ h.projects85=h.projects85.filter(j=>!finished.has(j));
+}
+function detail86(g,s,j){
+ const h=s.hamlet,q=quote86(s,j.building,j.tech),why=reason86(g,s,j),pct=progress85(j);
+ const act=(op,label,extra={},detail='')=>gameActionButton(g,s,{type:'project85',op,k:j.parcelId,...extra},label,detail);
+ const line=(name,value)=>'<div class="row8"><span>'+esc(name)+'</span><b>'+esc(String(value))+'</b></div>';
+ let html='<p><strong>'+esc(PROJECT85.phases[j.phase])+'</strong> · '+esc(TLGAME.BUILD[j.building].name)+'</p>'+line('Maître d’ouvrage',ownerName86(j.owner))+line('Technique',TECH86[j.tech].name)+line('Travail',j.done+' / '+j.days+' unités · '+pct+' %')+
+ '<div class="build-progress85" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+pct+'%"></span></div>';
+ html+='<h4>Matériaux '+(j.phase==='planned'?'à réunir':'déjà débités')+'</h4>'+entries(q.materials).filter(([r,n])=>n).map(([r,n])=>line(item8(r),n+(j.phase==='planned'?' / '+get8(h,r)+' en stock':''))).join('');
+ if(j.phase==='planned'){
+  html+=link8('Stocks','Consulter stocks')+link8('Marché','Acheter au marché');
+  html+='<details><summary>Technique et résistance</summary>'+allowedTech86(j.building).map(t=>act('tech',TECH86[t].name,{value:t},'Résistance indicative '+TECH86[t].resistance+' / 100')).join('')+'</details>';
+  if(j.building==='maison')html+='<details><summary>Maître d’ouvrage · '+ownerName86(j.owner)+'</summary>'+[0,...h.households.map(f=>f.id)].map(o=>act('owner',ownerName86(o),{value:o},cash86(h,o)+' d disponibles')).join('')+'<p>Le propriétaire est attribué manuellement ; un ménage achète les matériaux au stock public avant lancement.</p></details>';
+  html+='<h4>Financement</h4>'+line('Fonds disponibles',cash86(h,j.owner)+' d')+line('Achat des matériaux',j.owner?materialCost86(j,q)+' d':'Stock communautaire')+line('Réserve contractuelle',wageReserve86(j)+' d')+'<p>Paie progressive selon journées travaillées. Le solde non utilisé est restitué.</p>';
+ }else html+='<h4>Financement</h4>'+line('Salaires versés',j.paid+' d')+line('Salaires réservés',j.escrow+' d')+(j.legacy?'<p>Contrat hérité de TL-08.5 : aucun débit rétroactif.</p>':'');
+ html+='<h4>Équipe · '+j.workers+'</h4>'+j.crew86.map(w=>'<details><summary>Ménage '+familyId86(w.id)+' · adulte '+w.id.split(':')[1]+' · '+ROLES86[w.role].name+' · '+skill86(h,w.id,w.role)+' exp.</summary>'+line('Paie',w.paid+' d · '+w.days+' jours')+(j.phase==='planned'?allowedRoles86(j).filter(r=>r!==w.role).map(r=>act('role',ROLES86[r].name,{id:w.id,role:r},ROLES86[r].rate+' d / 4 jours')).join('')+act('release','Libérer cet adulte',{id:w.id}):'')+'</details>').join('');
+ if(j.phase==='planned'){
+  html+='<div class="team-build85">'+act('assign','−1',{delta:-1})+act('assign','+1',{delta:1})+act('assign','+2',{delta:2})+'</div><details><summary>Choisir les adultes disponibles ('+TLGAME.remaining(h)+')</summary>'+availableIds86(h).map(id=>act('recruit','Ménage '+familyId86(id)+' · adulte '+id.split(':')[1],{id},entries(h.skills86[id]||{}).map(([r,n])=>ROLES86[r].name+' '+n).join(' · ')||'Sans qualification')).join('')+'</details>'+link8('Métiers','Former des adultes')+act('start','Lancer le chantier')+act('unplan','Retirer la réservation');
+ }else html+=act(j.phase==='active'?'pause':'resume',j.phase==='active'?'Interrompre le chantier':'Reprendre le chantier');
+ if(why&&j.phase!=='paused')html+='<p class="notice">'+esc(why)+'</p>';
+ html+='<h4>Priorité · '+PROJECT85.priorities[j.priority-1]+'</h4><div class="team-build85">'+[1,2,3].filter(n=>n!==j.priority).map(n=>act('priority',PROJECT85.priorities[n-1],{value:n})).join('')+'</div>';
+ return box8('Projet de construction',html)
+}
+function professions86(s){
+ const h=s.hamlet,free=new Set(availableIds86(h));
+ return box8('Métiers du bâtiment','<p>Formation de base : 4 expérience, 2 deniers, 1 adulte disponible ce mois-ci. La pratique améliore ensuite le savoir-faire. 8 expérience ouvre les techniques spécialisées.</p>'+adultIds86(h).map(id=>'<details><summary>Ménage '+familyId86(id)+' · adulte '+id.split(':')[1]+' · '+(free.has(id)?'Disponible':'Occupé')+'</summary>'+entries(ROLES86).map(([r,d])=>'<p>'+d.name+' · '+skill86(h,id,r)+' exp. · '+d.rate+' d / 4 jours</p>'+ (r!=='labourer'&&free.has(id)&&skill86(h,id,r)<8?gameActionButton(geo,s,{type:'project85',op:'train',id,role:r},'Former : '+d.name,'2 d · 1 adulte ce mois'):'')).join('')+'</details>').join(''))+box8('Budgets des ménages',h.households.map(f=>'<div class="row8"><span>Ménage '+f.id+'</span><b>'+cash86(h,f.id)+' d</b></div>').join(''))
+}
+function builtDetail86(p){const b=p.build86;return b?box8('Construction et patrimoine','<p>Propriétaire : '+ownerName86(b.owner)+'<br>'+TECH86[b.tech].name+' · qualité '+b.quality+' %<br>Résistance indicative '+b.resistance+' / 100<br>Rémunération du chantier : '+b.paid+' d</p>') : ''}
+
 /* TL-08.5 — Construction commune.
    The current game has communal ownership, aggregate adult labour and one-cell
    build entries. All planned jobs use the existing geography, stock and time.
@@ -5675,23 +5866,14 @@ function ready85(g,s,j){
  try{checkGeometry85(g,s,j.parcelId,j.building,occupied04(s))}
  catch(e){throw Error('Implantation réelle : '+e.message)}
 }
-function projectReason85(g,s,j){
- try{
-   ready85(g,s,j);
-   if(j.phase==='planned'){
-    check8(j.workers>0,'Affectez des adultes disponibles.');
-    check8(s.hamlet.stock.wood>=j.wood&&s.hamlet.stock.stone>=j.stone,'Matériaux insuffisants dans les réserves.');
-   }
-   return '';
- }catch(e){return e.message}
-}
+function projectReason85(g,s,j){return reason86(g,s,j)}
 function normalizeProjects85(g,s,raw,defaultPriority){
  const h=s.hamlet;
  h.defaultPriority85=int8(defaultPriority??2,1,3,'Priorité territoriale invalide');
  check8(raw===undefined||Array.isArray(raw),'Registre de projets invalide');
  const input=raw??[];
  check8(input.length+h.plots.length<=URBAN04.limit,'Trop de projets et parcelles');
- const reserved=new Set();
+ const reserved=new Set(),usedWorkers=new Set(h.training86);
  h.projects85=input.map(p=>{
    check8(p&&typeof p==='object'&&!Array.isArray(p),'Projet invalide');
    check8(typeof p.building==='string'&&Object.hasOwn(TLGAME.BUILD,p.building),'Construction de projet inconnue');
@@ -5699,11 +5881,11 @@ function normalizeProjects85(g,s,raw,defaultPriority){
    siteChecks85(g,s,k,p.building);
    check8(!reserved.has(k),'Deux projets réservent la même parcelle');reserved.add(k);
    check8(Object.hasOwn(PROJECT85.phases,p.phase),'État de projet inconnu');
-   const cost=quote85(s,p.building);
+   const cost=quote86(s,p.building,p.tech??'basic');
    check8(p.wood===cost.wood&&p.stone===cost.stone&&p.days===cost.days,'Devis de chantier incompatible');
    const j={parcelId:k,building:p.building,phase:p.phase,wood:p.wood,stone:p.stone,days:p.days,done:int8(p.done,0,p.days,'Progression invalide'),workers:int8(p.workers,0,rawAdults85(h),'Effectif de chantier invalide'),priority:int8(p.priority,1,3,'Priorité invalide')};
    check8(j.phase==='planned'?j.done===0:j.workers>0,'Chantier sans travailleurs ou projet déjà travaillé');
-   return j;
+   return normalizeContract86(s,p,j,usedWorkers);
  });
  check8(slots8(h)+assigned85(h)+h.labourUsed<=rawAdults85(h),'Effectif total supérieur à la population adulte');
  check8(connected04(g,s.parcelId,projectMap85(s)),'Projet isolé du réseau de parcelles.');
@@ -5750,49 +5932,13 @@ function applyProject85(g,s,a,note){
    }else throw Error('Ordre de chantier inconnu');
  }
 }
-function tickProjects85(g,s,note){
- const h=s.hamlet;
- // Adults attached to planned or paused jobs remain reserved. No automatic transfer.
- let available=Math.max(0,TLGAME.labour(h)-h.labourUsed-slots8(h)-projects85(h).filter(j=>j.phase!=='active').reduce((n,j)=>n+j.workers,0));
- const finished=new Set();
- for(const j of projects85(h).filter(j=>j.phase==='active').sort((a,b)=>b.priority-a.priority||a.parcelId-b.parcelId)){
-  const crew=Math.min(available,j.workers);available-=crew;
-  const before=j.done;j.done=Math.min(j.days,j.done+crew*PROJECT85.daysPerAdultMonth);
-  if(j.done===j.days){
-    try{
-      ready85(g,s,j);
-      h.plots.push(site8({parcelId:j.parcelId,type:j.building,lastWorked:-1}));
-      finished.add(j);note(h,TLGAME.BUILD[j.building].name+' achevé(e). Équipe libérée.');
-    }catch(e){if(before!==j.done)note(h,'Travaux terminés, mise en service en attente : '+TLGAME.BUILD[j.building].name+'.')}
-  }
- }
- h.projects85=h.projects85.filter(j=>!finished.has(j));
-}
-function projectDetail85(g,s,j){
- const h=s.hamlet,act=(op,label,extra={},detail='')=>gameActionButton(g,s,{type:'project85',op,k:j.parcelId,...extra},label,detail);
- const why=projectReason85(g,s,j), pct=progress85(j);
- let panel='<p><strong>'+esc(PROJECT85.phases[j.phase])+'</strong> · '+esc(TLGAME.BUILD[j.building].name)+'</p>'+
- '<p>'+j.wood+' bois · '+j.stone+' pierre · '+j.days+' journées de travail'+(j.phase==='planned'?' (devis)':' · matériaux déjà débités')+'</p>'+
- '<div class="build-progress85" role="progressbar" aria-label="Progression du chantier" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+pct+'%"></span></div><p>'+pct+' % · '+j.done+' / '+j.days+' journées · '+j.workers+' adultes réservés</p>';
- if(j.phase==='planned'){
-   panel+='<p>Adulte disponible : '+TLGAME.remaining(h)+'. L’équipe sera engagée jusqu’à l’achèvement. 8 journées par adulte et par mois.</p><div class="team-build85">'+act('assign','−1',{delta:-1})+act('assign','+1',{delta:1})+act('assign','+2',{delta:2})+(TLGAME.remaining(h)>2?act('assign','Tous les libres',{delta:TLGAME.remaining(h)}):'')+'</div>';
-   panel+=act('start','Lancer le chantier',{},'Débit unique du stock')+act('unplan','Retirer la réservation');
- }else{
-   if(j.phase==='active')panel+=act('pause','Interrompre le chantier');
-   else panel+=act('resume','Reprendre le chantier');
-   panel+='<p>L’équipe reste affectée au projet, y compris pendant une interruption volontaire.</p>';
- }
- if(why&&j.phase!=='paused')panel+='<p class="notice">'+esc(why)+'</p>';
- panel+='<h4>Priorité · '+PROJECT85.priorities[j.priority-1]+'</h4><div class="team-build85">'+[1,2,3].filter(n=>n!==j.priority).map(n=>act('priority',PROJECT85.priorities[n-1],{value:n})).join('')+'</div>';
- return box8('Projet de construction',panel);
-}
 let filter85='all';
 function projectsPanel85(s){
  const h=s.hamlet,all=projects85(h),filters=[['all','Tous'],['planned','Planifiés'],['active','En chantier'],['paused','Interrompus']];
  const list=all.filter(j=>filter85==='all'||j.phase===filter85).sort((a,b)=>b.priority-a.priority||a.parcelId-b.parcelId);
  const setDefault=[1,2,3].filter(n=>n!==h.defaultPriority85).map(n=>gameActionButton(geo,s,{type:'project85',op:'default',value:n},PROJECT85.priorities[n-1])).join('');
- return box8('Projets et chantiers', '<p>'+all.length+' projets · '+assigned85(h)+' adultes réservés · '+TLGAME.remaining(h)+' adultes libres</p><div class="team-build85">'+filters.map(([id,label])=>'<button data-project-filter="'+id+'" aria-pressed="'+(filter85===id)+'">'+label+'</button>').join('')+'</div>'+
- (list.map(j=>{const p=TLGAME.coords(j.parcelId);return '<button class="buy8" data-site="'+j.parcelId+'"><b>'+esc(TLGAME.BUILD[j.building].name)+'</b><br>'+esc(PROJECT85.phases[j.phase])+' · '+progress85(j)+' % · '+j.workers+' adultes<small>'+p.x+', '+p.y+' · '+PROJECT85.priorities[j.priority-1]+'</small></button>'}).join('')||'<p>Aucun projet correspondant. Sélectionnez une parcelle sur la carte pour en planifier un.</p>')+
+ return box8('Projets et chantiers', '<p>Trésorerie : '+h.e.money+' d · salaires en réserve : '+sum8(all.map(j=>j.escrow))+' d</p><p>'+all.length+' projets · '+assigned85(h)+' adultes réservés · '+TLGAME.remaining(h)+' adultes libres</p><div class="team-build85">'+filters.map(([id,label])=>'<button data-project-filter="'+id+'" aria-pressed="'+(filter85===id)+'">'+label+'</button>').join('')+'</div>'+
+ (list.map(j=>{const p=TLGAME.coords(j.parcelId);return '<button class="buy8" data-site="'+j.parcelId+'"><b>'+esc(TLGAME.BUILD[j.building].name)+'</b><br>'+esc(PROJECT85.phases[j.phase])+' · '+progress85(j)+' % · '+j.workers+' adultes · '+esc(ownerName86(j.owner))+'<small>'+p.x+', '+p.y+' · '+PROJECT85.priorities[j.priority-1]+'</small></button>'}).join('')||'<p>Aucun projet correspondant. Sélectionnez une parcelle sur la carte pour en planifier un.</p>')+
  '<h4>Priorité par défaut · '+PROJECT85.priorities[h.defaultPriority85-1]+'</h4><div class="team-build85">'+setDefault+'</div>');
 }
 // Render a reservation, or in-progress work, without drawing the finished asset.
@@ -5954,6 +6100,10 @@ const TLGAME=(()=>{
   assert(population(hamlet)<=beds(hamlet)&&stock.food<=storage(hamlet),'Logement ou capacité du grenier dépassée.');
   assert(!pending||(households.length<MAX_HOUSEHOLDS&&beds(hamlet)-population(hamlet)>=4),'Arrivée sans capacité de logement.');norm8(hamlet,h.e,k);assert(!hamlet.e.neighbors.some(n=>townMap.has(n.k)),'Une communauté voisine occupe déjà cette parcelle.');
   const result={phase:'jouable',parcelId:k,character:c,hamlet,culture:{mapId:profile.mapId,revision:profile.revision}};
+  normalizeSkills86(hamlet,h.skills86,c);
+  hamlet.training86=structuredClone(h.training86??[]);
+  assert(Array.isArray(hamlet.training86)&&hamlet.training86.length<=hamlet.labourUsed&&new Set(hamlet.training86).size===hamlet.training86.length&&hamlet.training86.every(id=>adultIds86(hamlet).includes(id)),'Formation invalide.');
+  for(let i=0;i<plots.length;i++)assetMeta86(hamlet,plots[i],h.plots[i].build86);
   normalizeProjects85(geo,result,h.projects85,h.defaultPriority85);
   return result;
  }
@@ -5987,12 +6137,12 @@ const TLGAME=(()=>{
    z=step(geo,z,{type:'project85',op:'plan',building,k:parcelId});
   }
   return z;
- }else if(action.type==='project85'){applyProject85(geo,s,action,note);
+ }else if(action.type==='project85'){apply86(geo,s,action,note);
  }else if(action.type==='urban04'){order04(s,action);note(h,'Travaux de voirie ou d’habitat sur '+coords(action.k).x+', '+coords(action.k).y+'.');
  }else if(action.type==='eco'){order8(s,action);note(h,'Gestion du domaine · ordre enregistré.');
  }else if(action.type==='build'){
   // Older interface commands are routed to the same planning path, never instant construction.
-  applyProject85(geo,s,{op:'plan',building:action.building,k:action.parcelId},note);
+  apply86(geo,s,{op:'plan',building:action.building,k:action.parcelId},note);
   }else if(action.type==='gather'){
    assert(remaining(h)>=1,'Plus de travail disponible ce mois-ci.');const r=action.resource,n=gatherYield(geo,s,action.parcelId,r);const added=addStock(h,r,n);h.labourUsed++;note(h,GATHER[r]+' : +'+added+' '+({food:'vivres',wood:'bois',stone:'pierre'})[r]+'.');
   }else if(action.type==='work'){
@@ -6000,7 +6150,7 @@ const TLGAME=(()=>{
   }else if(action.type==='invite'){
    const cost=inviteCost(s.character);assert(!h.pending,'Un ménage est déjà en chemin.');assert(h.households.length<MAX_HOUSEHOLDS,'Capacité de simulation atteinte.');assert(beds(h)-population(h)>=4,'Quatre places libres sont nécessaires.');assert(h.morale>=55,'La cohésion doit atteindre 55.');assert(h.stock.food>=population(h)+cost,'Conservez les vivres du mois en plus du coût d’accueil.');assert(remaining(h)>=1,'Plus de travail disponible ce mois-ci.');
    const cultureId=originCulture(geo,s.parcelId,h.households.length*13+h.month);h.stock.food-=cost;h.labourUsed++;h.pending={cultureId,languageId:cultureId};note(h,'Un nouveau ménage a accepté de rejoindre la communauté.');
-  }else if(action.type==='month'){tick8(s);tickProjects85(geo,s,note);
+  }else if(action.type==='month'){tick8(s);tick86(geo,s,note);
    assert(h.month<120000,'Limite temporelle atteinte.');const need=population(h),supplied=need;let served=0
  for(let j=0;j<h.households.length;j++){
  const m=h.households[(j+h.month)%h.households.length],r=h.e.families[m.id]??={food:0,cash:0,miss:0}
@@ -6009,7 +6159,7 @@ const TLGAME=(()=>{
  if(h.e.money>0&&j*2<slots8(h)){h.e.money--;r.cash++}
  if(r.food<m.size&&r.cash>=2&&h.stock.food>need*2){r.cash-=2;r.food++;h.e.money+=2;h.stock.food--}
  }
- const covered=served;h.month++;h.labourUsed=0;
+ const covered=served;h.month++;h.labourUsed=0;h.training86=[];
    h.morale=Math.max(0,Math.min(100,h.morale+(covered===need?4:-Math.ceil(18*(need-covered)/need))));
    note(h,covered===need?'Le mois précédent : '+need+' vivres consommés.':'Pénurie le mois précédent : '+covered+' vivres pour '+need+' personnes. La cohésion diminue.');
    if(h.pending&&covered===need){h.households.push({id:h.households.length+1,size:4,adults:2,...h.pending});h.pending=null;note(h,'Un ménage de quatre personnes s’est installé.')}
@@ -6021,7 +6171,7 @@ const TLGAME=(()=>{
 })();
 
 const SOLO=(()=>{
- const KEY='tl085.solo.saves.v5',V4_KEY='tl084.solo.saves.v4',V3_KEY='tl082.solo.saves.v3',PREVIOUS_KEY='tl08.solo.saves.v2',LEGACY_KEY='tl07.solo.saves.v2',EARLY_KEY='tl07.solo.saves.v1',TYPE='terres-libres/solo',VERSION=5,MAX=100,MAX_FILE=3000000;
+ const KEY='tl086.solo.saves.v6',V5_KEY='tl085.solo.saves.v5',V4_KEY='tl084.solo.saves.v4',V3_KEY='tl082.solo.saves.v3',PREVIOUS_KEY='tl08.solo.saves.v2',LEGACY_KEY='tl07.solo.saves.v2',EARLY_KEY='tl07.solo.saves.v1',TYPE='terres-libres/solo',VERSION=6,MAX=100,MAX_FILE=3000000;
  function fail(message){throw Error(message)}
  function validName(value){if(typeof value!=='string')fail('Nom de partie invalide.');const name=value.trim();if(!name||name.length>60||/[\u0000-\u001f\u007f]/.test(name))fail('Choisissez un nom de 1 à 60 caractères.');return name}
  function iso(s){if(typeof s!=='string'||s.length!==24||!Number.isFinite(Date.parse(s))||new Date(s).toISOString()!==s)fail('Date de sauvegarde invalide.');return s}
@@ -6030,7 +6180,7 @@ const SOLO=(()=>{
   const mapId=geo.id,mapRevision=geo.revision;
   function parcel(value){if(!Number.isInteger(value)||value<0||value>=geo.total)fail('Parcelle de fondation invalide.');const p=geo.inspect(value);if(!p||p.water)fail('La parcelle de fondation est en eau.');return value}
   function normalize(s){
-   if(!s||typeof s!=='object'||s.kind!==TYPE||![1,2,3,4,VERSION].includes(s.schemaVersion))fail('Format de sauvegarde incompatible.');
+   if(!s||typeof s!=='object'||s.kind!==TYPE||![1,2,3,4,5,VERSION].includes(s.schemaVersion))fail('Format de sauvegarde incompatible.');
    if(typeof s.id!=='string'||!/^[a-f0-9]{32}$/.test(s.id))fail('Identifiant de partie invalide.');
    if(!Number.isSafeInteger(s.revision)||s.revision<1)fail('Révision de partie invalide.');
    if(s.world?.id!==mapId||s.world?.revision!==mapRevision)fail('Cette sauvegarde correspond à une autre version du continent.');
@@ -6054,7 +6204,7 @@ const SOLO=(()=>{
    return {kind:TYPE,schemaVersion:VERSION,id:s.id,revision:s.revision,name:validName(s.name),createdAt,updatedAt,world:{id:mapId,revision:mapRevision},state};
   }
   function read(){
-   let raw,version=VERSION;try{raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(V4_KEY);version=4}if(raw===null){raw=storage.getItem(V3_KEY);version=3}if(raw===null){raw=storage.getItem(PREVIOUS_KEY);version=2}if(raw===null){raw=storage.getItem(LEGACY_KEY);version=2}if(raw===null){raw=storage.getItem(EARLY_KEY);version=1}}catch{fail('Le navigateur ne permet pas de lire les sauvegardes locales.')}
+   let raw,version=VERSION;try{raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(V5_KEY);version=5}if(raw===null){raw=storage.getItem(V4_KEY);version=4}if(raw===null){raw=storage.getItem(V3_KEY);version=3}if(raw===null){raw=storage.getItem(PREVIOUS_KEY);version=2}if(raw===null){raw=storage.getItem(LEGACY_KEY);version=2}if(raw===null){raw=storage.getItem(EARLY_KEY);version=1}}catch{fail('Le navigateur ne permet pas de lire les sauvegardes locales.')}
    if(raw===null)return [];
    let v;try{v=JSON.parse(raw)}catch{fail('Le registre de sauvegardes est illisible. Il est conservé sans modification.')}
    if(!v||v.schemaVersion!==version||!Array.isArray(v.saves)||v.saves.length>MAX||v.saves.some(s=>s?.schemaVersion!==version))fail('Registre de sauvegardes incompatible. Il est conservé sans modification.');
@@ -6153,17 +6303,17 @@ function renderGame(record){
   content=`<div class="tl-banner">${tlScene(0)}<div><small>${esc(p.landmass||'Grande Terre')} · ${esc(rank)}</small><h2>${esc(h.name)}</h2><p>${esc(goal)}</p></div></div><div class="tl-dossier-grid">${section('La communauté',`<dl class="facts"><dt>Population</dt><dd>${pop} habitants</dd><dt>Ménages</dt><dd>${h.households.length}</dd><dt>Logements</dt><dd>${beds} places</dd><dt>Cohésion</dt><dd>${h.morale} %</dd></dl>${goTab('Population','Consulter la société')}`)}${section('État des réserves',`<dl class="facts"><dt>Vivres</dt><dd>${h.stock.food} / ${TLGAME.storage(h)}</dd><dt>Travail</dt><dd>${work} / ${TLGAME.labour(h)}</dd><dt>Bois / pierre</dt><dd>${h.stock.wood} / ${h.stock.stone}</dd></dl>${scarce?'<p class="notice">Les vivres ne couvrent pas le prochain mois.</p>':''}${goTab('Economy','Consulter l’économie')}`)}${section('Sur le territoire',`<p>${h.plots.length} parcelles aménagées, en plus du campement.</p>${goTab('Selection','Choisir une parcelle et agir')}`)}${section('Derniers événements',`<p>${esc(h.journal.at(-1)?.text||'Aucun événement.')}</p>${goTab('History','Ouvrir les chroniques')}`)}</div>`;content=box8('Première campagne','<p>Planifiez vos premiers bâtiments sur la carte, puis affectez une équipe et lancez chaque chantier. Les travaux progressent au changement de mois.</p>'+(!h.plots.length&&!projects85(h).length?gameActionButton(geo,s,{type:'settle'},'Planifier un potager et un champ','Réservations sans coût, équipes à affecter'):'')+link8('Chantiers')+link8('Domaine','Gérer le domaine')+link8('Équipes'))+content;
  }else if(gameTab==='Selection'){
   let actions='';
-  if(project)actions=projectDetail85(geo,s,project);
+  if(project)actions=detail86(geo,s,project);
   else if(!parcel||parcel.water||!planningNear.has(selected))actions=empty('Cette parcelle est inaccessible. Choisissez un terrain dans la zone accessible ou planifiée du hameau.');
   else if(!near.has(selected))actions=shop8(s,selected);
   else if(plot){const wy=TLGAME.workYield(geo,s,plot);actions=wy?actionButton({type:'work',parcelId:selected},wy.qty?`Exploiter · +${wy.qty} ${RESNAME[wy.resource].toLowerCase()}`:'Pas de récolte cette saison','1 travail · une fois par mois'):empty(esc(TLGAME.BUILD[plot.type].desc))}
   else actions=`<h4>Récolter</h4><div class="action-grid">${Object.entries(TLGAME.GATHER).map(([resource,name])=>actionButton({type:'gather',parcelId:selected,resource},name,'+'+TLGAME.gatherYield(geo,s,selected,resource)+' '+RESNAME[resource].toLowerCase()+' · 1 travail')).join('')}</div>`+(home?'':shop8(s,selected));
- if(plot)actions=isUrban04(plot)?detail04(s,plot):detail8(plot,h)||actions;else if(!project&&near.has(selected))actions=box8('Terre · '+fertility8(selected)+' %', (h.e.survey.includes(selected)?'Sous-sol · '+item8('minerai_'+({iron:'fer',tin:'etain',copper:'cuivre'}[rock8(selected)])):button8('Prospecter · 1 travail','survey',{k:selected}))+((parcel.coast||parcel.riverBank)?button8('Pêcher','fish',{k:selected}):'')+link8('Équipes'))+actions;
+ if(plot)actions=builtDetail86(plot)+(isUrban04(plot)?detail04(s,plot):detail8(plot,h)||actions);else if(!project&&near.has(selected))actions=box8('Terre · '+fertility8(selected)+' %', (h.e.survey.includes(selected)?'Sous-sol · '+item8('minerai_'+({iron:'fer',tin:'etain',copper:'cuivre'}[rock8(selected)])):button8('Prospecter · 1 travail','survey',{k:selected}))+((parcel.coast||parcel.riverBank)?button8('Pêcher','fish',{k:selected}):'')+link8('Équipes'))+actions;
   content=`<div class="tl-dossier-grid territory-grid">${section('Parcelle sélectionnée',`<div class="tl-banner compact">${tlScene(2)}<div><h2>${home?'Campement fondateur':esc(project?TLGAME.BUILD[project.building].name+' · '+PROJECT85.phases[project.phase]:plotLabel(plot))}</h2><p>${parcel?esc(parcel.terrain)+' · '+parcel.x+', '+parcel.y:'—'}</p></div></div>${parcel?`<dl class="facts"><dt>Altitude</dt><dd>${parcel.heightM} m</dd><dt>Boisement</dt><dd>${parcel.woodlandPct} %</dd><dt>Surface</dt><dd>625 m²</dd><dt>Accès</dt><dd>${near.has(selected)?'Accessible':planningNear.has(selected)?'Zone de planification':'Hors zone accessible'}</dd></dl>`:''}${home?'<p>Abri provisoire des deux premiers ménages (8 places).</p>':''}<button class="tl-link" data-map-mode="local">Revenir à la carte ›</button>`)}${section('Actions sur la parcelle',actions,'tl-actions')}</div>`;
  }else if(gameTab==='Person'){
   content=`<div class="tl-banner tl-person-banner">${tlPortrait()}<div><small>Personnage fondateur</small><h2>${esc(c.name)}</h2><p>${esc(TLGAME.BACKGROUNDS[c.background].name)} · ${esc(CULTNAME(c.cultureId))}</p></div></div><div class="tl-dossier-grid">${section('Identité',`<dl class="facts"><dt>Âge</dt><dd>${c.age+Math.floor(h.month/12)} ans</dd><dt>Culture</dt><dd>${esc(CULTNAME(c.cultureId))}</dd><dt>Langue</dt><dd>${esc(TLGAME.LANG[c.languageId])}</dd><dt>Origine</dt><dd>${({locale:'Région',voyage:'Voyage',migration:'Migration'})[c.origin]}</dd><dt>Pronom</dt><dd>${({elle:'Elle',il:'Il',iel:'Iel',nom:'Par le nom'})[c.pronouns]}</dd></dl>`)}${section('Parcours et savoir-faire',`<h4>${esc(TLGAME.BACKGROUNDS[c.background].name)}</h4><p>${esc(TLGAME.BACKGROUNDS[c.background].desc)}</p>${goTab('Population','Voir le ménage et la communauté')}`)}</div>`;
  }else if(gameTab==='Register'){
-  content=`<div class="tl-banner">${tlScene(0)}<div><small>Organisation communautaire</small><h2>${esc(h.name)}</h2><p>${esc(rank)} · ${pop} habitants</p></div></div><div class="tl-dossier-grid">${section('Communauté et patrimoine',`<p>La communauté possède les réserves du camp et les parcelles aménagées.</p>${buildings()}`)}${section('Institutions',empty('Aucun régime politique, statut juridique ou corps constitué n’est encore simulé dans les parties solo.'))}</div>`;
+  content=`<div class="tl-banner">${tlScene(0)}<div><small>Organisation communautaire</small><h2>${esc(h.name)}</h2><p>${esc(rank)} · ${pop} habitants</p></div></div><div class="tl-dossier-grid">${section('Communauté et patrimoine',`<p>La communauté possède les réserves du camp et les parcelles publiques. Les logements privés affichent leur propriétaire dans le dossier parcellaire.</p>${buildings()}`)}${section('Institutions',empty('Aucun régime politique, statut juridique ou corps constitué n’est encore simulé dans les parties solo.'))}</div>`;
  }else if(gameTab==='Economy'){
   content=dashboard8(s);
  }else if(gameTab==='Population'){
