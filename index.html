@@ -458,7 +458,7 @@ const TL06 = (() => {
 })();;
 </script><script>
 'use strict';
-const APP_VERSION='TL-08.12', BASE='https://iune1312.github.io/terres-libres-demo/';
+const APP_VERSION='TL-08.13', BASE='https://iune1312.github.io/terres-libres-demo/';
 const app=document.getElementById('app');
 const ROUTES=['accueil','solo','multijoueur','ateliers','options','credits','sauvegardes','nouvelle','partie','personnage'];
 const defaults={scale:'1',contrast:'normal',motion:'system'};let options={...defaults};
@@ -8018,10 +8018,11 @@ function tick8(s){
  e.teams.forEach(t=>t.days=0);let delivered=0
  e.cargo=e.cargo.filter(q=>{
  if(budget[4]<1)return true
- if(q.to<0&&q.eta<=0&&sum8(Object.values(e.stock))+q.n>cap8(h)&&!['wood','stone','food'].includes(q.r))return true
+ if(q.to<0&&q.eta<=0&&((q.seller812&&marketOn813(h))?marketUsed813(h)+q.n>marketCapacity813(h):sum8(Object.values(e.stock))+q.n>cap8(h)&&!['wood','stone','food'].includes(q.r)))return true
  budget[4]--;e.teams[4].days++;e.teams[4].xp++
  q.eta=Math.max(0,q.eta-1);if(q.eta>0)return true
  if(q.to>=0){let b=e.neighbors[q.to];b[q.r]=(b[q.r]||0)+q.n;e.money+=q.c}
+ else if(q.seller812&&marketOn813(h)){if(!arriveMarket813(h,q))return true}
  else {if(q.r==='food'&&h.stock.food+q.n>TLGAME.storage(h)||!['wood','stone','food'].includes(q.r)&&sum8(Object.values(e.stock))+q.n>cap8(h)){q.eta=0;return true}if(q.seller812&&((['wood','stone'].includes(q.r)&&get8(h,q.r)+q.n>100000)||!receivePrivate812(h,q)))return true;put8(h,q.r,q.n)}
  delivered++;return false})
  const ship=(p,o,d=0)=>{const seller=workshopOwner812(h,p);for(let [r,n] of entries(o))if(n>0)e.cargo.push({from:siteName84(p)||TLGAME.BUILD[p.type].name,r:canonical84(r),n,eta:route8(s,p.parcelId).months+d,to:-1,k:p.parcelId,...(seller?{seller812:seller}:{})})}
@@ -8063,15 +8064,15 @@ function tick8(s){
  if(q.deposit){p.left-=out[q.deposit];if(t==='land.wood')out={...out,tanin:1}}
  }
  let missing=entries(input).filter(([r,n])=>get8(h,r)<n+(r==='grain'?e.reserve:0))
- if(missing.length){p.status='Manque · '+fmt8(Object.fromEntries(missing));continue}
- if(!privateBatch812(h,p,input,cost))continue;
- for(let [r,n] of entries(input))put8(h,r,-n)
+ if(marketOn813(h)&&q){if(!prepareInputs813(h,p,input,cost))continue}
+ else{if(missing.length){p.status='Manque · '+fmt8(Object.fromEntries(missing));continue}
+ if(!privateBatch812(h,p,input,cost))continue;for(let [r,n] of entries(input))put8(h,r,-n)}
  if(keys(out).length){out=wearOutput87(p,out);ship(p,out,q?.delay||0);p.status=fmt8(out)}
  e.teams[i].days+=cost;pool[i]-=cost;e.teams[i].xp++;p.lastWorked=h.month
- if(p.level>1&&q&&!q.deposit)for(let j=1;j<p.level&&pool[i]>=cost&&entries(input).every(([r,n])=>get8(h,r)>=n+(r==='grain'?e.reserve:0));j++){for(let [r,n] of entries(input))put8(h,r,-n);ship(p,wearOutput87(p,q.outputs),q.delay||0);e.teams[i].days+=cost;pool[i]-=cost}
+ if(p.level>1&&q&&!q.deposit&&!workshopOwner812(h,p))for(let j=1;j<p.level&&pool[i]>=cost;j++){if(marketOn813(h)){if(!prepareInputs813(h,p,input,cost))break}else{if(!entries(input).every(([r,n])=>get8(h,r)>=n+(r==='grain'?e.reserve:0)))break;for(let [r,n] of entries(input))put8(h,r,-n)}ship(p,wearOutput87(p,q.outputs),q.delay||0);e.teams[i].days+=cost;pool[i]-=cost}
  }
  if(e.auto&&get8(h,'farine')>=8&&get8(h,'combustible')>=3&&!h.plots.some(p=>(p.type==='prod.bakery'||p.activity04==='boulangerie')&&!p.stop&&usable87(p)&&!activeWork87(h,p.parcelId))&&TLGAME.remaining(h)>0){put8(h,'farine',-8);put8(h,'combustible',-3);put8(h,'pain',9);h.labourUsed++;log8(h,'Cuisson domestique · 9 pains')}
- if(e.auto)for(let r of ['fish','milk','meat','eggs','vegetables','pain','repas','charcuterie','poissonprepare','fruit','apple','cheese','butter','dryfruit','honey','legumes','orge','grain']){
+ if(e.auto&&!marketOn813(h))for(let r of ['fish','milk','meat','eggs','vegetables','pain','repas','charcuterie','poissonprepare','fruit','apple','cheese','butter','dryfruit','honey','legumes','orge','grain']){
  let n=Math.max(0,Math.min(get8(h,r)-(r==='grain'?e.reserve:0),Math.min(pop*2,TLGAME.storage(h))-h.stock.food));put8(h,r,-n);put8(h,'food',n)}
  let lost=0;for(let r of ['fish','milk','meat','grapes','fruit','vegetables','eggs','pain']){let n=Math.floor(get8(h,r)*(h.plots.some(p=>p.type==='prod.cellar'&&usable87(p)&&!activeWork87(h,p.parcelId))?.08:.23));put8(h,r,-n);lost+=n}
  for(let b of e.neighbors){
@@ -8120,7 +8121,7 @@ function shop8(s,k){
 }
 function dashboard8(s){
  let h=s.hamlet,e=h.e,b=button8,pop=TLGAME.population(h),v=tab8,html='',m=h.month,sites=h.plots.filter(isSite84)
- let tabs=['Domaine','Chantiers','Métiers','Équipes','Stocks','Convois','Marché','Bilan']
+ let tabs=['Domaine','Chantiers','Métiers','Équipes','Stocks','Convois','Marché local','Marché','Bilan']
  let row=(l,r)=>`<div class="row8"><span>${l}</span><b>${r}</b></div>`
  if(v==='Domaine'){
  html=box8('Campagne de '+TLGAME.date(m),`<p>${weather8(s,m)} · ${h.stock.food} vivres · ${pop} consommés par mois</p><p>${!sites.length?'Sélectionnez une terre voisine du camp. Un potager produit dès le printemps. Semez vos champs avant juin.':!e.teams[4].n?'Les livraisons attendent un convoyeur.':'Les équipes travaillent au changement de mois. Les lots arrivent au plus tôt le mois suivant.'}</p>`+tips8(s)+link8('Équipes','Organiser le travail')+'<button data-game-tab="map">Voir la carte</button>')+
@@ -8133,8 +8134,9 @@ function dashboard8(s){
  }else if(v==='Stocks'){
  html=box8('Réserves du camp',row('Vivres',h.stock.food+' / '+TLGAME.storage(h))+row('Marchandises',sum8(Object.values(e.stock))+' / '+cap8(h))+b('Semences protégées · '+Number(e.reserve),'reserve')+b(e.auto?'Cuisine automatique ✓':'Activer la cuisine','auto')+b('Fendre 2 bois → 6 combustible','fuel')+b('Puiser 40 eau','water'))+box8('Inventaire · unités de jeu',entries({...h.stock,...e.stock}).filter(([r,n])=>n).map(([r,n])=>'<details><summary>'+esc(item8(r))+' · '+n+'</summary>'+b('Jeter jusqu’à 10 unités','discard',{r})+entries(A8.PROCESS_RECIPES).flatMap(([t,vs])=>entries(vs).filter(([v,q])=>q.inputs[r]||q.outputs[r]).map(([v,q])=>'<p>'+rural8[t].variants[v]+' · '+fmt8(q.inputs)+' → '+fmt8(q.outputs)+'</p>')).join('')+'</details>').join(''))
  }else if(v==='Convois'){
- html=box8('Transport · '+e.teams[4].n+' adultes',link8('Équipes')+'<p>Les convois desservent le camp et ses voisins. Les trajets empruntent les parcelles aménagées, les voies rapides réduisent leur durée et une charrette augmente la capacité. Les échanges extérieurs prennent deux mois. Une réserve pleine bloque le déchargement.</p>'+e.cargo.map(q=>row(esc(q.from)+' · '+Number(q.n)+' '+esc(item8(q.r)),q.to>=0?'Export':q.eta<=0?'Dépôt plein':Number(q.eta)+' mois')).join(''))
+ html=box8('Transport · '+e.teams[4].n+' adultes',link8('Équipes')+'<p>Les convois desservent le camp et ses voisins. Les trajets empruntent les parcelles aménagées, les voies rapides réduisent leur durée et une charrette augmente la capacité. Les échanges extérieurs prennent deux mois. Une réserve pleine bloque le déchargement.</p>'+e.cargo.map(q=>row(esc(q.from)+' · '+Number(q.n)+' '+esc(item8(q.r)),q.to>=0?'Export':q.eta<=0?(q.seller812&&marketOn813(h)?'Marché saturé':'Déchargement en attente'):Number(q.eta)+' mois')).join(''))
  html+=routePanel8(s)
+ }else if(v==='Marché local'){html=marketPanel813(s)
  }else if(v==='Marché'){
  let known=e.neighbors.map((n,i)=>({n,i})).filter(({n})=>active8(h,n))
  if(!known.length)html=box8('Aucun comptoir ouvert','<p>Le continent commence sans autre civilisation. Les communautés voisines s’établiront progressivement ; développez vos cultures et vos réserves en attendant.</p>')
@@ -8980,10 +8982,221 @@ function drawProject85(g,j,x,y,cell,arms=[]){
  g.restore();
 }
 
+/* TL-08.13 — local clearing market. Offers remain private property until purchased. */
+const NEED813=Object.freeze({
+ staple:{name:'Subsistance',goods:['food','pain','repas','legumes','orge','grain','fish','milk','meat','eggs','vegetables','fruit','apple','cheese','charcuterie','poissonprepare','dryfruit']},
+ variety:{name:'Alimentation variée',goods:['vegetables','legumes','milk','eggs','fish','meat','fruit','apple','cheese','charcuterie','poissonprepare','dryfruit','honey']},
+ heat:{name:'Combustible',goods:['combustible']},
+ hygiene:{name:'Hygiène',goods:['savon']},
+ clothes:{name:'Habillement',goods:['vetements','drap']},
+ shoes:{name:'Chaussures',goods:['chaussures']},
+ vessels:{name:'Récipients et mobilier',goods:['pots','meubles']},
+ light:{name:'Éclairage',goods:['bougies']},
+ drink:{name:'Boissons',goods:['biere','wine']}
+});
+const MARKET_GOODS813=[...new Set([...keys(price8),...Object.values(NEED813).flatMap(x=>x.goods),...Object.values(homeTrade84).flatMap(q=>[...keys(q.inputs),...keys(q.outputs)]),...Object.values(A8.PROCESS_RECIPES).flatMap(v=>Object.values(v).flatMap(q=>[...keys(q.inputs),...keys(q.outputs)]))].map(canonical84))].filter(validResource8).sort();
+const marketGood813=r=>MARKET_GOODS813.includes(r);
+const marketOn813=h=>h.market813?.enabled===true;
+const quote813=(h,r)=>marketOn813(h)?h.market813.quotes[canonical84(r)]??price812(r):price812(r);
+const bound813=r=>[Math.max(1,Math.floor(price812(r)/2)),Math.max(2,price812(r)*2)];
+const stockPublic813=(h,r)=>Math.max(0,get8(h,r)-(r==='grain'?h.e.reserve:0));
+const marketCapacity813=h=>60+sum8(h.plots.filter(p=>usable87(p)&&!activeWork87(h,p.parcelId)).map(p=>p.type==='place'?40:['grenier','agri.barn','agri.farm'].includes(p.type)?30*(p.level||1):0));
+const marketUsed813=h=>sum8((h.market813?.offers||[]).map(o=>o.n));
+const privateStock813=(h,r)=>sum8((h.market813?.offers||[]).filter(o=>o.r===r).map(o=>o.n));
+const zeroGoods813=()=>({house:0,work:0,depot:0,relief:0,own:0,privateSold:0,privatePaid:0,paid:0,delivered:0,lost:0});
+const zeroNeed813=()=>({want:0,got:0,spent:0,relief:0,own:0});
+const period813=month=>({month,goods:{},families:{}});
+const blankMarket813=()=>({enabled:false,quotes:{},offers:[],current:null,last:null});
+const goodFlow813=(h,r,k,n)=>{if(!n)return;const x=h.market813.current.goods[r]??=zeroGoods813();x[k]+=n};
+const needFlow813=(h,id,k)=>((h.market813.current.families[id]??={})[k]??=zeroNeed813());
+const need813=(f,k,m)=>{
+ const u=Math.ceil(f.size/4),period={hygiene:2,clothes:6,shoes:8,vessels:9,light:3,drink:2}[k];
+ if(k==='staple')return f.size;
+ if(k==='variety')return u;
+ if(k==='heat')return (m%12<2||m%12>=9?2:1)*u;
+ return (m+f.id)%period===0?u:0;
+};
+function forecast813(h){
+ const want={};
+ for(const f of h.households)for(const [k,d] of entries(NEED813)){
+  const n=need813(f,k,h.month);
+  // Alternatives share one need; do not count every equivalent as necessary.
+  if(n)for(const r of d.goods)want[r]=(want[r]||0)+n/d.goods.length;
+ }
+ for(const p of h.plots){if(p.stop||!usable87(p)||activeWork87(h,p.parcelId))continue;const q=recipe8(p);if(!q)continue;for(const [r,n] of entries(q.inputs))want[canonical84(r)]=(want[canonical84(r)]||0)+n}
+ // The ordinary food ration is a separate public reserve, not dependent on the mix of foods.
+ want.food=Math.max(want.food||0,TLGAME.population(h)*.75);
+ return want;
+}
+function formPrices813(h){
+ const want=forecast813(h),last=h.market813.last?.goods||{};
+ return Object.fromEntries(MARKET_GOODS813.map(r=>{
+  const n=Math.max(Math.ceil(want[r]||0),(last[r]?.house||0)+(last[r]?.work||0)+(last[r]?.relief||0)),stock=stockPublic813(h,r)+privateStock813(h,r),base=price812(r),[lo,hi]=bound813(r);
+  const x=n?Math.round(base*(.5+1.5*n/(n+2*stock))):stock?Math.round(base*.75):base;
+  return [r,Math.max(lo,Math.min(hi,x))];
+ }));
+}
+function normQuotes813(raw){
+ check8(raw&&typeof raw==='object'&&!Array.isArray(raw)&&keys(raw).length===MARKET_GOODS813.length,'Tarifs locaux incomplets');
+ return Object.fromEntries(MARKET_GOODS813.map(r=>[r,int8(raw[r],...bound813(r),'Tarif local invalide')]));
+}
+function normalizePeriod813(h,p,month,last){
+ check8(p&&typeof p==='object'&&p.goods&&p.families&&typeof p.goods==='object'&&typeof p.families==='object'&&!Array.isArray(p.goods)&&!Array.isArray(p.families),'Bilan du marché invalide');
+ const out=period813(int8(p.month,0,h.month,'Date du marché invalide'));check8(last?out.month===month-1:out.month===month,'Date du marché incohérente');
+ for(const [r,x] of entries(p.goods)){check8(marketGood813(r)&&x&&typeof x==='object','Marchandise du marché inconnue');const t={};for(const k of keys(zeroGoods813()))t[k]=int8(x[k],0,1000000000,'Flux du marché invalide');check8(t.privateSold<=t.house+t.work+t.depot&&t.own<=t.house+t.work&&t.privatePaid<=t.paid,'Ventes locales incohérentes');out.goods[r]=t}
+ for(const [id,x] of entries(p.families)){
+  check8(h.households.some(f=>String(f.id)===id)&&x&&typeof x==='object'&&!Array.isArray(x),'Besoins du ménage invalide');const t={};
+  for(const [k,v] of entries(x)){check8(Object.hasOwn(NEED813,k)&&v&&typeof v==='object','Besoin inconnu');const a={};for(const field of keys(zeroNeed813()))a[field]=int8(v[field],0,1000000000,'Besoins invalides');check8(a.got<=a.want&&a.relief+a.own<=a.got,'Couverture des besoins incohérente');t[k]=a}out.families[id]=t;
+ }
+ if(last)out.quotes=normQuotes813(p.quotes);
+ return out;
+}
+function normalizeMarket813(h,raw,g){
+ if(raw===undefined)return blankMarket813();
+ check8(raw&&typeof raw==='object'&&!Array.isArray(raw),'Marché local invalide');bool8(raw.enabled,'Régime du marché invalide');
+ if(!raw.enabled){check8(Array.isArray(raw.offers)&&raw.offers.length===0&&raw.current===null&&raw.last===null&&raw.quotes&&keys(raw.quotes).length===0,'Marché inactif incohérent');return blankMarket813()}
+ check8(active812(h),'Marché local sans économie familiale');const out={enabled:true,quotes:normQuotes813(raw.quotes),offers:[],current:normalizePeriod813(h,raw.current,h.month,false),last:raw.last===null?null:normalizePeriod813(h,raw.last,h.month,true)};
+ check8(Array.isArray(raw.offers)&&raw.offers.length<=10000,'Offres privées invalides');
+ const seen=new Set();
+ for(const x of raw.offers){check8(x&&marketGood813(x.r),'Offre privée invalide');const o={k:int8(x.k,0,g.total-1,'Origine de l’offre invalide'),owner:int8(x.owner,1,h.households.length,'Vendeur de l’offre invalide'),r:x.r,n:int8(x.n,1,100000,'Quantité de l’offre invalide'),at:int8(x.at,0,h.month,'Date de l’offre invalide')};const id=[o.k,o.owner,o.r,o.at].join(':');check8(!seen.has(id),'Offre en doublon');seen.add(id);out.offers.push(o)}
+ check8(sum8(out.offers.map(o=>o.n))<=100000,'Volume maximal du marché dépassé');
+ for(const [period,ledger] of [[out.current,h.estate812.current],[out.last,h.estate812.last]]){
+  if(!period)continue;
+  const paid=sum8(Object.values(period.goods).map(x=>x.privatePaid)),sales=sum8(Object.values(ledger).map(l=>l.sales));
+  check8(paid===sales,'Encaissements du marché et budgets incohérents');
+  if(period===out.last)for(const [id,x] of entries(period.families)){const l=ledger[id];check8(l&&l.foodUnit===period.quotes.food&&sum8(Object.values(x).map(a=>a.spent))<=-l.food-l.needs,'Dépenses du marché et budget incohérents')}
+ }
+ return out;
+}
+function arriveMarket813(h,q){
+ if(!marketGood813(q.r)||q.n+marketUsed813(h)>marketCapacity813(h))return false;
+ const os=h.market813.offers,o=os.find(o=>o.k===q.k&&o.owner===q.seller812&&o.r===q.r&&o.at===h.month);
+ if(o)o.n+=q.n;else os.push({k:q.k,owner:q.seller812,r:q.r,n:q.n,at:h.month});
+ goodFlow813(h,q.r,'delivered',q.n);return true;
+}
+const openPrivate813=(h,p)=>h.e.cargo.some(q=>q.seller812&&q.k===p.parcelId)||h.market813.offers.some(o=>o.k===p.parcelId);
+function options813(h,r,buyer,publicAllowed=true){
+ let a=h.market813.offers.filter(o=>o.r===r&&o.n>0).map(o=>({r,o,owner:o.owner,n:o.n,c:o.owner===buyer?0:quote813(h,r)}));
+ if(publicAllowed&&stockPublic813(h,r)>0)a.push({r,o:null,owner:0,n:stockPublic813(h,r),c:buyer===0?0:quote813(h,r)});
+ // Buy from cheapest sources, then oldest private offers; equal-price private stock has priority.
+ return a.sort((a,b)=>a.c-b.c||Number(!a.o)-Number(!b.o)||(a.o?.at??0)-(b.o?.at??0)||(a.o?.k??0)-(b.o?.k??0));
+}
+function availableSale813(h,x,buyer){
+ return x.owner===buyer||!x.c?x.n:Math.min(x.n,Math.floor((1000000000-cash86(h,x.owner))/x.c));
+}
+function purchase813(h,x,buyer,n,kind,flow){
+ check8(n>0&&n<=availableSale813(h,x,buyer),'Quantité locale indisponible');
+ const cost=n*x.c;check8(cash86(h,buyer)>=cost,'Deniers insuffisants');
+ if(x.o){check8(x.o.n>=n,'Offre épuisée');x.o.n-=n}else put8(h,x.r,-n);
+ if(cost)transfer812(h,buyer,x.owner,cost,kind,x.owner?'sales':'other');
+ goodFlow813(h,x.r,flow,n);goodFlow813(h,x.r,'paid',cost);
+ if(x.o){if(x.owner===buyer)goodFlow813(h,x.r,'own',n);else{goodFlow813(h,x.r,'privateSold',n);goodFlow813(h,x.r,'privatePaid',cost)}}
+ return cost;
+}
+function purgeOffers813(h){h.market813.offers=h.market813.offers.filter(o=>o.n>0)}
+// Atomic batch plan. A public workshop uses its own stock for free; a private workshop pays
+// its real suppliers, including the public depot. Stock from one's own offer is self-use.
+function prepareInputs813(h,p,raw,cost){
+ const owner=workshopOwner812(h,p),service=owner?Math.ceil(cost/4):0,plan=[],credits=new Map();let total=service;
+ if(owner&&openPrivate813(h,p)){p.status='Marchandises privées en attente de débouché';return false}
+ if(owner&&cash86(h,0)+service>1000000000){p.status='Plafond du dépôt';return false}
+ const input={};for(const [r,n] of entries(raw))input[canonical84(r)]=(input[canonical84(r)]||0)+n;
+ for(const [r,n] of entries(input)){
+  let need=n;const sources=options813(h,r,owner);
+  for(const x of sources){
+   if(!need)break;const room=x.owner===owner||!x.c?x.n:Math.max(0,Math.floor((1000000000-cash86(h,x.owner)-(credits.get(x.owner)||0))/x.c)),q=Math.min(need,room,x.n);
+   if(!q)continue;const value=q*x.c;total+=value;credits.set(x.owner,(credits.get(x.owner)||0)+value);plan.push([x,q]);need-=q;
+  }
+  if(need){p.status='Manque au marché · '+item8(r);return false}
+ }
+ if(cash86(h,owner)<total||(owner&&cash86(h,0)+(credits.get(0)||0)+service>1000000000)){p.status='Capital d’exploitation insuffisant';return false}
+ if(owner&&sum8(entries(wearOutput87(p,recipe8(p).outputs)).map(([r,n])=>n*quote813(h,r)))<total){p.status='Lot estimé déficitaire aux cours actuels';return false}
+ for(const [x,n] of plan)purchase813(h,x,owner,n,'inputs','work');
+ if(service)transfer812(h,owner,0,service,'services','other');
+ purgeOffers813(h);return true;
+}
+function buyHouse813(h,f,goods,n,floor,stats,foodLedger=false){
+ let left=n;
+ const opts=goods.flatMap(r=>options813(h,r,f.id)).sort((a,b)=>a.c-b.c||Number(!a.o)-Number(!b.o)||goods.indexOf(a.r)-goods.indexOf(b.r)||(a.o?.at??0)-(b.o?.at??0));
+ for(const x of opts){if(!left)break;const qty=Math.min(left,availableSale813(h,x,f.id),x.c?Math.max(0,Math.floor((cash86(h,f.id)-floor)/x.c)):left);
+  if(!qty)continue;const isFood=foodLedger&&x.r==='food'&&x.owner!==f.id;
+  const paid=purchase813(h,x,f.id,qty,isFood?'food':'needs','house');
+  if(isFood)record812(h,f.id,'foodBought',qty);
+  stats.got+=qty;stats.spent+=paid;if(x.o&&x.owner===f.id)stats.own+=qty;left-=qty;
+ }
+ purgeOffers813(h);return n-left;
+}
+function householdMeals813(s,monthlyHomes){
+ const h=s.hamlet,order=h.households.map((_,j)=>h.households[(j+h.month)%h.households.length]),homes=monthlyHomes||occupants812(s),pop=TLGAME.population(h);
+ let served=0;
+ for(const f of order){
+  const r=family86(h,f.id),l=ledger812(h,f.id),a=needFlow813(h,f.id,'staple');a.want=f.size;l.foodUnit=quote813(h,'food');
+  const own=Math.min(f.size,r.food);r.food-=own;a.got+=own;a.own+=own;record812(h,f.id,'ownFood',own);
+  buyHouse813(h,f,NEED813.staple.goods,f.size-a.got,0,a,true);
+  // No compulsory acquisition of private property; only the communal reserve can supply relief.
+  for(const k of h.e.auto?NEED813.staple.goods:['food']){
+   const n=Math.min(f.size-a.got,stockPublic813(h,k));if(!n)continue;put8(h,k,-n);a.got+=n;a.relief+=n;record812(h,f.id,'relief',n);goodFlow813(h,k,'relief',n);
+  }
+  served+=a.got;r.miss=f.size-a.got;
+ }
+ for(const f of order){const x=[...homes.values()].find(x=>x.ids.includes(f.id));if(!x||!x.owner||x.owner===f.id||!x.rent)continue;record812(h,f.id,'rentDue',x.rent);transfer812(h,f.id,x.owner,Math.min(x.rent,cash86(h,f.id)),'rentOut','rentIn')}
+ // Subsistence first, then rent, then needs. Comfort spending retains a cash buffer for next month.
+ for(const f of order){
+  const fam=family86(h,f.id);
+  for(const k of ['heat','variety','hygiene','clothes','shoes','vessels','light','drink']){
+   const n=need813(f,k,h.month);if(!n)continue;const a=needFlow813(h,f.id,k);a.want=n;
+   if(!fam.miss)buyHouse813(h,f,NEED813[k].goods,n,k==='heat'?4:Math.max(4,f.size*quote813(h,'food')),a);
+  }
+  const n=Math.max(0,Math.min(f.size-fam.food,h.stock.food-pop,Math.floor((cash86(h,f.id)-4)/quote813(h,'food'))));
+  if(n){const x={r:'food',o:null,owner:0,n,c:quote813(h,'food')},qty=availableSale813(h,x,f.id);if(qty){purchase813(h,x,f.id,qty,'food','house');record812(h,f.id,'foodBought',qty);fam.food+=qty}}
+ }
+ return served;
+}
+const PERISH813=new Set(['fish','milk','meat','grapes','fruit','vegetables','eggs','pain','repas','apple']);
+function closeMarket813(h){
+ if(!marketOn813(h))return;
+ for(const o of h.market813.offers)if(PERISH813.has(o.r)&&o.at<h.month){
+  const n=Math.min(o.n,h.month-o.at>=3?o.n:Math.ceil(o.n*.23));o.n-=n;goodFlow813(h,o.r,'lost',n);
+ }
+ purgeOffers813(h);
+ const p=h.market813.current;h.market813.last={...p,quotes:{...h.market813.quotes}};h.market813.current=period813(h.month+1);
+}
+function advancePrices813(h){if(marketOn813(h))h.market813.quotes=formPrices813(h)}
+function marketAction813(g,s,a,note){
+ const h=s.hamlet;
+ if(a.op==='enable'){check8(active812(h),'Activez d’abord l’économie familiale');check8(!marketOn813(h),'Marché local déjà actif');h.market813={enabled:true,quotes:{},offers:[],current:period813(h.month),last:null};advancePrices813(h);note(h,'Marché local ouvert : les marchandises privées attendent un acheteur.');return}
+ check8(marketOn813(h)&&a.op==='buy','Ordre de marché local invalide');
+ const r=a.r,n=int8(a.n,1,4,'Taille du lot invalide');check8(marketGood813(r),'Marchandise inconnue');
+ check8(privateStock813(h,r)>=n&&cash86(h,0)>=n*quote813(h,r),'Offres ou trésorerie insuffisantes');
+ const room=r==='food'?TLGAME.storage(h)-h.stock.food:['wood','stone'].includes(r)?100000-get8(h,r):cap8(h)-sum8(Object.values(h.e.stock));
+ check8(room>=n,'Dépôt communal plein');
+ const opts=options813(h,r,0,false);check8(sum8(opts.map(x=>availableSale813(h,x,0)))>=n,'Plafond comptable du vendeur');
+ let left=n;for(const x of opts){const q=Math.min(left,availableSale813(h,x,0));if(q){purchase813(h,x,0,q,'other','depot');left-=q}if(!left)break}
+ check8(left===0,'Achat incomplet');put8(h,r,n);purgeOffers813(h);note(h,'Achat communal : '+n+' '+item8(r)+' au marché local.');
+}
+function marketFamily813(h,id){
+ const l=h.market813.last?.families[id];if(!l)return '<p>Les besoins seront détaillés au prochain mois.</p>';
+ return '<dl class="facts">'+entries(NEED813).filter(([k])=>l[k]?.want).map(([k,d])=>'<dt>'+d.name+'</dt><dd>'+l[k].got+' / '+l[k].want+(l[k].spent?' · '+l[k].spent+' d':'')+'</dd>').join('')+'</dl>';
+}
+function marketPanel813(s){
+ const h=s.hamlet,v=h.market813;
+ if(!marketOn813(h))return box8('Marché local',active812(h)?'<p>Activez les prix variables, l’achat des biens par les ménages et la propriété privée des stocks en vente. Les productions privées ne seront plus rachetées automatiquement. Exportez votre partie : cette activation est irréversible.</p><button data-action="'+esc(JSON.stringify({type:'market813',op:'enable'}))+'">Ouvrir le marché local</button>':'<p>Activez d’abord l’économie familiale dans Société.</p><button data-game-tab="Population">Société</button>');
+ const last=v.last,forecast=forecast813(h),goods=MARKET_GOODS813.filter(r=>stockPublic813(h,r)||privateStock813(h,r)||last?.goods[r]||h.plots.some(p=>{const q=recipe8(p);return q&&(Object.hasOwn(q.inputs,r)||Object.hasOwn(q.outputs,r))}));
+ const summary=last?entries(NEED813).map(([k,d])=>{const a=Object.values(last.families).map(f=>f[k]||zeroNeed813()),w=sum8(a.map(x=>x.want));return w?'<div class="row8"><span>'+d.name+'</span><b>'+sum8(a.map(x=>x.got))+' / '+w+'</b></div>':''}).join(''):'<p>Premier bilan après le changement de mois.</p>';
+ const rows=goods.map(r=>{const a=last?.goods[r]||zeroGoods813(),p=quote813(h,r),old=last?.quotes[r]??p,priv=privateStock813(h,r),pub=stockPublic813(h,r),btn=priv&&cash86(h,0)>=p?'<button data-action="'+esc(JSON.stringify({type:'market813',op:'buy',r,n:1}))+'">Acheter 1 · '+p+' d</button>':'';return '<details><summary>'+esc(item8(r))+' · '+p+' d '+(p>old?'↑':p<old?'↓':'')+' · '+(pub+priv)+' en stock</summary><p>Communal : '+pub+' · Privé : '+priv+' · demande indicative : '+Math.ceil(forecast[r]||0)+' · dernier mois : '+a.privateSold+' vendus par les artisans · '+a.privatePaid+' d encaissés · '+a.lost+' perdus.</p><p>Ménages : '+a.house+' unités · ateliers : '+a.work+' · achats du dépôt : '+a.depot+'</p>'+btn+'</details>'}).join('');
+ const unavailable=MARKET_GOODS813.filter(r=>forecast[r]>0&&!goods.includes(r)).map(r=>'<div class="row8"><span>'+esc(item8(r))+' · indisponible</span><b>'+quote813(h,r)+' d</b></div>').join('');
+ return box8('Marché local · '+h.e.money+' d communaux','<p>Prix valables tout le mois. Marchandises privées : '+marketUsed813(h)+' / '+marketCapacity813(h)+' unités. Le dépôt, les ménages et les ateliers achètent sur leurs fonds réels.</p>'+rows+(unavailable?'<details><summary>Biens recherchés mais indisponibles</summary>'+unavailable+'</details>':''))+box8('Besoins couverts le mois dernier',summary)+box8('Offres privées',v.offers.map(o=>'<div class="row8"><span>Ménage '+o.owner+' · '+esc(item8(o.r))+' · '+o.n+' u.</span><b>'+quote813(h,o.r)+' d/u.</b></div>').join('')||'<p>Aucune marchandise privée disponible.</p>');
+}
+function workshopMarket813(h,p){
+ if(!marketOn813(h)||!workshopOwner812(h,p))return '';
+ const offers=h.market813.offers.filter(o=>o.k===p.parcelId),q=recipe8(p),n=sum8(offers.map(o=>o.n)),cost=sum8(entries(q.inputs).map(([r,n])=>n*quote813(h,r)))+Math.ceil(q.work/4),value=sum8(entries(q.outputs).map(([r,n])=>n*quote813(h,r)));
+ return box8('Débouchés de l’atelier','<p>'+n+' unités proposées à la vente'+(n?' · '+esc(fmt8(offers.reduce((a,o)=>(a[o.r]=(a[o.r]||0)+o.n,a),{}))):'')+'. Coût indicatif du prochain lot : '+cost+' d ; valeur aux cours actuels : '+value+' d. Aucun revenu garanti.</p>'+link8('Marché local','Consulter le marché'));
+}
+
 /* TL-08.12 — one treasury, one household balance, residential occupancy & actual transactions. */
-const FLOW812=['wages','rentIn','rentOut','food','sales','inputs','services','investment','maintenance','refund','other'];
+const FLOW812=['wages','rentIn','rentOut','food','needs','sales','inputs','services','investment','maintenance','refund','other'];
 const STATS812=['wageDue','wagePaid','rentDue','foodBought','relief','ownFood'];
-const zeroLedger812=(cash,month)=>({month,opening:cash,...Object.fromEntries([...FLOW812,...STATS812].map(k=>[k,0]))});
+const zeroLedger812=(cash,month)=>({month,opening:cash,foodUnit:price812('food'),...Object.fromEntries([...FLOW812,...STATS812].map(k=>[k,0]))});
 const active812=h=>h.estate812?.enabled===true;
 const price812=r=>price8[canonical84(r)]??({eau:1,combustible:1,fodder:1,vegetables:2,legumes:2,milk:2,eggs:2,apple:2,fruit:2,honey:3,grapes:2}[canonical84(r)]??1);
 const capHouse812=p=>p?.type==='maison'&&!p.life87?.abandoned?Math.max(0,Math.floor((4*lev04(p)-(activeTrade84(p)?4:0))*Math.min(1,condition87(p)/750))):0;
@@ -9020,12 +9233,12 @@ function arrivalSpace812(s){
 }
 function normalizeLedger812(raw,cash,month,last=false){
  const l=raw??zeroLedger812(cash,month);check8(l&&typeof l==='object'&&!Array.isArray(l),'Budget familial invalide');
- const result={month:int8(l.month,0,month,'Date de budget invalide'),opening:int8(l.opening,0,1000000000,'Solde initial invalide')};
- for(const k of FLOW812)result[k]=int8(l[k],-1000000000,1000000000,'Flux familial invalide');
+ const result={month:int8(l.month,0,month,'Date de budget invalide'),opening:int8(l.opening,0,1000000000,'Solde initial invalide'),foodUnit:int8(l.foodUnit??price812('food'),...bound813('food'),'Prix des vivres invalide')};
+ for(const k of FLOW812)result[k]=int8(k==='needs'?(l[k]??0):l[k],-1000000000,1000000000,'Flux familial invalide');
  for(const k of STATS812)result[k]=int8(l[k],0,1000000000,'Indicateur familial invalide');
  for(const k of ['wages','rentIn','sales','refund'])check8(result[k]>=0,'Recette familiale négative');
- for(const k of ['rentOut','food','inputs','services','investment','maintenance'])check8(result[k]<=0,'Dépense familiale positive');
- check8(result.wagePaid<=result.wageDue&&result.wagePaid<=result.wages&&-result.rentOut<=result.rentDue&&-result.food===result.foodBought*price812('food'),'Détail des paiements incohérent');
+ for(const k of ['rentOut','food','needs','inputs','services','investment','maintenance'])check8(result[k]<=0,'Dépense familiale positive');
+ check8(result.wagePaid<=result.wageDue&&result.wagePaid<=result.wages&&-result.rentOut<=result.rentDue&&-result.food===result.foodBought*result.foodUnit,'Détail des paiements incohérent');
  const balance=result.opening+sum8(FLOW812.map(k=>result[k]));
  if(last){result.closing=int8(l.closing,0,1000000000,'Solde final invalide');check8(balance===result.closing&&result.month<month,'Bilan familial déséquilibré ou mal daté')}
  else check8(balance===cash&&result.month===month,'Budget courant déséquilibré ou mal daté');
@@ -9126,11 +9339,11 @@ function householdPanel812(s){
  const h=s.hamlet,v=h.estate812;
  if(!active812(h))return box8('Économie familiale','<p>Attribuez les logements et activez les paiements des ménages. Les anciennes règles restent en place avant activation ; ce changement est irréversible pour cette partie (exportez une sauvegarde si nécessaire).</p><button data-action="'+esc(JSON.stringify({type:'estate812',op:'enable'}))+'">Activer l’économie familiale</button>');
  const by=occupants812(s);let homeless=h.households.filter(f=>v.homes[f.id]===null);
- const names={wages:'Salaires',rentIn:'Loyers reçus',rentOut:'Loyers payés',food:'Achats de vivres',sales:'Ventes du commerce',inputs:'Intrants professionnels',services:'Services de travail',investment:'Investissements',maintenance:'Entretien',refund:'Restitutions',other:'Autres mouvements'};
+ const names={wages:'Salaires',rentIn:'Loyers reçus',rentOut:'Loyers payés',food:'Achats de vivres',needs:'Autres biens et aliments',sales:'Ventes du commerce',inputs:'Intrants professionnels',services:'Services de travail',investment:'Investissements',maintenance:'Entretien',refund:'Restitutions',other:'Autres mouvements'};
  const statement=l=>l?'<p>Solde initial '+l.opening+' d · solde final '+l.closing+' d</p><dl class="facts">'+FLOW812.filter(k=>l[k]).map(k=>'<dt>'+names[k]+'</dt><dd>'+money812(l[k])+'</dd>').join('')+'</dl><p>'+l.foodBought+' vivres achetés · '+l.relief+' vivres de secours'+(l.rentDue>Math.abs(l.rentOut)?' · Loyer non payé : '+(l.rentDue-Math.abs(l.rentOut))+' d':'')+(l.wageDue>l.wagePaid?' · Salaires de production non réglés : '+(l.wageDue-l.wagePaid)+' d':'')+'</p>':'<p>Le premier bilan sera disponible au prochain mois.</p>';
  return box8('Logements et budgets','<p>'+h.households.length+' ménages · '+homeless.length+' sans adresse attribuée · '+sum8(householdsCash812(h))+' d d’épargne totale.</p>'+h.households.map(f=>{
   const x=by.get(v.homes[f.id]),r=(h.e.families[f.id]??{food:0,cash:0,miss:0}),l=v.last[f.id],choices=[...by.values()].filter(y=>y.k!==x?.k&&y.cap-y.used>=f.size&&(!y.owner||y.owner===f.id||cash86(h,f.id)>=y.rent)).slice(0,24);
-  return '<details><summary>Ménage '+f.id+' · '+r.cash+' d · '+esc(homeLabel812(s,x,f.id))+'</summary><p>'+f.size+' personnes · '+r.food+' vivres personnels · '+r.miss+' besoins non couverts</p>'+(x&&x.k!==s.parcelId?'<button data-site="'+x.k+'">Voir le logement</button>':'')+(x?.owner&&x.owner!==f.id?'<p>Loyer : '+x.rent+' d/mois.</p>':'')+'<h4>Dernier mois</h4>'+statement(l)+'<h4>Mouvements du mois en cours</h4><p>'+money812(sum8(FLOW812.map(k=>v.current[f.id][k])))+' · solde '+r.cash+' d</p>'+(choices.length?'<details><summary>Changer d’adresse</summary>'+choices.map(y=>'<button class="buy8" data-action="'+esc(JSON.stringify({type:'estate812',op:'move',id:f.id,k:y.k}))+'">'+esc(homeLabel812(s,y,f.id))+(y.owner&&y.owner!==f.id?' · '+y.rent+' d/mois':'')+'</button>').join('')+'</details>':'')+'</details>';
+  return '<details><summary>Ménage '+f.id+' · '+r.cash+' d · '+esc(homeLabel812(s,x,f.id))+'</summary><p>'+f.size+' personnes · '+r.food+' vivres personnels · '+r.miss+' besoins non couverts</p>'+(x&&x.k!==s.parcelId?'<button data-site="'+x.k+'">Voir le logement</button>':'')+(x?.owner&&x.owner!==f.id?'<p>Loyer : '+x.rent+' d/mois.</p>':'')+'<h4>Dernier mois</h4>'+statement(l)+(marketOn813(h)?'<h4>Besoins du ménage</h4>'+marketFamily813(h,f.id):'')+'<h4>Mouvements du mois en cours</h4><p>'+money812(sum8(FLOW812.map(k=>v.current[f.id][k])))+' · solde '+r.cash+' d</p>'+(choices.length?'<details><summary>Changer d’adresse</summary>'+choices.map(y=>'<button class="buy8" data-action="'+esc(JSON.stringify({type:'estate812',op:'move',id:f.id,k:y.k}))+'">'+esc(homeLabel812(s,y,f.id))+(y.owner&&y.owner!==f.id?' · '+y.rent+' d/mois':'')+'</button>').join('')+'</details>':'')+'</details>';
  }).join('')+'<p>Les rations de secours restent gratuites si le foyer manque de deniers. Les loyers non payés ne sont pas transformés en dettes automatiques.</p>');
 }
 function householdsCash812(h){return h.households.map(f=>cash86(h,f.id))}
@@ -9140,7 +9353,7 @@ function plotHousehold812(s,p){
  if(!x)return box8('Logement','Aucune place habitable dans l’état actuel.');
  const own=o?'Propriété du ménage '+o:'Propriété communautaire',l=o? h.estate812.last[o]:null;
  const buttons=o?[0,1,2,4,6,8,12].filter(n=>n!==x.rent).map(n=>'<button data-action="'+esc(JSON.stringify({type:'estate812',op:'rent',k:p.parcelId,value:n}))+'">'+n+' d</button>').join(''):'';
- return box8('Occupation résidentielle','<p>'+own+' · '+x.used+' / '+x.cap+' places habitées.</p>'+x.ids.map(id=>'<p>Ménage '+id+' · '+(id===o?'Propriétaire occupant':o?'Locataire':'Occupant communal')+'</p>').join('')+(o?'<p>Loyer par ménage : '+x.rent+' d/mois.</p>'+buttons:'')+(activeTrade84(p)&&o?'<p>Compte professionnel du ménage '+o+' · ventes dernier mois '+(l?.sales||0)+' d · intrants et services '+Math.abs((l?.inputs||0)+(l?.services||0))+' d · solde d’exploitation encaissé '+money812((l?.sales||0)+(l?.inputs||0)+(l?.services||0))+' (ensemble de ses ateliers). Lots privés non encaissés : '+sum8(h.e.cargo.filter(q=>q.seller812===o&&q.k===p.parcelId).map(q=>q.n*price812(q.r)))+' d.</p>':''));
+ return box8('Occupation résidentielle','<p>'+own+' · '+x.used+' / '+x.cap+' places habitées.</p>'+x.ids.map(id=>'<p>Ménage '+id+' · '+(id===o?'Propriétaire occupant':o?'Locataire':'Occupant communal')+'</p>').join('')+(o?'<p>Loyer par ménage : '+x.rent+' d/mois.</p>'+buttons:'')+(activeTrade84(p)&&o?'<p>Compte professionnel du ménage '+o+' · ventes dernier mois '+(l?.sales||0)+' d · intrants et services '+Math.abs((l?.inputs||0)+(l?.services||0))+' d · solde d’exploitation encaissé '+money812((l?.sales||0)+(l?.inputs||0)+(l?.services||0))+' (ensemble de ses ateliers). '+(marketOn813(h)?'Lots privés en transit : '+sum8(h.e.cargo.filter(q=>q.seller812===o&&q.k===p.parcelId).map(q=>q.n))+' unités.':'Lots privés non encaissés : '+sum8(h.e.cargo.filter(q=>q.seller812===o&&q.k===p.parcelId).map(q=>q.n*price812(q.r)))+' d.')+'</p>':''));
 }
 
 /* TL-08.12 — voluntary private growth, no parallel financial or labour ledger. */
@@ -9393,6 +9606,8 @@ const TLGAME=(()=>{
   normalizeProjects85(geo,result,h.projects85,h.defaultPriority85);
   hamlet.growth811=normalizeGrowth811(hamlet,h.growth811,geo);
   hamlet.estate812=normalizeEstate812(result,h.estate812,geo);reconcile812(result);
+  hamlet.market813=normalizeMarket813(hamlet,h.market813,geo);
+  if(!marketOn813(hamlet))for(const l of [...Object.values(hamlet.estate812.current),...Object.values(hamlet.estate812.last)])check8(l.foodUnit===price812('food')&&!l.needs,'Budget hors marché incohérent');
   return result;
  }
  function price(c,type){const b=BUILD[type];assert(b,'Construction inconnue.');return {wood:b.wood,stone:b.stone,labour:Math.max(1,(['champ','agri.garden'].includes(type)?1:b.labour)-(c.background==='artisan'?1:0))}}
@@ -9418,7 +9633,7 @@ const TLGAME=(()=>{
   const s=normalize(geo,state),h=s.hamlet;
   assert(action&&typeof action==='object','Action invalide.');
  if(action.type==='season8'){
- let z=s;for(let i=0;i<3;i++){z=step(geo,z,{type:'month'});if(z.hamlet.morale<s.hamlet.morale||z.hamlet.households.length>h.households.length||z.hamlet.e.past[0].food<z.hamlet.e.past[0].need)break}
+ let z=s;for(let i=0;i<3;i++){z=step(geo,z,{type:'month'});if(z.hamlet.morale<s.hamlet.morale||z.hamlet.households.length>h.households.length||(marketOn813(z.hamlet)?z.hamlet.e.families&&Object.values(z.hamlet.e.families).some(f=>f.miss>0):z.hamlet.e.past[0].food<z.hamlet.e.past[0].need))break}
  return z
  }else if(action.type==='settle'){
   assert(!h.plots.length&&!projects85(h).length&&!h.labourUsed&&!slots8(h),'Le camp doit être libre de tout projet.');
@@ -9429,6 +9644,7 @@ const TLGAME=(()=>{
    z=step(geo,z,{type:'project85',op:'plan',building,k:parcelId});
   }
   return z;
+ }else if(action.type==='market813'){marketAction813(geo,s,action,note);
  }else if(action.type==='estate812'){estateAction812(geo,s,action,note);
  }else if(action.type==='growth811'){setGrowth811(geo,s,action,note);
  }else if(action.type==='project85'){apply86(geo,s,action,note);
@@ -9451,20 +9667,20 @@ const TLGAME=(()=>{
     const monthlyHomes=active812(h)?occupants812(s):null;
     upkeep87(s);const roster=active812(h)?teamRoster812(h):null;tick8(s);if(roster)payroll812(h,roster);tick86(geo,s,note);reconcile812(s);
    assert(h.month<120000,'Limite temporelle atteinte.');const need=population(h),supplied=need;let served=0
- if(active812(h))served=householdMeals812(s,monthlyHomes);else for(let j=0;j<h.households.length;j++){
+ if(marketOn813(h))served=householdMeals813(s,monthlyHomes);else if(active812(h))served=householdMeals812(s,monthlyHomes);else for(let j=0;j<h.households.length;j++){
  const m=h.households[(j+h.month)%h.households.length],r=h.e.families[m.id]??={food:0,cash:0,miss:0}
  let qty=Math.min(m.size,h.stock.food);h.stock.food-=qty;served+=qty
  let extra=Math.min(m.size-qty,r.food);r.food-=extra;served+=extra;r.miss=m.size-qty-extra
  if(h.e.money>0&&j*2<slots8(h)){h.e.money--;r.cash++}
  if(r.food<m.size&&r.cash>=2&&h.stock.food>need*2){r.cash-=2;r.food++;h.e.money+=2;h.stock.food--}
  }
- const covered=served;closeLedgers812(h);h.month++;h.labourUsed=0;h.training86=[];
+ const covered=served;closeMarket813(h);closeLedgers812(h);h.month++;h.labourUsed=0;h.training86=[];
    h.morale=Math.max(0,Math.min(100,h.morale+(covered===need?4:-Math.ceil(18*(need-covered)/need))));
    note(h,covered===need?'Le mois précédent : '+need+' vivres consommés.':'Pénurie le mois précédent : '+covered+' vivres pour '+need+' personnes. La cohésion diminue.');
    if(h.pending&&covered===need&&usableBeds87(h)-population(h)>=4&&arrivalSpace812(s)){h.households.push({id:h.households.length+1,size:4,adults:2,...h.pending});h.pending=null;note(h,'Un ménage de quatre personnes s’est installé.')}
    else if(h.pending)note(h,'L’arrivée du ménage est reportée en raison de la pénurie.');
   while(slots8(h)>Math.max(0,labour(h)-assigned85(h)))h.e.teams.find(t=>t.n).n--;
-   reconcile812(s);return normalize(geo,scheduleGrowth811(geo,s,note,covered===need));
+   reconcile812(s);advancePrices813(h);return normalize(geo,scheduleGrowth811(geo,s,note,covered===need));
   }else fail('Action inconnue.');
   return normalize(geo,s)
  }
@@ -9472,7 +9688,7 @@ const TLGAME=(()=>{
 })();
 
 const SOLO=(()=>{
- const KEY='tl0812.solo.saves.v11',V10_KEY='tl0811.solo.saves.v10',V9_KEY='tl0810.solo.saves.v9',V8_KEY='tl088.solo.saves.v8',V7_KEY='tl087.solo.saves.v7',V6_KEY='tl086.solo.saves.v6',V5_KEY='tl085.solo.saves.v5',V4_KEY='tl084.solo.saves.v4',V3_KEY='tl082.solo.saves.v3',PREVIOUS_KEY='tl08.solo.saves.v2',LEGACY_KEY='tl07.solo.saves.v2',EARLY_KEY='tl07.solo.saves.v1',TYPE='terres-libres/solo',VERSION=11,MAX=100,MAX_FILE=3000000;
+ const KEY='tl0813.solo.saves.v12',V11_KEY='tl0812.solo.saves.v11',V10_KEY='tl0811.solo.saves.v10',V9_KEY='tl0810.solo.saves.v9',V8_KEY='tl088.solo.saves.v8',V7_KEY='tl087.solo.saves.v7',V6_KEY='tl086.solo.saves.v6',V5_KEY='tl085.solo.saves.v5',V4_KEY='tl084.solo.saves.v4',V3_KEY='tl082.solo.saves.v3',PREVIOUS_KEY='tl08.solo.saves.v2',LEGACY_KEY='tl07.solo.saves.v2',EARLY_KEY='tl07.solo.saves.v1',TYPE='terres-libres/solo',VERSION=12,MAX=100,MAX_FILE=3000000;
  function fail(message){throw Error(message)}
  function validName(value){if(typeof value!=='string')fail('Nom de partie invalide.');const name=value.trim();if(!name||name.length>60||/[\u0000-\u001f\u007f]/.test(name))fail('Choisissez un nom de 1 à 60 caractères.');return name}
  function iso(s){if(typeof s!=='string'||s.length!==24||!Number.isFinite(Date.parse(s))||new Date(s).toISOString()!==s)fail('Date de sauvegarde invalide.');return s}
@@ -9481,7 +9697,7 @@ const SOLO=(()=>{
   const mapId=geo.id,mapRevision=geo.revision;
   function parcel(value){if(!Number.isInteger(value)||value<0||value>=geo.total)fail('Parcelle de fondation invalide.');const p=geo.inspect(value);if(!p||p.water)fail('La parcelle de fondation est en eau.');return value}
   function normalize(s){
-   if(!s||typeof s!=='object'||s.kind!==TYPE||![1,2,3,4,5,6,7,8,9,10,VERSION].includes(s.schemaVersion))fail('Format de sauvegarde incompatible.');
+   if(!s||typeof s!=='object'||s.kind!==TYPE||![1,2,3,4,5,6,7,8,9,10,11,VERSION].includes(s.schemaVersion))fail('Format de sauvegarde incompatible.');
    if(typeof s.id!=='string'||!/^[a-f0-9]{32}$/.test(s.id))fail('Identifiant de partie invalide.');
    if(!Number.isSafeInteger(s.revision)||s.revision<1)fail('Révision de partie invalide.');
    if(s.world?.id!==mapId||s.world?.revision!==mapRevision)fail('Cette sauvegarde correspond à une autre version du continent.');
@@ -9505,7 +9721,7 @@ const SOLO=(()=>{
    return {kind:TYPE,schemaVersion:VERSION,id:s.id,revision:s.revision,name:validName(s.name),createdAt,updatedAt,world:{id:mapId,revision:mapRevision},state};
   }
   function read(){
-   let raw,version=VERSION;try{raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(V10_KEY);version=10}if(raw===null){raw=storage.getItem(V9_KEY);version=9}if(raw===null){raw=storage.getItem(V8_KEY);version=8}if(raw===null){raw=storage.getItem(V7_KEY);version=7}if(raw===null){raw=storage.getItem(V6_KEY);version=6}if(raw===null){raw=storage.getItem(V5_KEY);version=5}if(raw===null){raw=storage.getItem(V4_KEY);version=4}if(raw===null){raw=storage.getItem(V3_KEY);version=3}if(raw===null){raw=storage.getItem(PREVIOUS_KEY);version=2}if(raw===null){raw=storage.getItem(LEGACY_KEY);version=2}if(raw===null){raw=storage.getItem(EARLY_KEY);version=1}}catch{fail('Le navigateur ne permet pas de lire les sauvegardes locales.')}
+   let raw,version=VERSION;try{raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(V11_KEY);version=11}if(raw===null){raw=storage.getItem(V10_KEY);version=10}if(raw===null){raw=storage.getItem(V9_KEY);version=9}if(raw===null){raw=storage.getItem(V8_KEY);version=8}if(raw===null){raw=storage.getItem(V7_KEY);version=7}if(raw===null){raw=storage.getItem(V6_KEY);version=6}if(raw===null){raw=storage.getItem(V5_KEY);version=5}if(raw===null){raw=storage.getItem(V4_KEY);version=4}if(raw===null){raw=storage.getItem(V3_KEY);version=3}if(raw===null){raw=storage.getItem(PREVIOUS_KEY);version=2}if(raw===null){raw=storage.getItem(LEGACY_KEY);version=2}if(raw===null){raw=storage.getItem(EARLY_KEY);version=1}}catch{fail('Le navigateur ne permet pas de lire les sauvegardes locales.')}
    if(raw===null)return [];
    let v;try{v=JSON.parse(raw)}catch{fail('Le registre de sauvegardes est illisible. Il est conservé sans modification.')}
    if(!v||v.schemaVersion!==version||!Array.isArray(v.saves)||v.saves.length>MAX||v.saves.some(s=>s?.schemaVersion!==version))fail('Registre de sauvegardes incompatible. Il est conservé sans modification.');
@@ -9611,7 +9827,7 @@ function renderGame(record){
   else if(plot){const wy=TLGAME.workYield(geo,s,plot);actions=wy?actionButton({type:'work',parcelId:selected},wy.qty?`Exploiter · +${wy.qty} ${RESNAME[wy.resource].toLowerCase()}`:'Pas de récolte cette saison','1 travail · une fois par mois'):empty(esc(TLGAME.BUILD[plot.type].desc))}
   else actions=`<h4>Récolter</h4><div class="action-grid">${Object.entries(TLGAME.GATHER).map(([resource,name])=>actionButton({type:'gather',parcelId:selected,resource},name,'+'+TLGAME.gatherYield(geo,s,selected,resource)+' '+RESNAME[resource].toLowerCase()+' · 1 travail')).join('')}</div>`+(home?'':shop8(s,selected));
  if(!plot&&!project&&!home)actions=permitPanel811(geo,s,selected)+actions;
- if(plot)actions=plotHousehold812(s,plot)+builtDetail86(plot)+patrimony87(s,plot)+(project?detail86(geo,s,project):isUrban04(plot)?detail04(s,plot):MON87[plot.type]?'':detail8(plot,h)||actions);else if(!project&&near.has(selected))actions=box8('Terre · '+fertility8(selected)+' %', (h.e.survey.includes(selected)?'Sous-sol · '+item8('minerai_'+({iron:'fer',tin:'etain',copper:'cuivre'}[rock8(selected)])):button8('Prospecter · 1 travail','survey',{k:selected}))+((parcel.coast||parcel.riverBank)?button8('Pêcher','fish',{k:selected}):'')+link8('Équipes'))+actions;
+ if(plot)actions=plotHousehold812(s,plot)+workshopMarket813(h,plot)+builtDetail86(plot)+patrimony87(s,plot)+(project?detail86(geo,s,project):isUrban04(plot)?detail04(s,plot):MON87[plot.type]?'':detail8(plot,h)||actions);else if(!project&&near.has(selected))actions=box8('Terre · '+fertility8(selected)+' %', (h.e.survey.includes(selected)?'Sous-sol · '+item8('minerai_'+({iron:'fer',tin:'etain',copper:'cuivre'}[rock8(selected)])):button8('Prospecter · 1 travail','survey',{k:selected}))+((parcel.coast||parcel.riverBank)?button8('Pêcher','fish',{k:selected}):'')+link8('Équipes'))+actions;
   content=`<div class="tl-dossier-grid territory-grid">${section('Parcelle sélectionnée',`<div class="tl-banner compact">${tlScene(2)}<div><h2>${home?'Campement fondateur':esc(project?TLGAME.BUILD[project.building].name+' · '+PROJECT85.phases[project.phase]:plotLabel(plot))}</h2><p>${parcel?esc(parcel.terrain)+' · '+parcel.x+', '+parcel.y:'—'}</p></div></div>${parcel?`<dl class="facts"><dt>Altitude</dt><dd>${parcel.heightM} m</dd><dt>Boisement</dt><dd>${parcel.woodlandPct} %</dd><dt>Surface</dt><dd>625 m²</dd><dt>Accès</dt><dd>${near.has(selected)?'Accessible':planningNear.has(selected)?'Zone de planification':'Hors zone accessible'}</dd></dl>`:''}${home?'<p>Abri provisoire des deux premiers ménages (8 places).</p>':''}<button class="tl-link" data-map-mode="local">Revenir à la carte ›</button>`)}${section('Actions sur la parcelle',actions,'tl-actions')}</div>`;
  }else if(gameTab==='Person'){
   content=`<div class="tl-banner tl-person-banner">${tlPortrait()}<div><small>Personnage fondateur</small><h2>${esc(c.name)}</h2><p>${esc(TLGAME.BACKGROUNDS[c.background].name)} · ${esc(CULTNAME(c.cultureId))}</p></div></div><div class="tl-dossier-grid">${section('Identité',`<dl class="facts"><dt>Âge</dt><dd>${c.age+Math.floor(h.month/12)} ans</dd><dt>Culture</dt><dd>${esc(CULTNAME(c.cultureId))}</dd><dt>Langue</dt><dd>${esc(TLGAME.LANG[c.languageId])}</dd><dt>Origine</dt><dd>${({locale:'Région',voyage:'Voyage',migration:'Migration'})[c.origin]}</dd><dt>Pronom</dt><dd>${({elle:'Elle',il:'Il',iel:'Iel',nom:'Par le nom'})[c.pronouns]}</dd></dl>`)}${section('Parcours et savoir-faire',`<h4>${esc(TLGAME.BACKGROUNDS[c.background].name)}</h4><p>${esc(TLGAME.BACKGROUNDS[c.background].desc)}</p>${goTab('Population','Voir le ménage et la communauté')}`)}</div>`;
@@ -9620,7 +9836,7 @@ function renderGame(record){
  }else if(gameTab==='Economy'){
   content=dashboard8(s);
  }else if(gameTab==='Population'){
-  content=`<div class="tl-banner">${tlScene(3)}<div><small>Habitants et cultures</small><h2>${pop} habitants · ${h.households.length} ménages</h2><p>${beds-pop} places libres · Cohésion ${h.morale} %</p></div></div><div class="tl-dossier-grid">${section('Appartenances culturelles',cultureList()+`<p>Répartition des habitants actuels, distincte des influences de la région.</p>`)}${section('Ménages et accueil',`<div class="household-list">${h.households.map((x,i)=>`<div><strong>${i===0?'Ménage du personnage':'Ménage '+esc(x.id)}</strong><span>${x.size} personnes · ${x.adults} travailleurs</span><small>${esc(CULTNAME(x.cultureId))} · ${esc(TLGAME.LANG[x.languageId])}</small></div>`).join('')}</div>${h.pending?`<p class="notice">Un ménage de culture ${esc(CULTNAME(h.pending.cultureId))} est en chemin.</p>`:actionButton({type:'invite'},'Inviter un nouveau ménage',TLGAME.inviteCost(c)+' vivres · 1 travail · 4 places libres')}<p>L’arrivée se fait au prochain mois suffisamment nourri.</p>`)}</div>`;content+=growthPanel811(geo,s);content+=householdPanel812(s);if(!active812(h))content+=box8('Réserves familiales',h.households.map(u=>{const r=h.e.families[u.id];return '<p>Foyer '+u.id+' · '+u.size+' personnes · '+Number(r?.cash||0)+' d · '+Number(r?.food||0)+' vivres · '+Number(r?.miss||0)+' besoins non couverts</p>'}).join('')+'<p>Les équipes reçoivent un denier par foyer mobilisé si la caisse le permet. Les familles achètent des réserves sur les excédents.</p>')
+  content=`<div class="tl-banner">${tlScene(3)}<div><small>Habitants et cultures</small><h2>${pop} habitants · ${h.households.length} ménages</h2><p>${beds-pop} places libres · Cohésion ${h.morale} %</p></div></div><div class="tl-dossier-grid">${section('Appartenances culturelles',cultureList()+`<p>Répartition des habitants actuels, distincte des influences de la région.</p>`)}${section('Ménages et accueil',`<div class="household-list">${h.households.map((x,i)=>`<div><strong>${i===0?'Ménage du personnage':'Ménage '+esc(x.id)}</strong><span>${x.size} personnes · ${x.adults} travailleurs</span><small>${esc(CULTNAME(x.cultureId))} · ${esc(TLGAME.LANG[x.languageId])}</small></div>`).join('')}</div>${h.pending?`<p class="notice">Un ménage de culture ${esc(CULTNAME(h.pending.cultureId))} est en chemin.</p>`:actionButton({type:'invite'},'Inviter un nouveau ménage',TLGAME.inviteCost(c)+' vivres · 1 travail · 4 places libres')}<p>L’arrivée se fait au prochain mois suffisamment nourri.</p>`)}</div>`;content+=growthPanel811(geo,s);content+=householdPanel812(s);if(active812(h))content+=box8('Marché local',marketOn813(h)?'<p>Les besoins et les cours sont calculés chaque mois.</p>'+link8('Marché local','Voir le marché'):'<p>Les prix sont fixes et le dépôt rachète les productions privées. Vous pouvez ouvrir un marché local.</p>'+link8('Marché local','Configurer le marché'));if(!active812(h))content+=box8('Réserves familiales',h.households.map(u=>{const r=h.e.families[u.id];return '<p>Foyer '+u.id+' · '+u.size+' personnes · '+Number(r?.cash||0)+' d · '+Number(r?.food||0)+' vivres · '+Number(r?.miss||0)+' besoins non couverts</p>'}).join('')+'<p>Les équipes reçoivent un denier par foyer mobilisé si la caisse le permet. Les familles achètent des réserves sur les excédents.</p>')
  }else if(gameTab==='Relations'){
   const neighbors=h.e.neighbors.filter(b=>active8(h,b));
   content=`<div class="tl-banner">${tlScene(0)}<div><small>Exploration et échanges</small><h2>Communautés voisines</h2><p>${neighbors.length?neighbors.length+' hameau(x) connu(s)':'Aucune civilisation extérieure encore établie.'}</p></div></div><div class="tl-dossier-grid">${neighbors.length?neighbors.map(b=>section(esc(b.name),`<dl class="facts"><dt>Habitants</dt><dd>${b.pop}</dd><dt>Champs</dt><dd>${b.fields}</dd><dt>Vivres</dt><dd>${b.food}</dd><dt>Position</dt><dd>${TLGAME.coords(b.k).x}, ${TLGAME.coords(b.k).y}</dd></dl><button data-eco="Marché" data-market="${h.e.neighbors.indexOf(b)}">Ouvrir le comptoir ›</button>`)).join(''):section('Un continent à peupler',empty('Les premiers foyers apparaissent au fil des saisons. Les futurs échanges dépendront des stocks et des convois.'))}${section('Relations politiques',empty('Les hameaux voisins simulent leur population et leurs réserves. Les accords diplomatiques et les organisations politiques ne sont pas encore simulés.'))}</div>`;
@@ -9632,7 +9848,7 @@ function renderGame(record){
  <header id="uxNav"><div class="tl-topbar"><button id="uxBrand" data-game-tab="Home">${tlIcon('castle')}<span>Terres Libres<small>${APP_VERSION}</small></span></button><button id="tl55Context" data-game-tab="Person">${tlPortrait()}<span><strong>${esc(c.name)}</strong><small>${esc(h.name)} · ${rank}</small></span></button><div id="tl5Metrics">${metric('people','Habitants',pop,' / '+beds)}${metric('field','Vivres',h.stock.food,' / '+TLGAME.storage(h),scarce)}${metric('hammer','Bois',h.stock.wood)}${metric('castle','Pierre',h.stock.stone)}${metric('time','Travail',work,' / '+TLGAME.labour(h))}</div><div id="uxIdentity"><div><strong>${TLGAME.date(h.month)}</strong><small>${TLGAME.season(h.month)}</small></div><button id="nextMonth" aria-label="Mois suivant">Mois suivant <span aria-hidden="true">›</span></button></div><button id="tl55Utilities" data-game-tab="menus" aria-label="Menus et options">☰</button></div><nav id="uxLinks" aria-label="Navigation du jeu">${TL05_NAV.map(navItem).join('')}</nav></header>
  <div class="tl-map-stage"><canvas id="settlementMap" width="1000" height="1000" tabindex="0" aria-label="Carte du territoire. Sélectionnez une parcelle en cliquant ou avec les flèches."></canvas></div><div class="tools8 e8" ${gameTab!=='map'?'hidden':''}><button data-zoom="1">+</button><button data-zoom="-1">−</button><button data-layer>⧉ ${layer8||'Sols'}</button>${link8('Domaine','Économie')}</div>
  <aside id="tl55MapRail" aria-label="Commandes de la carte"><button data-map-mode="local" aria-pressed="${gameMapMode!=='continent'}" title="Hameau">${tlIcon('home')}<span>Hameau</span></button><button data-map-mode="continent" aria-pressed="${gameMapMode==='continent'}" title="Continent">${tlIcon('map')}<span>Continent</span></button><button id="gridToggle" aria-pressed="${gameGrid}" title="Afficher ou masquer la grille"><span class="tl-control-glyph">▦</span><span>Grille</span></button><button id="centerMap" title="Centrer sur le campement"><span class="tl-control-glyph">⊙</span><span>Centrer</span></button></aside>
- <div class="tl-map-caption">${gameMapMode==='continent'?'Grande Terre · 8 × 8 km':esc(h.name)+(layer8==='Croissance'?' · Vert : terrain autorisé · Or : chantier privé':layer8==='Logements'?' · Occupants / places habitables':' · Parcelles de 25 × 25 m')}</div>
+ <div class="tl-map-caption">${gameMapMode==='continent'?'Grande Terre · 8 × 8 km':esc(h.name)+(layer8==='Croissance'?' · Vert : terrain autorisé · Or : chantier privé':layer8==='Logements'?' · Occupants / places habitables':layer8==='Marché'?' · Lots en vente / transit':' · Parcelles de 25 × 25 m')}</div>
  <button class="tl-minimap" data-map-mode="${gameMapMode==='continent'?'local':'continent'}" aria-label="Changer d’échelle de carte"><canvas id="tlMiniMap" width="180" height="180"></canvas><span>${gameMapMode==='continent'?'Retour au hameau':'Grande Terre'}</span></button>
  <section id="rpPanel" data-tl56-tone="${tone}" class="${gameExpanded?'tl-expanded':''}" ${gameTab==='map'?'hidden':''} aria-label="${esc(title)}"><header class="rpHead">${tlIcon(menu?.[2]||'home')}<div><h2 tabindex="-1">${title}</h2><small id="tl55Crumb">${esc(h.name)} · ${TLGAME.date(h.month)}</small></div><div class="tl-panel-controls"><button id="expandPanel" aria-label="Agrandir ou réduire le dossier" aria-pressed="${gameExpanded}">↗</button><button id="closePanel" aria-label="Fermer le dossier">×</button></div></header><div id="rpBody">${content}</div></section>
  <div id="gameStatus" class="tl-status" role="status" aria-live="polite">${esc(saveNotice||'Partie sauvegardée automatiquement.')}</div>
@@ -9647,7 +9863,7 @@ if(d.eco){tab8=d.eco;gameTab='Economy'}
 if(d.site){gameSelection=+d.site;gameCenter04=TLGAME.coords(gameSelection);gameTab='Selection';gameMapMode='local'}
 if(d.market)market8=+d.market
 if(d.zoom)zoom8=Math.min(4,Math.max(.5,zoom8+.5*d.zoom))
-if('layer'in d)layer8=layer8===''?'Fertilité':layer8==='Fertilité'?'Travail':layer8==='Travail'?'Passages':layer8==='Passages'?'Croissance':layer8==='Croissance'?'Logements':''
+if('layer'in d)layer8=layer8===''?'Fertilité':layer8==='Fertilité'?'Travail':layer8==='Travail'?'Passages':layer8==='Passages'?'Croissance':layer8==='Croissance'?'Logements':layer8==='Logements'?'Marché':''
 renderGame(record)})
 
  app.querySelectorAll('[data-game-tab]').forEach(b=>b.onclick=()=>{gameTab=gameTab===b.dataset.gameTab?'map':b.dataset.gameTab;renderGame(record)});
@@ -9729,10 +9945,12 @@ function drawSettlement(canvas,s,selected,reachable,mode){
  const district=districtImage04(s,{sx,sy,ex,ey},cell,region),d=districtCache04;
  g.drawImage(district,d.left*cell+ox,d.top*cell+oy,d.w*cell,d.h*cell);
  const occupancy812=layer8==='Logements'&&active812(h)?occupants812(s):new Map();
+ const marketMap813=new Map();if(layer8==='Marché'&&marketOn813(h)){for(const o of h.market813.offers){const x=marketMap813.get(o.k)||[0,0];x[0]+=o.n;marketMap813.set(o.k,x)}for(const o of h.e.cargo.filter(q=>q.seller812)){const x=marketMap813.get(o.k)||[0,0];x[1]+=o.n;marketMap813.set(o.k,x)}}
  const plannedMap85=projectMap85(s);for(const j of projects85(h))for(const k of cells88(j)){const p=TLGAME.coords(k);if(p.x>=sx&&p.x<ex&&p.y>=sy&&p.y<ey){let ends=j.building==='chemin'?links04(geo,j.parcelId,plannedMap85):[];if(j.building==='chemin'&&!ends.length)ends=neighbors04(j.parcelId).filter(n=>plannedMap85.has(n));const arms=ends.map(n=>{const q=TLGAME.coords(n);return [q.x-p.x,q.y-p.y]});k!==j.parcelId?drawReservation88(g,j,p.x*cell+ox,p.y*cell+oy,cell):j.work87?drawWork87(g,j,p.x*cell+ox,p.y*cell+oy,cell):drawProject85(g,j,p.x*cell+ox,p.y*cell+oy,cell,arms)}}
  for(let y=sy;y<ey;y++)for(let x=sx;x<ex;x++){
    const k=TL06.idx(x,y),p=map.get(k);if(geo.inspect(k).water)continue;
    if(layer8==='Fertilité'&&reachable.has(k)){g.fillStyle='hsla('+fertility8(k)*1.25+',65%,40%,.5)';g.fillRect(x*cell+ox,y*cell+oy,cell,cell)}
+   if(layer8==='Marché'&&marketMap813.has(k)){const a=marketMap813.get(k),X=x*cell+ox,Y=y*cell+oy;g.save();g.fillStyle='#59462de8';g.fillRect(X+3,Y+cell*.76,cell-6,cell*.20);g.fillStyle='#fff3d4';g.font=Math.max(9,cell*.12)+'px Georgia';g.textAlign='center';g.fillText(a[0]+' vente · '+a[1]+' transit',X+cell/2,Y+cell*.91,cell-10);g.restore()}
    if(layer8==='Logements'&&active812(h)){
     const xh=occupancy812.get(k);if(xh){const X=x*cell+ox,Y=y*cell+oy;g.save();g.fillStyle='#28362bd5';g.fillRect(X+3,Y+cell*.76,cell-6,cell*.20);g.fillStyle='#f8edd3';g.font=Math.max(9,cell*.12)+'px Georgia';g.textAlign='center';g.fillText(xh.used+' / '+xh.cap+' hab.',X+cell/2,Y+cell*.91,cell-10);g.restore()}
    }
