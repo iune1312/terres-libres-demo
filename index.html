@@ -184,7 +184,7 @@ body{background:radial-gradient(ellipse at 75% 25%,#35483a,#172921 70%);font-fam
 /* TL08.4: contrast of save tiles on the dark home menu */
 .save-list .tile h3,.save-list .tile p{color:#f1e4c4}.save-list .tile p.muted{color:#c3ccb3}.save-list .tile .status{color:#47351e}
 .build-progress85{height:10px;border:1px solid #635d4b;border-radius:4px;background:#1a2c25;overflow:hidden;margin:.6rem 0}.build-progress85 span{display:block;height:100%;background:#cbb27b}.team-build85{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}.team-build85 button{flex:1 1 74px;min-width:0}.team-build85 button[aria-pressed=true]{background:#dfc083;color:#253124}.e8 .action-reason{color:#e5bba2}
-</style></head><body><div class="shell"><header class="top"><a class="brand" href="#accueil" aria-label="Accueil Terres Libres"><span class="mark"><span class="tl-icon" aria-hidden="true" style="--ix:0%;--iy:100%"></span></span>Terres Libres</a><span class="version">Version HTML · TL-08.9</span></header>
+</style></head><body><div class="shell"><header class="top"><a class="brand" href="#accueil" aria-label="Accueil Terres Libres"><span class="mark"><span class="tl-icon" aria-hidden="true" style="--ix:0%;--iy:100%"></span></span>Terres Libres</a><span class="version">Version HTML · TL-08.10</span></header>
 <main id="app" style="display:contents"></main><footer class="footer"><span>Terres Libres — Simulation historique</span><button class="text-btn" data-route="credits">À propos du projet</button></footer></div>
 <script>
 const TL06 = (() => {
@@ -458,7 +458,7 @@ const TL06 = (() => {
 })();;
 </script><script>
 'use strict';
-const APP_VERSION='TL-08.9', BASE='https://iune1312.github.io/terres-libres-demo/';
+const APP_VERSION='TL-08.10', BASE='https://iune1312.github.io/terres-libres-demo/';
 const app=document.getElementById('app');
 const ROUTES=['accueil','solo','multijoueur','ateliers','options','credits','sauvegardes','nouvelle','partie','personnage'];
 const defaults={scale:'1',contrast:'normal',motion:'system'};let options={...defaults};
@@ -933,7 +933,7 @@ const DIRS=[[0,-1,'N'],[1,-1,'NE'],[1,0,'E'],[1,1,'SE'],[0,1,'S'],[-1,1,'SO'],[-
 const FAMILY={rural:'Rurale',populaire:'Populaire',artisan:'Artisanale',bourgeois:'Bourgeoise',noble:'Hôtel particulier',tour:'Maison-tour'};
 const ACTIVITIES={none:'Aucune',boulangerie:'Boulangerie',draperie:'Draperie',taverne:'Taverne',apothicaire:'Apothicairerie',forge:'Forge',menuiserie:'Menuiserie',entrepot:'Entrepôt'};
 const ROAD_LEVEL=['Sentier de terre','Chemin entretenu','Terre compactée','Empierrement','Chaussée aménagée','Pavage partiel','Rue pavée','Pavés et caniveaux','Bordures aménagées','Voirie monumentale'];
-const ROAD_WIDTH={narrow:3,normal:5.5,wide:9};
+const ROAD_WIDTH={alley:2,narrow:3,normal:5.5,wide:9};
 const TEMPLATES={auto:{name:'Automatique',dirs:[]},straight:{name:'Droite',dirs:[0,4]},bend45:{name:'Virage doux',dirs:[0,3]},bend90:{name:'Angle droit',dirs:[0,2]},bend135:{name:'Virage serré',dirs:[0,1]},tee:{name:'Carrefour en T',dirs:[0,2,6]},fork:{name:'Fourche',dirs:[0,3,5]},cross:{name:'Croisement',dirs:[0,2,4,6]},end:{name:'Impasse',dirs:[0]}};
 function maskFor(shape,rot){return shape==='auto'?null:TEMPLATES[shape].dirs.map(d=>(d+rot)%8);}
 function setRoadTemplate(s,x,y,shape,rot=0){let c=at(s,x,y);if(!isRoad(c)||!TEMPLATES[shape])return false;let old=[c.template,c.rotation,c.mask];c.template=shape;c.rotation=rot%8;c.mask=maskFor(shape,c.rotation);if(!frontagesFit(s)){[c.template,c.rotation,c.mask]=old;return false}return true;}
@@ -1098,7 +1098,50 @@ function armWidth(c,d){
 function roadWidth(c){return Math.max(ROAD_WIDTH[c.width]*P/25,...Object.values(c.arms||{}).map(a=>ROAD_WIDTH[a.width]*P/25));}
 function portPoint(x,y,d){const [u,v]=DIRS[d];return [(x+.5+u*.5)*P,(y+.5+v*.5)*P]}
 function edgeWidth(s,x,y,d){let c=at(s,x,y),t=neighbor(s,x,y,d),a=armWidth(c,d);return isRoad(t)?(a+armWidth(t,(d+4)%8))/2:a}
+/* TL-08.10 — Organic minor streets. Logical links, land, ownership and
+   road width do not move. Only geometric center lines bend within the cell.
+   End points are shared by both parcels, even when the viewport changes. */
+function organicAxis810(s,x,y){
+ const c=at(s,x,y);if(!isRoad(c)||c.trace810!=='organic'||c.width==='wide')return null;
+ const pp=ports(s,x,y);
+ if(pp.length!==2||pp[0]%2||pp[1]!==((pp[0]+4)%8))return null;
+ // A public or gate entrance uses the fixed junction geometry.
+ if([0,2,4,6].some(d=>neighbor(s,x,y,d)?.mon87||isPlace(neighbor(s,x,y,d))))return null;
+ return pp.includes(2)?'ew':'ns';
+}
+const ease810=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+function organicPath810(s,x,y){
+ const axis=organicAxis810(s,x,y);if(!axis)return null;
+ const ew=axis==='ew',c=at(s,x,y),d0=ew?6:0,d1=ew?2:4,[u,v]=DIRS[d0],[a,b]=DIRS[d1],
+  first=organicAxis810(s,x+u,y+v)===axis,last=organicAxis810(s,x+a,y+b)===axis,
+  along=ew?originX04+x:originY04+y,cross=ew?originY04+y:originX04+x,
+  phase=(Math.imul(cross+13,2654435761)>>>0)%6283/1000,
+  width0=edgeWidth(s,x,y,d0),width1=edgeWidth(s,x,y,d1),mid=(armWidth(c,d0)+armWidth(c,d1))/2,
+  amp=13,pts=[];
+ for(let i=0;i<=24;i++){
+  const t=i/24,blend=(first?1:ease810(t*2))*(last?1:ease810((1-t)*2)),
+   offset=amp*Math.sin((along+t)*Math.PI/3+phase)*blend,
+   w=t<.5?width0+(mid-width0)*t*2:mid+(width1-mid)*(t-.5)*2;
+  pts.push(ew?[(x+t)*P,(y+.5)*P+offset,w]:[(x+.5)*P+offset,(y+t)*P,w]);
+ }
+ return pts;
+}
+function organicSignature810(s,x,y){
+ const a=organicAxis810(s,x,y);if(!a)return null;
+ return [a,originX04+x,originY04+y,a==='ew'?organicAxis810(s,x-1,y):organicAxis810(s,x,y-1),a==='ew'?organicAxis810(s,x+1,y):organicAxis810(s,x,y+1)];
+}
+function inspectPassage810(cells,w,h,origin,x,y){
+ const previous=[W,H,originX04,originY04];W=w;H=h;originX04=origin.x;originY04=origin.y;
+ try{
+  const s={cells,disabled:new Set(),alleys:new Set()},u=x-origin.x,v=y-origin.y;
+  if(!valid(u,v))return null;
+  const z=yardContext(s,idx(u,v));if(!z)return null;
+  const e=planYardEntry(s,z);return e?{width:e.w*25/P,dir:e.dir,roadPoint:e.roadPoint,lane:e.lane,apron:e.apron,passage:e.passage,solids:e.solids,envelope:e.envelope}:null;
+ }finally{[W,H,originX04,originY04]=previous}
+}
+
 function pathSamples(s,x,y){
+ const organic=organicPath810(s,x,y);if(organic)return [organic];
  let c=at(s,x,y),p=ports(s,x,y),C=[(x+.5)*P,(y+.5)*P],out=[],done=new Set();
  const curve=(a,b)=>{let A=portPoint(x,y,a),B=portPoint(x,y,b),w0=edgeWidth(s,x,y,a),w1=edgeWidth(s,x,y,b),wa=armWidth(c,a),wb=armWidth(c,b),mid=(wa+wb)/2,pts=[];
   for(let i=0;i<=24;i++){let t=i/24,u=1-t;pts.push([u*u*A[0]+2*u*t*C[0]+t*t*B[0],u*u*A[1]+2*u*t*C[1]+t*t*B[1],t<.5?w0+(mid-w0)*t*2:mid+(w1-mid)*(t-.5)*2]);}return pts;};
@@ -1236,7 +1279,7 @@ function morphStreetRows(all,paths,X,Y){
 const frontageCache=new WeakMap();
 function roadFrontageLayout(s,x,y){
  const c=at(s,x,y);if(!isRoad(c)||!hasFrontages(c))return [];
- const p=ports(s,x,y),sig=JSON.stringify([x,y,p,c.width,c.arms,p.map(d=>edgeWidth(s,x,y,d)),c.frontages]);
+ const p=ports(s,x,y),sig=JSON.stringify([x,y,p,c.width,c.arms,p.map(d=>edgeWidth(s,x,y,d)),c.frontages,organicSignature810(s,x,y)]);
  const cached=frontageCache.get(c);if(cached?.sig===sig)return cached.list;
  const all=[],paths=pathSamples(s,x,y),X=x*P,Y=y*P;
  for(const side of [0,4,6,2]){
@@ -1510,7 +1553,7 @@ function groundWear(g,x,y,rx,ry,seed,strength=.75){
  let grad=g.createRadialGradient(x,y,0,x,y,Math.max(rx,ry));grad.addColorStop(0,'rgba(151,115,75,'+strength+')');grad.addColorStop(.54,'rgba(151,115,75,'+(strength*.6)+')');grad.addColorStop(1,'rgba(151,115,75,0)');g.fillStyle=grad;g.fillRect(x-rx-1,y-ry-1,2*rx+2,2*ry+2);
  for(let j=0;j<40;j++){let px=x+(r()-.5)*rx*2,py=y+(r()-.5)*ry*2;g.fillStyle=j%2?'#67533530':'#d6bc8b33';g.fillRect(px,py,1+r()*1.4,.8+r());}g.restore();
 }
-/* TL-08.9: one read-only interface between the cadastral landscape and
+/* TL-08.10: one read-only interface between the cadastral landscape and
    the public realm. All quantities are renderer coordinates (160 = 25 m).
    Do not create occupancy, resources, rights, or fabricated buildings. */
 const CARD89=[0,2,4,6],urbanHouse89=c=>isHome(c)&&c.family!=='rural'&&c.level>=3&&!c.productiveOnly;
@@ -1606,7 +1649,7 @@ function inspectFabric89(cells,w,h,origin){
  const prev=[W,H,originX04,originY04];W=w;H=h;originX04=origin.x;originY04=origin.y;
  try{const s={cells,disabled:new Set(),alleys:new Set()};return cells.map((c,i)=>{
   let [x,y]=cellXY(i);
-  if(isRoad(c))return {...streetFabric89(s,x,y),buildings:roadFrontageLayout(s,x,y).map(q=>({...q,rect:footprint(q)}))};
+  if(isRoad(c))return {...streetFabric89(s,x,y),trace:organicAxis810(s,x,y),paths:pathSamples(s,x,y),width:ROAD_WIDTH[c.width],buildings:roadFrontageLayout(s,x,y).map(q=>({...q,rect:footprint(q)}))};
   if(isHome(c))return {front:front(s,x,y),surface:parcelSurface(s,x,y),party:CARD89.filter(d=>compatible(s,x,y,d)),buildings:plotLayout(s,x,y).map(q=>({...q,rect:footprint(q)}))};
   if(c.mon87)return {surface:heritageSurface89(s,x,y,c)};
   return c.kind==='agri'?{surface:parcelSurface(s,x,y)}:null;
@@ -1653,7 +1696,7 @@ function drawGround(g,s,courts=makeUrbanCourts(s),transparent=false){
  }
  for(const {pts,c} of paths)paintPath(g,pts,'#746a535f',c.level>=8?10:4);
  for(const {pts,c,surface} of paths)paintPath(g,pts,surface.material==='earth'?'#a88b62':groundFill(g,surface.material),0);
- for(const {pts,c,surface} of paths)if(surface.material==='paved'&&c.level>=6){g.globalAlpha=.15;paintPath(g,pts,roadColor[c.level-1],-2);g.globalAlpha=1;}
+ for(const {pts,c,surface} of paths)if(surface.material==='paved'&&c.level>=6){g.globalAlpha=c.width==='alley'?.30:.20;paintPath(g,pts,c.width==='alley'?'#998972':roadColor[c.level-1],-2);g.globalAlpha=1;}
  for(const {pts,c,surface} of paths)if(c.level>=8&&surface.material==='paved'){for(let i=3;i<pts.length;i+=3){let [x,y,w]=pts[i],a=pts[i-1],dx=x-a[0],dy=y-a[1],n=Math.hypot(dx,dy);if(n<.1)continue;let nx=-dy/n,ny=dx/n;for(let j of [-1,1]){g.fillStyle=c.level===10?'#ded4bb':'#af9f85';g.fillRect(x+nx*w*.49*j-1.4,y+ny*w*.49*j-1.4,2.8,2.8)}}}
  // Square pavement owns the entire square parcel. Road ends stop at the edge,
  // so rounded junction caps do not protrude over the market square.
@@ -3193,7 +3236,7 @@ function yardContext(s,i){
 function openRect(r,obs,pad=.5){return !obs.some(q=>overlapsRect(rectPad(q,pad),r))}
 function localRect(F,r){return F.rect(r.l,r.r,r.t,r.b)}
 function planYardEntry(s,z){
- const {c,h,F,obstacles}=z;if(!FABRIC_COLD(h.activity)||h.activity!=='none')return null; // no shop sacrificed for the demo
+ const {c,h,F,obstacles}=z;if(h.passage810==='closed'||!FABRIC_COLD(h.activity)||h.activity!=='none')return null; // no shop sacrificed for the demo
  const [rx,ry]=cellXY(c.ownerRoad),buildings=roadFrontageLayout(s,rx,ry),roads=pathSamples(s,rx,ry),w=12;
  let candidates=[];
  for(let q of buildings.filter(q=>q.sideRoad===c.side&&q.floors>=2&&q.w>=31&&!q.arcade)){
@@ -7667,11 +7710,11 @@ function image(type,variant,level,season,herd=0,age=2,dir=4,region="midi"){
  if(cache8.size>80)cache8.clear();cache8.set(key,cv);return cv
 }
 // Renders only the district requested by the game. No simulation writes.
-function drawDistrict(g,cells,w,h,origin,region,season,deposits={}){
+function drawDistrict(g,cells,w,h,origin,region,season,deposits={},showPassages=false){
  const previous=[W,H,originX04,originY04];W=w;H=h;originX04=origin.x;originY04=origin.y;
  try{
   const state={id:'solo',cells,disabled:new Set(),alleys:new Set(),fabricLinks:new Set(),region,rural:{season},deposits};
-  return drawMap(g,state,{transparent:true,trees:true})
+  return drawMap(g,state,{transparent:true,trees:true,fabricOverlay:showPassages})
  }finally{[W,H,originX04,originY04]=previous}
 }
 function validateDistrict04(cells,w,h,origin,x,y){
@@ -7683,7 +7726,7 @@ function validateTrade84(cells,w,h,origin,x,y,side,id){
  try{const state={cells,disabled:new Set(),alleys:new Set(),fabricLinks:new Set()};const a=x-origin.x,b=y-origin.y;return roadAccess(state,a,b)&&ecSurface(state,idx(a,b),side)>=ECON[id].min}
  finally{[W,H,originX04,originY04]=prev}
 }
-return {inspectFabric89,legacy88,portDefs:PORT,portFacing,portEdge,portLink,groundFill,drawTree,groundWear,drawBuilding,image,drawDistrict,validateDistrict04,RURAL,RRES,PROCESS_RECIPES,ruralMaxLevel,rgroup,ECON,RES,INDUSTRY_EXTENSION,validateTrade84}
+return {inspectPassage810,inspectFabric89,legacy88,portDefs:PORT,portFacing,portEdge,portLink,groundFill,drawTree,groundWear,drawBuilding,image,drawDistrict,validateDistrict04,RURAL,RRES,PROCESS_RECIPES,ruralMaxLevel,rgroup,ECON,RES,INDUSTRY_EXTENSION,validateTrade84}
 
 })();
 const rural8=A8.RURAL, entries=Object.entries, keys=Object.keys, sum8=a=>a.reduce((x,y)=>x+y,0), alias8={champ:'agri.field',bois:'land.wood',pierre:'prod.quarry',grenier:'store.granary'}, kind8=p=>alias8[p.type]||p.type
@@ -7719,7 +7762,9 @@ function site8(p){
 const URBAN04 = Object.freeze({
   levels:['Chemin de terre','Route empierrée','Rue pavée','Voirie pavée aménagée'],
   families:{rural:'Rurale',populaire:'Populaire',artisan:'Artisanale',bourgeois:'Bourgeoise',noble:'Hôtel particulier',tour:'Maison-tour'},
-  widths:{narrow:'3 m',normal:'5,5 m',wide:'9 m'},
+  widths:{alley:'Ruelle · 2 m',narrow:'3 m',normal:'5,5 m',wide:'9 m'},
+  traces:{straight:'Régulier',organic:'Sinueux'},
+  passages:{auto:'Automatique',closed:'Fermé',covered:'Passage couvert'},
   surfaces:{auto:'Automatique',earth:'Terre battue',gravel:'Empierrement',paved:'Pavage'},
   cultureStyles:{ald:'midi',vas:'atlantique',ner:'champagne',ord:'hanse'},
   limit:2048
@@ -7730,6 +7775,8 @@ const roadVisual85=n=>[0,1,4,6,9][n];
 const oldRoad85=n=>n<=3?1:n<=5?2:n<=7?3:4;
 const family04=p=>p.family04??'rural';
 const width04=p=>p.width04??'narrow';
+const trace810=p=>p.trace810??'straight';
+const passage810=p=>p.passage810??'auto';
 const surface04=p=>p.surface04??'auto';
 const module04=p=>p.modules04??[];
 const isUrban04=p=>!!p&&['maison','chemin','place'].includes(p.type);
@@ -7742,7 +7789,13 @@ function validUrban04(p,out){
     if(p.family04!==undefined){check8(Object.hasOwn(URBAN04.families,p.family04),'Famille architecturale inconnue');check8(p.family04==='rural'||lev04(p)>=3,'Habitat urbain à partir du niveau 3');out.family04=p.family04}
     if(p.street04!==undefined){out.street04=int8(p.street04,0,TL06.N*TL06.N-1,'Voie riveraine invalide')}
     if(p.modules04!==undefined){check8(Array.isArray(p.modules04)&&p.modules04.every(x=>['annex','arcade'].includes(x))&&new Set(p.modules04).size===p.modules04.length,'Module architectural inconnu');out.modules04=[...p.modules04]}
-  }else if(p.type==='chemin'&&p.width04!==undefined){check8(Object.hasOwn(URBAN04.widths,p.width04),'Largeur inconnue');out.width04=p.width04}
+    if(p.passage810!==undefined){check8(Object.hasOwn(URBAN04.passages,p.passage810),'Passage inconnu');out.passage810=p.passage810}
+  }else if(p.type==='chemin'){
+    if(p.width04!==undefined){check8(Object.hasOwn(URBAN04.widths,p.width04),'Largeur inconnue');out.width04=p.width04}
+    if(p.trace810!==undefined){check8(Object.hasOwn(URBAN04.traces,p.trace810),'Tracé inconnu');out.trace810=p.trace810}
+  }
+  check8(p.type==='chemin'||p.trace810===undefined,'Tracé réservé à la voirie');
+  check8(p.type==='maison'||p.passage810===undefined,'Passage réservé à l’habitat');
   if(p.surface04!==undefined){check8(Object.hasOwn(URBAN04.surfaces,p.surface04),'Revêtement inconnu');out.surface04=p.surface04}
   return out
 }
@@ -7787,6 +7840,8 @@ function cost04(p,op,value){
   if(op==='width')return {wood:0,stone:value==='wide'?4:2,labour:1};
   if(op==='surface')return {wood:0,stone:value==='paved'?4:value==='gravel'?2:0,labour:1};
   if(op==='module')return {wood:3,stone:1,labour:1};
+  if(op==='trace')return {wood:0,stone:lev04(p)>=2?1:0,labour:1};
+  if(op==='passage')return {wood:2,stone:4,labour:2};
   throw Error('Travaux inconnus')
 }
 function transform04(s,p,a){
@@ -7797,6 +7852,8 @@ function transform04(s,p,a){
   else if(a.op==='trade'){check8(p.type==='maison'&&lev04(p)>=3&&family04(p)!=='rural'&&(a.value===null||Object.hasOwn(homeTrade84,a.value)),'Il faut une maison urbaine de niveau 3 et un métier compatible');check8((p.activity04??null)!==a.value,'Métier déjà installé');if(a.value!==null){check8(tradeAccess84(p,map),'Local sans accès à la voirie');p.activity04=a.value;p.status='En attente';p.age=0;delete p.stop;delete p.dedicated;delete p.first}else{delete p.activity04;delete p.age;delete p.status;delete p.stop;delete p.dedicated;delete p.first;p.lastWorked=-1}}
   else if(a.op==='family'){check8(p.type==='maison'&&Object.hasOwn(URBAN04.families,a.value)&&lev04(p)>=3&&family04(p)!==a.value,'Architecture indisponible');p.family04=a.value;if(!arcade04(p,map))p.modules04=module04(p).filter(x=>x!=='arcade')}
   else if(a.op==='width'){check8(p.type==='chemin'&&Object.hasOwn(URBAN04.widths,a.value)&&width04(p)!==a.value,'Largeur indisponible');p.width04=a.value}
+  else if(a.op==='trace'){check8(p.type==='chemin'&&Object.hasOwn(URBAN04.traces,a.value)&&trace810(p)!==a.value,'Tracé indisponible');p.trace810=a.value}
+  else if(a.op==='passage'){check8(p.type==='maison'&&Object.hasOwn(URBAN04.passages,a.value)&&passage810(p)!==a.value,'Passage indisponible');if(a.value==='covered')check8(p.street04!==undefined&&lev04(p)>=6&&family04(p)!=='rural'&&!p.activity04&&!module04(p).includes('arcade'),'Passage couvert : façade intégrée au niveau 6, sans commerce ni arcade');p.passage810=a.value}
   else if(a.op==='surface'){check8(Object.hasOwn(URBAN04.surfaces,a.value)&&surface04(p)!==a.value,'Revêtement indisponible');p.surface04=a.value}
   else if(a.op==='module'){check8(p.type==='maison'&&['annex','arcade'].includes(a.value),'Module inconnu');const has=module04(p).includes(a.value);check8(has||a.value!=='arcade'||arcade04(p,map),'Une arcade nécessite une maison urbaine donnant sur une place ou une rue au niveau 5');p.modules04=has?module04(p).filter(x=>x!==a.value):[...module04(p),a.value]}
   else throw Error('Travaux inconnus');
@@ -7820,7 +7877,7 @@ function fabricDetail89(s,p){
  let text='';
  if(p.type==='chemin'&&q){
    const types={integrated:'Façade intégrée',house:'Maison riveraine',square:'Place',monument:'Monument',boundary:'Limite bâtie (sans entrée)'};
-   text='<p>'+esc(mat[q.material]||q.material)+' · '+(q.full?'espace public continu sur la parcelle':q.edges.length?'raccords sur les côtés bâtis':'accotements naturels')+'</p>'+
+   text='<p>'+esc(mat[q.material]||q.material)+' · '+(q.trace?'tracé sinueux actif · ':trace810(p)==='organic'?'tracé régulier au raccord · ':'')+(q.full?'espace public continu sur la parcelle':q.edges.length?'raccords sur les côtés bâtis':'accotements naturels')+'</p>'+
    (q.edges.length?'<ul>'+q.edges.map(e=>'<li>'+side[e.dir]+' · '+types[e.kind]+'</li>').join('')+'</ul>':'<p>Aucune façade urbaine directement riveraine.</p>');
    const eligible=neighbors04(k).map(n=>map.get(n)).filter(h=>h?.type==='maison'&&lev04(h)>=3&&family04(h)!=='rural'&&h.street04===undefined);
    if(eligible.length)text+='<h4>Aligner les logements riverains</h4>'+eligible.map(h=>{const a=TLGAME.coords(h.parcelId);return gameActionButton(geo,s,{type:'urban04',op:'frontage',k:h.parcelId,value:k},'Planifier la façade · '+a.x+', '+a.y,'3 bois · 2 pierre · chantier individuel')}).join('');
@@ -7841,13 +7898,17 @@ function detail04(s,p){
     return gameActionButton(geo,s,a,'Planifier · '+label,detail)};
   let body='<p>'+ (p.type==='maison'?n+' / 10 · '+URBAN04.families[family04(p)]+' · '+(n*4-(activeTrade84(p)?4:0))+' places':p.type==='chemin'?URBAN04.levels[n-1]+' · niveau '+n+' / 4 · '+URBAN04.widths[width04(p)]+' · '+links04(geo,p.parcelId,map).length+' raccord(s)':'Place publique · 625 m²')+'</p>';
   if(p.type!=='place'&&n<maxUrban85(p))body+=btn('upgrade',p.type==='chemin'?'Améliorer : '+URBAN04.levels[n]:'Agrandir au niveau '+(n+1));
-  if(p.type==='chemin')body+='<h4>Largeur de la voie</h4>'+buttons('width',URBAN04.widths,width04(p));
+  if(p.type==='chemin')body+='<h4>Largeur de la voie</h4>'+buttons('width',URBAN04.widths,width04(p))+'<h4>Tracé</h4><p>Le tracé sinueux suit les façades et conserve les raccords aux carrefours, places et axes de 9 m.</p>'+buttons('trace',URBAN04.traces,trace810(p));
   if(p.type==='maison'){
     if(n>=3)body+='<h4>Architecture</h4>'+buttons('family',URBAN04.families,family04(p));
     else body+='<p>À partir du niveau 3, les maisons urbaines disposent de façades mitoyennes lorsqu’elles bordent la même voie.</p>';
     if(n>=3){body+='<h4>Façade sur rue</h4>';if(p.street04!==undefined)body+='<p>Le logement occupe le bord de la voie ; cette parcelle devient sa cour arrière. Capacité inchangée.</p>'+btn('frontage','Replacer la maison sur sa parcelle',null);else for(const k of neighbors04(p.parcelId).filter(k=>map.get(k)?.type==='chemin'))body+=btn('frontage','Intégrer la façade à la voie '+TLGAME.coords(k).x+', '+TLGAME.coords(k).y,k)}
     body+='<h4>Modules</h4>'+btn('module',module04(p).includes('annex')?'Retirer l’annexe':'Ajouter une annexe','annex');
     if(arcade04(p,map)||module04(p).includes('arcade'))body+=btn('module',module04(p).includes('arcade')?'Retirer les arcades':'Ajouter des arcades','arcade');
+    if(p.street04!==undefined&&n>=6||passage810(p)!=='auto'){
+      const {x,y}=TLGAME.coords(p.parcelId),d=district04(s,{sx:x,sy:y,ex:x+1,ey:y+1}),v=A8.inspectPassage810(d.cells,d.w,d.h,{x:d.left,y:d.top},x,y);
+      body+='<h4>Accès à la cour</h4><p>'+esc(URBAN04.passages[passage810(p)])+' · '+(v?'Passage libre d’environ '+v.width.toFixed(1)+' m sous les étages.':'Aucun passage couvert libre actuellement.')+' L’accès demeure celui du logement, sans droit de passage public.</p>'+buttons('passage',URBAN04.passages,passage810(p));
+    }
     body+='<h4>Commerce et artisanat</h4>';
     if(activeTrade84(p)){const d=activeTrade84(p);body+='<p><b>'+esc(d.name)+'</b> · '+esc(p.status)+'<br>'+fmt8(d.inputs)+' → '+fmt8(d.outputs)+' · '+d.work+' journées / lot<br>4 places de logement converties en local de travail.</p>'+button8(p.stop?'Reprendre':'Suspendre','stop',{k:p.parcelId})+button8(p.dedicated?'Libérer le poste':'Réserver un adulte','assign',{k:p.parcelId})+button8(p.first?'Prioritaire ✓':'Prioriser','first',{k:p.parcelId})+link8('Équipes')+btn('trade','Fermer le commerce',null)}
     if(n>=3&&family04(p)!=='rural'){body+='<details><summary>'+(p.activity04?'Reconvertir le local':'Installer un commerce')+'</summary>';for(const [id,d] of Object.entries(homeTrade84))if(id!==p.activity04)body+=btn('trade',d.name+' · '+fmt8(d.inputs)+' → '+fmt8(d.outputs),id);body+='</details><p>Rez-de-chaussée aménagé : 4 places de logement en moins. La transformation et les transports utilisent les équipes du domaine.</p>'}else body+='<p>Un commerce nécessite un logement urbain de niveau 3 desservi par une rue ou une place.</p>';
@@ -8123,8 +8184,8 @@ function district04(s,visible){
  const left=Math.max(0,sx-2),top=Math.max(0,sy-2),right=Math.min(N,ex+2),bottom=Math.min(N,ey+2),w=right-left,h=bottom-top,cells=[],deposits={},apron88=new Map();
  for(let y=top;y<bottom;y++)for(let x=left;x<right;x++){
    const k=TL06.idx(x,y),p=map.get(k);let c;
-   if(p?.type==='maison')c={kind:'home',level:lev04(p),family:family04(p),activity:p.activity04||'none',modules:module04(p),surfacePolicy:surface04(p),landOwner:'commun'};
-   else if(p?.type==='chemin')c={kind:'road',level:roadVisual85(lev04(p)),width:width04(p),template:'auto',rotation:0,mask:null,streets:[],arms:{},frontages:{},surfacePolicy:surface04(p),landOwner:'commun'};
+   if(p?.type==='maison')c={kind:'home',level:lev04(p),family:family04(p),activity:p.activity04||'none',modules:module04(p),passage810:passage810(p),surfacePolicy:surface04(p),landOwner:'commun'};
+   else if(p?.type==='chemin')c={kind:'road',level:roadVisual85(lev04(p)),width:width04(p),trace810:trace810(p),template:'auto',rotation:0,mask:null,streets:[],arms:{},frontages:{},surfacePolicy:surface04(p),landOwner:'commun'};
    else if(p?.mon87){
      const a=TLGAME.coords(p.parcelId),big=BIG88[p.type],d=MON87[p.type];
      let legacyRole=null,legacyRoleDir=null;if(big?.kind==='plan'){const role=OLD88.parts(p.type,p.mon87.dir).find(q=>!q.spec&&q.at[0]===x-a.x&&q.at[1]===y-a.y);legacyRole=role?.role??null;legacyRoleDir=role?.dir??null}
@@ -8155,8 +8216,13 @@ function validateFrontages04(s){
  }
  for(const k of roads){const {x,y}=TLGAME.coords(k),d=district04(s,{sx:x,sy:y,ex:x+1,ey:y+1});
   check8(A8.validateDistrict04(d.cells,d.w,d.h,{x:d.left,y:d.top},x,y),'Ce tracé ne laisse plus la place aux façades existantes.')}
+ for(const p of s.hamlet.plots)if(p.type==='maison'&&passage810(p)==='covered'){
+  check8(p.street04!==undefined&&lev04(p)>=6&&family04(p)!=='rural'&&!p.activity04&&!module04(p).includes('arcade'),'Le passage couvert doit être fermé avant cette modification');
+  const {x,y}=TLGAME.coords(p.parcelId),d=district04(s,{sx:x,sy:y,ex:x+1,ey:y+1});
+  check8(A8.inspectPassage810(d.cells,d.w,d.h,{x:d.left,y:d.top},x,y),'Le passage couvert ne dispose plus d’un dégagement réel');
+ }
 }
-/* TL-08.9: alterations share the exact same crew, stock, escrow and progress
+/* TL-08.10: alterations share the exact same crew, stock, escrow and progress
    register as construction. Buildings remain on the cadastral map until commit. */
 /* One contract and one owner per historical monument; the whole cadastral
    footprint is derived, never trusted from a save or duplicated into assets. */
@@ -8345,7 +8411,7 @@ const wearFactor87=p=>wearable87(p)?Math.min(1,Math.max(0,condition87(p)/800)):1
 const wearOutput87=(p,o)=>Object.fromEntries(entries(o).map(([r,n])=>[r,Math.max(0,Math.floor(n*wearFactor87(p)))]).filter(([r,n])=>n));
 function workLabel87(j){
  const w=j.work87;if(!w)return TLGAME.BUILD[j.building].name;
- const names={upgrade:'Agrandissement',family:'Transformation architecturale',frontage:'Façade riveraine',trade:w.value===null?'Fermeture du commerce':'Spécialisation commerciale',width:'Élargissement de la voie',surface:'Revêtement',module:'Modification de module',variant:'Reconversion productive',turn:'Réorientation',drain:'Irrigation',restore:'Restauration',demolish:'Démolition',monLevel:'Enrichissement monumental',monTurn:'Réorientation monumentale'};
+ const names={upgrade:'Agrandissement',family:'Transformation architecturale',frontage:'Façade riveraine',trade:w.value===null?'Fermeture du commerce':'Spécialisation commerciale',width:'Modification de la largeur',trace:'Modification du tracé',passage:'Aménagement du passage',surface:'Revêtement',module:'Modification de module',variant:'Reconversion productive',turn:'Réorientation',drain:'Irrigation',restore:'Restauration',demolish:'Démolition',monLevel:'Enrichissement monumental',monTurn:'Réorientation monumentale'};
  return (names[w.op]||'Travaux')+' · '+TLGAME.BUILD[j.building].name;
 }
 const agricultureNoLevel87=p=>p.type==='champ'||p.type.startsWith('agri.')&&!['agri.barn'].includes(p.type);
@@ -8406,7 +8472,7 @@ function workCost87(s,p,w){
 }
 function workDescriptor87(s,p,w){
  check8(w&&['urban','rural','monument','life'].includes(w.kind)&&typeof w.op==='string','Travaux inconnus');
- const permitted={urban:['upgrade','frontage','trade','family','width','surface','module'],rural:['upgrade','variant','turn','drain'],monument:['monLevel','monTurn'],life:['restore','demolish']};check8(permitted[w.kind].includes(w.op),'Opération de travaux inconnue');
+ const permitted={urban:['upgrade','frontage','trade','family','width','surface','module','trace','passage'],rural:['upgrade','variant','turn','drain'],monument:['monLevel','monTurn'],life:['restore','demolish']};check8(permitted[w.kind].includes(w.op),'Opération de travaux inconnue');
  const v={kind:w.kind,op:w.op,value:w.value??null};
  if(v.kind==='life'&&v.op==='restore')v.damage=int8(w.damage??Math.max(100,1000-condition87(p)),100,1000,'Devis de restauration invalide');
  return v
@@ -9064,7 +9130,7 @@ const TLGAME=(()=>{
 })();
 
 const SOLO=(()=>{
- const KEY='tl088.solo.saves.v8',V7_KEY='tl087.solo.saves.v7',V6_KEY='tl086.solo.saves.v6',V5_KEY='tl085.solo.saves.v5',V4_KEY='tl084.solo.saves.v4',V3_KEY='tl082.solo.saves.v3',PREVIOUS_KEY='tl08.solo.saves.v2',LEGACY_KEY='tl07.solo.saves.v2',EARLY_KEY='tl07.solo.saves.v1',TYPE='terres-libres/solo',VERSION=8,MAX=100,MAX_FILE=3000000;
+ const KEY='tl0810.solo.saves.v9',V8_KEY='tl088.solo.saves.v8',V7_KEY='tl087.solo.saves.v7',V6_KEY='tl086.solo.saves.v6',V5_KEY='tl085.solo.saves.v5',V4_KEY='tl084.solo.saves.v4',V3_KEY='tl082.solo.saves.v3',PREVIOUS_KEY='tl08.solo.saves.v2',LEGACY_KEY='tl07.solo.saves.v2',EARLY_KEY='tl07.solo.saves.v1',TYPE='terres-libres/solo',VERSION=9,MAX=100,MAX_FILE=3000000;
  function fail(message){throw Error(message)}
  function validName(value){if(typeof value!=='string')fail('Nom de partie invalide.');const name=value.trim();if(!name||name.length>60||/[\u0000-\u001f\u007f]/.test(name))fail('Choisissez un nom de 1 à 60 caractères.');return name}
  function iso(s){if(typeof s!=='string'||s.length!==24||!Number.isFinite(Date.parse(s))||new Date(s).toISOString()!==s)fail('Date de sauvegarde invalide.');return s}
@@ -9073,7 +9139,7 @@ const SOLO=(()=>{
   const mapId=geo.id,mapRevision=geo.revision;
   function parcel(value){if(!Number.isInteger(value)||value<0||value>=geo.total)fail('Parcelle de fondation invalide.');const p=geo.inspect(value);if(!p||p.water)fail('La parcelle de fondation est en eau.');return value}
   function normalize(s){
-   if(!s||typeof s!=='object'||s.kind!==TYPE||![1,2,3,4,5,6,7,VERSION].includes(s.schemaVersion))fail('Format de sauvegarde incompatible.');
+   if(!s||typeof s!=='object'||s.kind!==TYPE||![1,2,3,4,5,6,7,8,VERSION].includes(s.schemaVersion))fail('Format de sauvegarde incompatible.');
    if(typeof s.id!=='string'||!/^[a-f0-9]{32}$/.test(s.id))fail('Identifiant de partie invalide.');
    if(!Number.isSafeInteger(s.revision)||s.revision<1)fail('Révision de partie invalide.');
    if(s.world?.id!==mapId||s.world?.revision!==mapRevision)fail('Cette sauvegarde correspond à une autre version du continent.');
@@ -9097,7 +9163,7 @@ const SOLO=(()=>{
    return {kind:TYPE,schemaVersion:VERSION,id:s.id,revision:s.revision,name:validName(s.name),createdAt,updatedAt,world:{id:mapId,revision:mapRevision},state};
   }
   function read(){
-   let raw,version=VERSION;try{raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(V7_KEY);version=7}if(raw===null){raw=storage.getItem(V6_KEY);version=6}if(raw===null){raw=storage.getItem(V5_KEY);version=5}if(raw===null){raw=storage.getItem(V4_KEY);version=4}if(raw===null){raw=storage.getItem(V3_KEY);version=3}if(raw===null){raw=storage.getItem(PREVIOUS_KEY);version=2}if(raw===null){raw=storage.getItem(LEGACY_KEY);version=2}if(raw===null){raw=storage.getItem(EARLY_KEY);version=1}}catch{fail('Le navigateur ne permet pas de lire les sauvegardes locales.')}
+   let raw,version=VERSION;try{raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(V8_KEY);version=8}if(raw===null){raw=storage.getItem(V7_KEY);version=7}if(raw===null){raw=storage.getItem(V6_KEY);version=6}if(raw===null){raw=storage.getItem(V5_KEY);version=5}if(raw===null){raw=storage.getItem(V4_KEY);version=4}if(raw===null){raw=storage.getItem(V3_KEY);version=3}if(raw===null){raw=storage.getItem(PREVIOUS_KEY);version=2}if(raw===null){raw=storage.getItem(LEGACY_KEY);version=2}if(raw===null){raw=storage.getItem(EARLY_KEY);version=1}}catch{fail('Le navigateur ne permet pas de lire les sauvegardes locales.')}
    if(raw===null)return [];
    let v;try{v=JSON.parse(raw)}catch{fail('Le registre de sauvegardes est illisible. Il est conservé sans modification.')}
    if(!v||v.schemaVersion!==version||!Array.isArray(v.saves)||v.saves.length>MAX||v.saves.some(s=>s?.schemaVersion!==version))fail('Registre de sauvegardes incompatible. Il est conservé sans modification.');
@@ -9238,7 +9304,7 @@ if(d.eco){tab8=d.eco;gameTab='Economy'}
 if(d.site){gameSelection=+d.site;gameCenter04=TLGAME.coords(gameSelection);gameTab='Selection';gameMapMode='local'}
 if(d.market)market8=+d.market
 if(d.zoom)zoom8=Math.min(4,Math.max(.5,zoom8+.5*d.zoom))
-if('layer'in d)layer8=layer8===''?'Fertilité':layer8==='Fertilité'?'Travail':''
+if('layer'in d)layer8=layer8===''?'Fertilité':layer8==='Fertilité'?'Travail':layer8==='Travail'?'Passages':''
 renderGame(record)})
 
  app.querySelectorAll('[data-game-tab]').forEach(b=>b.onclick=()=>{gameTab=gameTab===b.dataset.gameTab?'map':b.dataset.gameTab;renderGame(record)});
@@ -9280,13 +9346,13 @@ function settlementView(canvas,s){
 }
 let districtCache04=null;
 function districtImage04(s,bounds,scale,region){
- const d=district04(s,bounds), key=JSON.stringify([d.left,d.top,d.w,d.h,scale,region,Math.floor(s.hamlet.month%12/3),d.cells,d.deposits]);
+ const d=district04(s,bounds), key=JSON.stringify([d.left,d.top,d.w,d.h,scale,region,Math.floor(s.hamlet.month%12/3),d.cells,d.deposits,layer8==='Passages']);
  if(districtCache04?.key===key)return districtCache04.canvas;
  // Cache only one viewport at a time; terrain, camera and cursor remain independent.
  const cvs=document.createElement('canvas'),ss=Math.min(1,scale/160);
  cvs.width=Math.max(1,Math.ceil(d.w*160*ss));cvs.height=Math.max(1,Math.ceil(d.h*160*ss));
  const g=cvs.getContext('2d');g.scale(ss,ss);
- A8.drawDistrict(g,d.cells,d.w,d.h,{x:d.left,y:d.top},region,Math.floor(s.hamlet.month%12/3),d.deposits);
+ A8.drawDistrict(g,d.cells,d.w,d.h,{x:d.left,y:d.top},region,Math.floor(s.hamlet.month%12/3),d.deposits,layer8==='Passages');
  districtCache04={key,canvas:cvs,left:d.left,top:d.top,w:d.w,h:d.h};
  return cvs
 }
