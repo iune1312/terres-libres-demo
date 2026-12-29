@@ -184,7 +184,7 @@ body{background:radial-gradient(ellipse at 75% 25%,#35483a,#172921 70%);font-fam
 /* TL08.4: contrast of save tiles on the dark home menu */
 .save-list .tile h3,.save-list .tile p{color:#f1e4c4}.save-list .tile p.muted{color:#c3ccb3}.save-list .tile .status{color:#47351e}
 .build-progress85{height:10px;border:1px solid #635d4b;border-radius:4px;background:#1a2c25;overflow:hidden;margin:.6rem 0}.build-progress85 span{display:block;height:100%;background:#cbb27b}.team-build85{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}.team-build85 button{flex:1 1 74px;min-width:0}.team-build85 button[aria-pressed=true]{background:#dfc083;color:#253124}.e8 .action-reason{color:#e5bba2}
-</style></head><body><div class="shell"><header class="top"><a class="brand" href="#accueil" aria-label="Accueil Terres Libres"><span class="mark"><span class="tl-icon" aria-hidden="true" style="--ix:0%;--iy:100%"></span></span>Terres Libres</a><span class="version">Version HTML · TL-08.8</span></header>
+</style></head><body><div class="shell"><header class="top"><a class="brand" href="#accueil" aria-label="Accueil Terres Libres"><span class="mark"><span class="tl-icon" aria-hidden="true" style="--ix:0%;--iy:100%"></span></span>Terres Libres</a><span class="version">Version HTML · TL-08.9</span></header>
 <main id="app" style="display:contents"></main><footer class="footer"><span>Terres Libres — Simulation historique</span><button class="text-btn" data-route="credits">À propos du projet</button></footer></div>
 <script>
 const TL06 = (() => {
@@ -458,7 +458,7 @@ const TL06 = (() => {
 })();;
 </script><script>
 'use strict';
-const APP_VERSION='TL-08.8', BASE='https://iune1312.github.io/terres-libres-demo/';
+const APP_VERSION='TL-08.9', BASE='https://iune1312.github.io/terres-libres-demo/';
 const app=document.getElementById('app');
 const ROUTES=['accueil','solo','multijoueur','ateliers','options','credits','sauvegardes','nouvelle','partie','personnage'];
 const defaults={scale:'1',contrast:'normal',motion:'system'};let options={...defaults};
@@ -1433,7 +1433,14 @@ function plotLayout(s,x,y){
  const setback=f.type==='none'?16:f.type==='place'?2:rural?8:3;
  let depth=fp.depth;
  let count=fp.count;
- let span=Math.min(b-a,fp.span);a=(P-span)/2;b=a+span;
+ const leftParty=compatible(s,x,y,startDir),rightParty=compatible(s,x,y,endDir);
+ let span=Math.min(b-a,fp.span);
+ if(!rural&&!noble&&!tower&&level>=3&&(leftParty||rightParty)){
+  if(leftParty&&rightParty&&level>=5)span=b-a;
+  const slack=b-a-span;
+  a+=leftParty&&!rightParty?0:rightParty&&!leftParty?slack:slack/2;
+ }else a+=(b-a-span)/2;
+ b=a+span;
  if(noble){a+=4;b-=4;span=b-a}
  let floorBase=fp.floors;
  let out=[],cursor=a;const random=rng(seed);
@@ -1443,7 +1450,7 @@ function plotLayout(s,x,y){
   let finish=i===count-1?b:morph?cursor+22+((b-a)-22*count)*weights[i]/weightSum:a+(b-a)*(i+1)/count+(random()-.5)*8;
   let gap=fp.gap,w=finish-cursor-gap,mid=(cursor+finish)/2;
   let d=depth+(random()-.5)*(morph?18:8);
-  let localSetback=setback+(morph&&i%3===1?2+seedAt(x,y,i+17)%4:0);
+  let localSetback=setback+(morph&&i%3===1&&!(i===0&&leftParty)&&!(i===count-1&&rightParty)?2+seedAt(x,y,i+17)%4:0);
   let cross=(u+v>0)?P-localSetback-d/2:localSetback+d/2;
   let cx=x*P+(horiz?mid:cross),cy=y*P+(horiz?cross:mid);
   let floors=clamp(floorBase+(level>5&&i%2&&(seed%3===0)?1:0),1,5);
@@ -1503,6 +1510,109 @@ function groundWear(g,x,y,rx,ry,seed,strength=.75){
  let grad=g.createRadialGradient(x,y,0,x,y,Math.max(rx,ry));grad.addColorStop(0,'rgba(151,115,75,'+strength+')');grad.addColorStop(.54,'rgba(151,115,75,'+(strength*.6)+')');grad.addColorStop(1,'rgba(151,115,75,0)');g.fillStyle=grad;g.fillRect(x-rx-1,y-ry-1,2*rx+2,2*ry+2);
  for(let j=0;j<40;j++){let px=x+(r()-.5)*rx*2,py=y+(r()-.5)*ry*2;g.fillStyle=j%2?'#67533530':'#d6bc8b33';g.fillRect(px,py,1+r()*1.4,.8+r());}g.restore();
 }
+/* TL-08.9: one read-only interface between the cadastral landscape and
+   the public realm. All quantities are renderer coordinates (160 = 25 m).
+   Do not create occupancy, resources, rights, or fabricated buildings. */
+const CARD89=[0,2,4,6],urbanHouse89=c=>isHome(c)&&c.family!=='rural'&&c.level>=3&&!c.productiveOnly;
+const opposite89=d=>(d+4)%8;
+function monumentEdge89(s,x,y,d){
+ const n=neighbor(s,x,y,d);if(!n?.mon87)return false;
+ const p=n.mon87,t=MON87[p.type],face=opposite89(d);
+ if(t.kind==='port')return portEdge(portData88(pseudoPort88(n)),face)==='land';
+ if(n.legacyRole==='gate'){const z=n.legacyRoleDir??p.dir;return face===(4+2*z)%8||face===2*z;}
+ if(['wall','square','round','garden'].includes(n.legacyRole)||t.kind==='fort'&&t.role!=='gate')return false;
+ if(t.family==='civil'&&t.root)return true;
+ return !!t.root&&p.x===x+DIRS[d][0]&&p.y===y+DIRS[d][1]&&face===(4+2*p.dir)%8;
+}
+function edgeFront89(s,x,y,d){
+ const c=at(s,x,y),n=neighbor(s,x,y,d),[u,v]=DIRS[d];
+ if(urbanHouse89(c?.frontages?.[d]))return 'integrated';
+ if(urbanHouse89(n))return front(s,x+u,y+v).dir===opposite89(d)?'house':'boundary';
+ if(isYard(n)&&urbanHouse89(s.cells[n.ownerRoad]?.frontages?.[n.side]))return 'boundary';
+ if(isPlace(n)&&linked(s,x,y,d))return 'square';
+ if(monumentEdge89(s,x,y,d))return 'monument';
+ return null;
+}
+function urbanStreet89(s,x,y){
+ const c=at(s,x,y);if(!isRoad(c))return false;
+ return CARD89.some(d=>edgeFront89(s,x,y,d));
+}
+function streetFabric89(s,x,y){
+ const c=at(s,x,y);if(!isRoad(c))return null;
+ const surface=parcelSurface(s,x,y),links=ports(s,x,y);
+ const edges=CARD89.map(dir=>({dir,kind:edgeFront89(s,x,y,dir)})).filter(e=>e.kind);
+ const streets=links.filter(d=>!(d%2)&&isRoad(neighbor(s,x,y,d))).map(d=>{const [u,v]=DIRS[d];return {d,urban:urbanStreet89(s,x+u,y+v)}});
+ const junction=links.length>=3&&!links.some(d=>d%2);
+ const developed=streets.filter(e=>e.urban).length;
+ // Only a genuinely urban crossroads/square is mineralized in its entirety.
+ // A paved country lane, adjacent farm, or diagonal clearance is not a square.
+ const full=surface.material==='paved'&&!links.some(d=>d%2)&&(
+   edges.some(e=>e.kind==='square')||
+   edges.some(e=>e.dir===0)&&edges.some(e=>e.dir===4)||
+   edges.some(e=>e.dir===2)&&edges.some(e=>e.dir===6)||
+   junction&&edges.length+developed>=2);
+ return {material:surface.material,edges,links,full,junction,developed};
+}
+function strip89(x,y,dir,depth,start=0,end=P){
+ const X=x*P,Y=y*P;return dir===0?[X+start,Y,end-start,depth]:dir===4?[X+start,Y+P-depth,end-start,depth]:dir===6?[X,Y+start,depth,end-start]:[X+P-depth,Y+start,depth,end-start];
+}
+function streetGround89(g,s,x,y){
+ const c=at(s,x,y),f=streetFabric89(s,x,y),X=x*P,Y=y*P;
+ if(f.full){groundPatch(g,X,Y,P,P,f.material,seedAt(x,y,890));g.fillStyle='#ded1b622';g.fillRect(X,Y,P,P);return}
+ // Connect the public edge to the carriageway rather than laying a path
+ // through grass toward every single house. Keep quiet edges and rural verges.
+ for(const e of f.edges){
+  let depth=P/2,material=f.material;
+  // A junction's buildings are squeezed toward the corners; the whole
+  // side is still public ground, but the road painter keeps the real width.
+  const r=strip89(x,y,e.dir,depth);groundPatch(g,...r,material,seedAt(x,y,891+e.dir));if(material==='paved'){g.fillStyle='#ded1b622';g.fillRect(...r)}
+ }
+ // Existing rural frontage foundations remain dirt; no full paving.
+ if(hasFrontages(c))for(const q of roadFrontageLayout(s,x,y)){
+  if(f.edges.some(e=>e.dir===q.sideRoad))continue;
+  const b=footprint(q);groundPatch(g,b.l-2,b.t-2,b.r-b.l+4,b.b-b.t+4,'earth',seedAt(x,y,892));
+ }
+}
+function homeFront89(g,s,x,y){
+ const c=at(s,x,y),f=front(s,x,y),surface=parcelSurface(s,x,y);
+ if(!urbanHouse89(c)||!['road','place'].includes(f.type)||surface.policy!=='auto')return;
+ const [u,v]=DIRS[f.dir],n=neighbor(s,x,y,f.dir),cover=isRoad(n)?parcelSurface(s,x+u,y+v).material:ownPlaceCover(s,x+u,y+v);
+ // A 1.1–2.2 m threshold matching the street; rear garden keeps its own surface.
+ const qs=plotLayout(s,x,y).filter(q=>q.main);if(!qs.length)return;
+ let depth=Math.max(9,...qs.map(q=>{let b=footprint(q);return f.dir===0?b.t-y*P:f.dir===4?(y+1)*P-b.b:f.dir===6?b.l-x*P:(x+1)*P-b.r}))+3;
+ groundPatch(g,...strip89(x,y,f.dir,Math.min(14,depth)),cover,seedAt(x,y,894));
+}
+function streetThreshold89(g,s,x,y,d,surface){
+ const c=at(s,x,y),n=neighbor(s,x,y,d),[u,v]=DIRS[d];if(!isHome(c)||!isRoad(n))return;
+ if(urbanHouse89(c))return; // broad public apron, not an isolated spur.
+ const X=(x+.5)*P,Y=(y+.5)*P;
+ g.lineCap='butt';g.strokeStyle=groundFill(g,surface.access);g.lineWidth=c.family==='rural'?9:14;g.beginPath();g.moveTo(X+u*P*.43,Y+v*P*.43);g.lineTo(X+u*P,Y+v*P);g.stroke();
+}
+function heritageSurface89(s,x,y,c){
+ const d=MON87[c.mon87.type],role=c.legacyRole;
+ if(d.kind==='port')return null;
+ if(role==='garden'||d.kind==='garden')return 'garden';
+ if(['wall','square','round'].includes(role)||d.kind==='fort'&&d.role!=='gate')return 'wall';
+ if(role==='paved'||c.mon87.type==='court.paved')return 'paved';
+ // Monumental courtyards are not all town squares. Military service yards,
+ // stable/working courts and rural monastic grounds keep permeable surfaces.
+ if(['court','store','smithy','kitchen','barracks','stable','well'].includes(role))return role==='well'&&c.paved88?'paved':'gravel';
+ if(['gate','road'].includes(role)||d.role==='gate')return c.paved88?'paved':'gravel';
+ if(d.family==='civil'||d.kind==='court'&&c.paved88)return 'paved';
+ if(d.kind==='plan')return c.paved88?'paved':'gravel';
+ return c.paved88?'paved':'gravel';
+}
+function inspectFabric89(cells,w,h,origin){
+ const prev=[W,H,originX04,originY04];W=w;H=h;originX04=origin.x;originY04=origin.y;
+ try{const s={cells,disabled:new Set(),alleys:new Set()};return cells.map((c,i)=>{
+  let [x,y]=cellXY(i);
+  if(isRoad(c))return {...streetFabric89(s,x,y),buildings:roadFrontageLayout(s,x,y).map(q=>({...q,rect:footprint(q)}))};
+  if(isHome(c))return {front:front(s,x,y),surface:parcelSurface(s,x,y),party:CARD89.filter(d=>compatible(s,x,y,d)),buildings:plotLayout(s,x,y).map(q=>({...q,rect:footprint(q)}))};
+  if(c.mon87)return {surface:heritageSurface89(s,x,y,c)};
+  return c.kind==='agri'?{surface:parcelSurface(s,x,y)}:null;
+ })}finally{[W,H,originX04,originY04]=prev}
+}
+
 function drawGround(g,s,courts=makeUrbanCourts(s),transparent=false){
  const grass=groundFill(g,'grass'),soil=groundFill(g,'earth'),court=groundFill(g,'gravel'),stone=groundFill(g,'paved');
  if(!transparent){fillBox(g,0,0,W*P,H*P,grass);g.fillStyle='#6f906d40';g.fillRect(0,0,W*P,H*P)}
@@ -1515,12 +1625,11 @@ function drawGround(g,s,courts=makeUrbanCourts(s),transparent=false){
   }else if(isPlace(c)){groundPatch(g,X,Y,P,P,surface.material,seed);for(let d of [0,2,4,6])if(!isPlace(neighbor(s,x,y,d))){let [u,v]=DIRS[d];g.fillStyle='#7c7261';if(v)g.fillRect(X,Y+(v>0?P-2:0),P,2);else g.fillRect(X+(u>0?P-2:0),Y,2,P);}}
   else if(isRoad(c)){
    // Surface continuity follows the street's context, including intersections and turns.
-   if(surface.coverage==='parcel'&&surface.material==='paved'){fillBox(g,X,Y,P,P,stone);g.fillStyle='#c6b99b30';g.fillRect(X,Y,P,P);}
-   else if(hasFrontages(c)){for(let q of roadFrontageLayout(s,x,y)){let b=footprint(q);fillBox(g,b.l-2,b.t-2,b.r-b.l+4,b.b-b.t+4,soil);}}
+   streetGround89(g,s,x,y);
   }else if(isYard(c)){
    let h=s.cells[c.ownerRoad]?.frontages?.[c.side];if(h)groundPatch(g,X+1,Y+1,P-2,P-2,surface.material,seed);
   }else if(isHome(c)){
-   let f=front(s,x,y),rural=c.family==='rural';groundPatch(g,X+1,Y+1,P-2,P-2,surface.material,seed);
+   let f=front(s,x,y),rural=c.family==='rural';groundPatch(g,X+(rural?1:0),Y+(rural?1:0),P-(rural?2:0),P-(rural?2:0),surface.material,seed);homeFront89(g,s,x,y);
    if(c.family!=='rural'&&c.modules.includes('arcade')){
     let [u,v]=DIRS[f.dir];if(v)fillBox(g,X,Y+(v>0?P-13:0),P,13,groundFill(g,surface.access));else fillBox(g,X+(u>0?P-13:0),Y,13,P,groundFill(g,surface.access));
    }
@@ -1532,14 +1641,12 @@ function drawGround(g,s,courts=makeUrbanCourts(s),transparent=false){
  // The side of a road parcel includes legitimate accesses toward the carriageway.
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
   let h=at(s,x,y);if(!isHome(h))continue;let f=front(s,x,y);if(f.type!=='road')continue;
-  let [u,v]=DIRS[f.dir],X=(x+.5)*P,Y=(y+.5)*P,roadCell=neighbor(s,x,y,f.dir),p0=[X+u*P*.43,Y+v*P*.43],p1=[X+u*P,Y+v*P];
-  g.lineCap='butt';g.strokeStyle=groundFill(g,parcelSurface(s,x,y).access);g.lineWidth=h.family==='rural'?9:14;g.beginPath();g.moveTo(...p0);g.lineTo(...p1);g.stroke();
-  if(h.family!=='rural'&&parcelSurface(s,x+u,y+v).material==='paved'){g.strokeStyle=stone;g.lineWidth=13;g.beginPath();let bx=X+u*(P*.5+7),by=Y+v*(P*.5+7);g.moveTo(bx-v*P/2,by-u*P/2);g.lineTo(bx+v*P/2,by+u*P/2);g.stroke();}
+  streetThreshold89(g,s,x,y,f.dir,parcelSurface(s,x,y));
  }
  let paths=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(isRoad(at(s,x,y))){let c=at(s,x,y);for(const pts of pathSamples(s,x,y))paths.push({pts,c,surface:parcelSurface(s,x,y)});}
  // Add monument entrance arms to the same road paths before shadow/fill.
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let c=at(s,x,y);if(!isRoad(c))continue;
-  for(let d of [0,2,4,6]){let n=neighbor(s,x,y,d);if(!n?.mon87||!MON87[n.mon87.type].root)continue;const q=n.mon87,[dx,dy]=DIRS[d];if(PORT88[q.type]){if(portEdge(portData88({type:q.type,mon87:q}),(d+4)%8)!=='land')continue}else if(q.x!==x+dx||q.y!==y+dy||(4+2*q.dir)%8!==(d+4)%8)continue;
+  for(let d of [0,2,4,6]){let n=neighbor(s,x,y,d);if(!n?.mon87||!monumentEdge89(s,x,y,d))continue;const q=n.mon87,[dx,dy]=DIRS[d];if(!PORT88[q.type]&&n.legacyRole!=='gate'&&(q.x!==x+dx||q.y!==y+dy||(4+2*q.dir)%8!==(d+4)%8))continue;
    let [u,v]=DIRS[d],X=(x+.5)*P,Y=(y+.5)*P,w=roadWidth(c);
    paths.push({pts:[[X,Y,w],[X+u*P/2,Y+v*P/2,w]],c,surface:parcelSurface(s,x,y)});
   }
@@ -1552,7 +1659,7 @@ function drawGround(g,s,courts=makeUrbanCourts(s),transparent=false){
  // so rounded junction caps do not protrude over the market square.
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(isPlace(at(s,x,y))){
   let X=x*P,Y=y*P;groundPatch(g,X,Y,P,P,parcelSurface(s,x,y).material,seedAt(x,y));
-  for(let d of [0,2,4,6]){let n=neighbor(s,x,y,d),[u,v]=DIRS[d];if(isPlace(n)||isRoad(n)&&linked(s,x+u,y+v,(d+4)%8))continue;g.fillStyle=parcelSurface(s,x,y).material==='paved'?'#827866':'#8c805b65';if(v)g.fillRect(X,Y+(v>0?P-1.6:0),P,1.6);else g.fillRect(X+(u>0?P-1.6:0),Y,1.6,P);}
+  for(let d of [0,2,4,6]){let n=neighbor(s,x,y,d),[u,v]=DIRS[d];if(isPlace(n)||isRoad(n)&&linked(s,x+u,y+v,(d+4)%8)||urbanHouse89(n)&&front(s,x+u,y+v).dir===(d+4)%8)continue;g.fillStyle=parcelSurface(s,x,y).material==='paved'?'#827866':'#8c805b65';if(v)g.fillRect(X,Y+(v>0?P-1.6:0),P,1.6);else g.fillRect(X+(u>0?P-1.6:0),Y,1.6,P);}
  }
  // Sparse village vegetation and clusters outside the town only. No tree on a carriageway.
 }
@@ -6997,8 +7104,8 @@ function legacyGround88(g,s,x,y,c){
    return
  }
  if(role==='garden'||d.kind==='garden'){fillBox(g,x*P,y*P,P,P,groundFill(g,'paved'));groundPatch(g,x*P+12,y*P+12,P-24,P-24,'mixed',seedAt(x,y,431));return}
- const urban=d.family==='civil'||d.kind==='plan'||d.kind==='fort'||c.paved88||['court','paved','gate','road','well'].includes(role);
- groundPatch(g,x*P,y*P,P,P,urban?'paved':'gravel',seedAt(x,y,430))
+ const material=heritageSurface89(s,x,y,c);
+ groundPatch(g,x*P,y*P,P,P,material,seedAt(x,y,430))
 }
 function legacyObjects88(g,s,c,region,objects){
  const p=c.mon87,d=MON87[p.type];
@@ -7576,7 +7683,7 @@ function validateTrade84(cells,w,h,origin,x,y,side,id){
  try{const state={cells,disabled:new Set(),alleys:new Set(),fabricLinks:new Set()};const a=x-origin.x,b=y-origin.y;return roadAccess(state,a,b)&&ecSurface(state,idx(a,b),side)>=ECON[id].min}
  finally{[W,H,originX04,originY04]=prev}
 }
-return {legacy88,portDefs:PORT,portFacing,portEdge,portLink,groundFill,drawTree,groundWear,drawBuilding,image,drawDistrict,validateDistrict04,RURAL,RRES,PROCESS_RECIPES,ruralMaxLevel,rgroup,ECON,RES,INDUSTRY_EXTENSION,validateTrade84}
+return {inspectFabric89,legacy88,portDefs:PORT,portFacing,portEdge,portLink,groundFill,drawTree,groundWear,drawBuilding,image,drawDistrict,validateDistrict04,RURAL,RRES,PROCESS_RECIPES,ruralMaxLevel,rgroup,ECON,RES,INDUSTRY_EXTENSION,validateTrade84}
 
 })();
 const rural8=A8.RURAL, entries=Object.entries, keys=Object.keys, sum8=a=>a.reduce((x,y)=>x+y,0), alias8={champ:'agri.field',bois:'land.wood',pierre:'prod.quarry',grenier:'store.granary'}, kind8=p=>alias8[p.type]||p.type
@@ -7704,6 +7811,30 @@ function roadNetwork04(s){
 function transport04(s,k,network){
   return Number.isInteger(k)&&[k,...neighbors04(k)].some(n=>network.has(n)&&s.hamlet.plots.some(p=>p.parcelId===n&&p.type==='chemin'&&lev04(p)>=2))?2:1
 }
+function fabricDetail89(s,p){
+ if(!isUrban04(p))return '';
+ const map=occupied04(s),k=p.parcelId,{x,y}=TLGAME.coords(k),d=district04(s,{sx:x,sy:y,ex:x+1,ey:y+1});
+ const cell=(y-d.top)*d.w+x-d.left,q=A8.inspectFabric89(d.cells,d.w,d.h,{x:d.left,y:d.top})[cell];
+ const side=['Nord','Nord-est','Est','Sud-est','Sud','Sud-ouest','Ouest','Nord-ouest'];
+ const mat={earth:'Terre battue',gravel:'Empierrement',paved:'Pavage',grass:'Sol naturel',mixed:'Sol mixte'};
+ let text='';
+ if(p.type==='chemin'&&q){
+   const types={integrated:'Façade intégrée',house:'Maison riveraine',square:'Place',monument:'Monument',boundary:'Limite bâtie (sans entrée)'};
+   text='<p>'+esc(mat[q.material]||q.material)+' · '+(q.full?'espace public continu sur la parcelle':q.edges.length?'raccords sur les côtés bâtis':'accotements naturels')+'</p>'+
+   (q.edges.length?'<ul>'+q.edges.map(e=>'<li>'+side[e.dir]+' · '+types[e.kind]+'</li>').join('')+'</ul>':'<p>Aucune façade urbaine directement riveraine.</p>');
+   const eligible=neighbors04(k).map(n=>map.get(n)).filter(h=>h?.type==='maison'&&lev04(h)>=3&&family04(h)!=='rural'&&h.street04===undefined);
+   if(eligible.length)text+='<h4>Aligner les logements riverains</h4>'+eligible.map(h=>{const a=TLGAME.coords(h.parcelId);return gameActionButton(geo,s,{type:'urban04',op:'frontage',k:h.parcelId,value:k},'Planifier la façade · '+a.x+', '+a.y,'3 bois · 2 pierre · chantier individuel')}).join('');
+ }else if(p.type==='maison'){
+   if(p.street04!==undefined){const a=TLGAME.coords(p.street04);text='<p>Façade intégrée à la rue '+a.x+', '+a.y+'. La parcelle arrière reste la cour du même logement.</p>'}
+   else if(q?.front)text='<p>'+(q.front.type==='none'?'Sans façade sur une voie ou une place.':(q.front.type==='place'?'Place':'Rue')+' · façade '+side[q.front.dir])+'. '+(q.party?.length?q.party.length+' côté(s) propice(s) à la mitoyenneté.':'Bâti indépendant.')+'</p>';
+   text+='<p>La densité dépend du niveau et de la famille architecturale. Les corps de bâtiment dessinés ne créent pas de capacité de logement supplémentaire.</p>';
+ }else{
+   const counts=neighbors04(k).map(n=>map.get(n)?.type);
+   text='<p>'+counts.filter(n=>n==='chemin').length+' voie(s) riveraine(s) · '+counts.filter(n=>n==='maison').length+' parcelle(s) résidentielle(s) riveraine(s).</p>';
+ }
+ return text?box8('Insertion urbaine',text):'';
+}
+
 function detail04(s,p){
   const map=occupied04(s),n=lev04(p),buttons=(op,choices,current)=>Object.entries(choices).filter(([v])=>v!==current).map(([v,label])=>btn(op,label,v)).join('');
   const btn=(op,label,value)=>{const a={type:'urban04',op,k:p.parcelId,value},cost=cost04(p,op,value),detail=[cost.wood?cost.wood+' bois':'',cost.stone?cost.stone+' pierre':'',cost.labour+' travail'].filter(Boolean).join(' · ');
@@ -7722,7 +7853,7 @@ function detail04(s,p){
     if(n>=3&&family04(p)!=='rural'){body+='<details><summary>'+(p.activity04?'Reconvertir le local':'Installer un commerce')+'</summary>';for(const [id,d] of Object.entries(homeTrade84))if(id!==p.activity04)body+=btn('trade',d.name+' · '+fmt8(d.inputs)+' → '+fmt8(d.outputs),id);body+='</details><p>Rez-de-chaussée aménagé : 4 places de logement en moins. La transformation et les transports utilisent les équipes du domaine.</p>'}else body+='<p>Un commerce nécessite un logement urbain de niveau 3 desservi par une rue ou une place.</p>';
   }
   body+='<h4>Revêtement</h4>'+buttons('surface',URBAN04.surfaces,surface04(p));
-  return box8(p.type==='maison'?'Habitat et densité':p.type==='chemin'?'Voirie':'Place publique',body)
+  return box8(p.type==='maison'?'Habitat et densité':p.type==='chemin'?'Voirie':'Place publique',body)+fabricDetail89(s,p)
 }
 
 const crewNames=['Culture','Élevage','Extraction','Transformation','Convoi']
@@ -7996,9 +8127,9 @@ function district04(s,visible){
    else if(p?.type==='chemin')c={kind:'road',level:roadVisual85(lev04(p)),width:width04(p),template:'auto',rotation:0,mask:null,streets:[],arms:{},frontages:{},surfacePolicy:surface04(p),landOwner:'commun'};
    else if(p?.mon87){
      const a=TLGAME.coords(p.parcelId),big=BIG88[p.type],d=MON87[p.type];
-     let legacyRole=null;if(big?.kind==='plan'){const role=OLD88.parts(p.type,p.mon87.dir).find(q=>!q.spec&&q.at[0]===x-a.x&&q.at[1]===y-a.y);legacyRole=role?.role??null}
+     let legacyRole=null,legacyRoleDir=null;if(big?.kind==='plan'){const role=OLD88.parts(p.type,p.mon87.dir).find(q=>!q.spec&&q.at[0]===x-a.x&&q.at[1]===y-a.y);legacyRole=role?.role??null;legacyRoleDir=role?.dir??null}
      if(!apron88.has(p.parcelId))apron88.set(p.parcelId,cells88(p).some(k=>neighbors04(k).some(n=>map.get(n)?.type==='place'||map.get(n)?.type==='chemin'&&lev04(map.get(n))>=3)));const paved88=apron88.get(p.parcelId);
-     c={kind:'monument87',monId:p.mon87.group,legacy88:!!big,legacyRole,paved88,mon87:{...p.mon87,type:p.type,x:a.x-left,y:a.y-top,stone:big?.stone||'limestone',roof:big?.roof||'slate'}};
+     c={kind:'monument87',monId:p.mon87.group,legacy88:!!big,legacyRole,legacyRoleDir,paved88,mon87:{...p.mon87,type:p.type,x:a.x-left,y:a.y-top,stone:big?.stone||'limestone',roof:big?.roof||'slate'}};
    }
    else if(p?.type==='place')c={kind:'place',level:1,surfacePolicy:surface04(p),landOwner:'commun'};
    else if(p?.v){c={kind:'agri',type:kind8(p),variant:p.v,level:p.level,dir:p.dir,herd:p.herd,age:Math.min(3,Math.floor(p.age/12)),landOwner:'commun'};if(recipe8(p)?.deposit)deposits[cells.length]={key:recipe8(p).deposit,remaining:p.left,initial:Math.max(120,p.left)}}
@@ -8013,7 +8144,7 @@ function district04(s,visible){
    const ri=v*w+u,r=cells[ri];if(r.kind!=='road')continue;
    const side=y<q.y?0:x>q.x?2:y>q.y?4:6;
    r.frontages[side]={...cells[i],architecturePolicy:'manual'};
-   cells[i]={kind:'yard',ownerRoad:ri,side,landOwner:'commun',rural:family04(p)==='rural'};
+   cells[i]={kind:'yard',ownerRoad:ri,side,landOwner:'commun',rural:family04(p)==='rural',surfacePolicy:surface04(p)};
  }
  return {cells,w,h,left,top,deposits}
 }
@@ -8025,7 +8156,7 @@ function validateFrontages04(s){
  for(const k of roads){const {x,y}=TLGAME.coords(k),d=district04(s,{sx:x,sy:y,ex:x+1,ey:y+1});
   check8(A8.validateDistrict04(d.cells,d.w,d.h,{x:d.left,y:d.top},x,y),'Ce tracé ne laisse plus la place aux façades existantes.')}
 }
-/* TL-08.8: alterations share the exact same crew, stock, escrow and progress
+/* TL-08.9: alterations share the exact same crew, stock, escrow and progress
    register as construction. Buildings remain on the cadastral map until commit. */
 /* One contract and one owner per historical monument; the whole cadastral
    footprint is derived, never trusted from a save or duplicated into assets. */
