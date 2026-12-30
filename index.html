@@ -458,7 +458,7 @@ const TL06 = (() => {
 })();;
 </script><script>
 'use strict';
-const APP_VERSION='TL-08.15', BASE='https://iune1312.github.io/terres-libres-demo/';
+const APP_VERSION='TL-08.16', BASE='https://iune1312.github.io/terres-libres-demo/';
 const app=document.getElementById('app');
 const ROUTES=['accueil','solo','multijoueur','ateliers','options','credits','sauvegardes','nouvelle','partie','personnage'];
 const defaults={scale:'1',contrast:'normal',motion:'system'};let options={...defaults};
@@ -7953,7 +7953,7 @@ function norm8(h,e,k){
  })
  const cargo=v.cargo.map(q=>{
   check8(q&&validResource8(q.r),'Livraison invalide');const lot={from:text8(q.from,120,'Origine de livraison invalide'),r:canonical84(q.r),n:int8(q.n,1,1000000000,'Lot vide'),eta:Math.max(0,int8(q.eta,-1000000,120000,'Délai invalide')),to:int8(q.to,-1,2,'Destination invalide')};
-  if(q.c!==undefined)lot.c=amount(q.c);if(q.k!==undefined)lot.k=int8(q.k,0,geo.total-1,'Origine invalide');
+  if(q.c!==undefined)lot.c=amount(q.c);if(q.k!==undefined)lot.k=int8(q.k,0,geo.total-1,'Origine invalide');if(q.born!==undefined)lot.born=int8(q.born,0,h.month,'Date du lot invalide');
   if(lot.to>=0)check8(lot.c!==undefined,'Export sans prix');
   if(q.seller812!==undefined){lot.seller812=int8(q.seller812,1,h.households.length,'Vendeur privé inconnu');check8(lot.to===-1&&lot.k!==undefined&&lot.c===undefined&&lot.n*price812(lot.r)<=1000000000,'Livraison privée invalide')}
   return lot
@@ -8015,8 +8015,12 @@ function tick8(s){
  let h=s.hamlet,e=h.e,m=h.month%12,cl=weather8(s,h.month),pop=TLGAME.population(h),before=h.stock.food
  let ox=h.plots.find(p=>p.v==='oxen'&&p.herd>=2&&!enterpriseSite815(h,p)&&!p.stop&&usable87(p)&&!activeWork87(h,p.parcelId)),boost=e.teams[0].gear&&ox&&get8(h,'fodder')>=2
  let budget=e.teams.map((t,i)=>t.n*(8+(i===0?boost?6:0:t.gear?4:0)+Math.min(3,Math.floor(t.xp/10))))
- e.teams.forEach(t=>t.days=0);let delivered=0
- e.cargo=e.cargo.filter(q=>{
+ e.teams.forEach(t=>t.days=0);let delivered=0,lostTransit816=0;
+ if(marketOn813(h)){
+  for(const q of e.cargo)lostTransit816+=ageCargo816(h,q);
+  e.cargo.sort((a,b)=>Number(foodStock816(b.r))-Number(foodStock816(a.r))||a.eta-b.eta||(a.born??0)-(b.born??0));
+  e.cargo=e.cargo.filter(q=>{const d=deliverCargo816(h,q,budget);delivered+=d.delivered;return d.keep});
+ }else e.cargo=e.cargo.filter(q=>{
  if(budget[4]<1)return true
  if(q.to<0&&q.eta<=0&&((q.seller812&&marketOn813(h))?marketUsed813(h)+q.n>marketCapacity813(h):sum8(Object.values(e.stock))+q.n>cap8(h)&&!['wood','stone','food'].includes(q.r)))return true
  budget[4]--;e.teams[4].days++;e.teams[4].xp++
@@ -8025,7 +8029,7 @@ function tick8(s){
  else if(q.seller812&&marketOn813(h)){if(!arriveMarket813(h,q))return true}
  else {if(q.r==='food'&&h.stock.food+q.n>TLGAME.storage(h)||!['wood','stone','food'].includes(q.r)&&sum8(Object.values(e.stock))+q.n>cap8(h)){q.eta=0;return true}if(q.seller812&&((['wood','stone'].includes(q.r)&&get8(h,q.r)+q.n>100000)||!receivePrivate812(h,q)))return true;put8(h,q.r,q.n)}
  delivered++;return false})
- const ship=(p,o,d=0)=>{const seller=workshopOwner812(h,p);for(let [r,n] of entries(o))if(n>0){goods815(h,p.parcelId,seller,'produced',r,n);e.cargo.push({from:siteName84(p)||TLGAME.BUILD[p.type].name,r:canonical84(r),n,eta:route8(s,p.parcelId).months+d,to:-1,k:p.parcelId,...(seller?{seller812:seller}:{})})}}
+ const ship=(p,o,d=0)=>{if(marketOn813(h)){lostTransit816+=ship816(s,p,o,d);return}const seller=workshopOwner812(h,p);for(let [r,n] of entries(o))if(n>0){goods815(h,p.parcelId,seller,'produced',r,n);e.cargo.push({from:siteName84(p)||TLGAME.BUILD[p.type].name,r:canonical84(r),n,eta:route8(s,p.parcelId).months+d,to:-1,k:p.parcelId,...(seller?{seller812:seller}:{})})}}
  let reserved=[0,0,0,0,0],plots=[...h.plots].sort((a,b)=>Number(!!b.dedicated)-Number(!!a.dedicated)||Number(!!b.first)-Number(!!a.first))
  for(let p of plots){
  let i=job8(p),v=p.v,t=kind8(p),q=recipe8(p),cost=q?.work||3
@@ -8040,12 +8044,12 @@ function tick8(s){
  if(i===0&&v==='fallow'){p.soil=Math.min(100,p.soil+2);p.status='Jachère';continue}
  if(i===0&&p.sown&&m>=8){p.sown=false;p.status='Moisson perdue';log8(h,p.status);continue}
  if(pool[i]<cost){p.status='Équipe insuffisante';continue}
- let out={},input={},mult=1
+ let out={},input={},patch816={},seed816=false
  if(t==='agri.field'){
- if(!p.sown){if(m>2){p.status='Semis en mars–mai';continue}input={grain:2};if(get8(h,'grain')<2+e.reserve){p.sown=false;p.status='Semences manquantes';continue}p.sown=true;p.status='Semé'}
+ if(!p.sown){if(m>2){p.status='Semis en mars–mai';continue}input={grain:2};if(!marketOn813(h)&&get8(h,'grain')<2+e.reserve){p.sown=false;p.status='Semences manquantes';continue}patch816.sown=true;seed816=true;p.status='Semé'}
  else if(m<5){p.status='En croissance';continue}
  else{let n=Math.round((22+p.soil*.34)*(cl==='Sec'&&!p.irrigated?.72:1)*(v==='rye'?1.04:1))+(s.character.background==='cultivateur'?3:0)
- out[['beans','peas'].includes(v)?'legumes':v==='hops'?'houblon':v==='barley'?'orge':v==='oats'?'fodder':'grain']=n;out.fodder=5;p.sown=false;p.soil=Math.min(100,Math.max(20,p.soil+(['beans','peas'].includes(v)?7:-6)))}
+ out[['beans','peas'].includes(v)?'legumes':v==='hops'?'houblon':v==='barley'?'orge':v==='oats'?'fodder':'grain']=n;out.fodder=5;patch816.sown=false;patch816.soil=Math.min(100,Math.max(20,p.soil+(['beans','peas'].includes(v)?7:-6)))}
  }else if(i===0){
  if(t==='agri.garden'&&m<9)out[v]=Math.max(3,Math.round(p.soil/10))*p.level
  else if(t==='agri.pasture'&&m<9)out.fodder=10*p.level
@@ -8054,30 +8058,34 @@ function tick8(s){
  else{p.status=p.age<12&&['agri.vine','agri.orchard'].includes(t)?'Plantation immature':'Hors saison';continue}
  }else if(i===1){
  if(!p.herd){p.status='Acheter du cheptel';continue}
- let feed=Math.ceil(p.herd/2);if(get8(h,'fodder')<feed){p.status='Fourrage manquant';continue}input.fodder=feed
- if(m===1&&p.herd>=2&&p.herd<animals8[v]*p.level)p.herd++
- out.manure=1;if(v==='sheep'&&m===2)out.wool=p.herd*3
- if(['hens','geese'].includes(v))out.eggs=p.herd
- if(['cattle','goats'].includes(v)&&m<8)out.milk=3*p.herd
+ let feed=Math.ceil(p.herd/2);if(!marketOn813(h)&&get8(h,'fodder')<feed){p.status='Fourrage manquant';continue}input.fodder=feed
+ const herd=p.herd+(m===1&&p.herd>=2&&p.herd<animals8[v]*p.level?1:0);patch816.herd=herd;
+ out.manure=1;if(v==='sheep'&&m===2)out.wool=herd*3
+ if(['hens','geese'].includes(v))out.eggs=herd
+ if(['cattle','goats'].includes(v)&&m<8)out.milk=3*herd
  }else if(q){
  if(v==='animal'&&(!ox||boost)){p.status='Attelage indisponible';continue}
  if(v==='wind'&&cl==='Sec'){p.status='Vent insuffisant';continue}
  input=q.inputs;out=q.outputs
  if(q.deposit&&p.left<out[q.deposit]){p.status='Épuisé';continue}
- if(q.deposit){p.left-=out[q.deposit];if(t==='land.wood')out={...out,tanin:1}}
+ if(q.deposit){patch816.left=p.left-out[q.deposit];if(t==='land.wood')out={...out,tanin:1}}
  }
  let missing=entries(input).filter(([r,n])=>get8(h,r)<n+(r==='grain'?e.reserve:0))
- if(marketOn813(h)&&q){if(!prepareInputs813(h,p,input,cost))continue}
+ if(marketOn813(h)){
+  const r=q&&primary816(p);if(!private814&&r&&outputRoom816(h,p,r,0,out[r]??out[keys(out)[0]]??1)<(out[r]??out[keys(out)[0]]??1)){p.status='Stock sur site saturé';continue}
+  if(i===0&&t!=='agri.field'&&keys(out).length&&entries(out).every(([r,n])=>!outputRoom816(h,p,canonical84(r),0,n))){p.status='Stock sur site saturé';continue}
+  if(!prepareInputs813(h,p,input,cost,{seed:seed816}))continue
+ }
  else{if(missing.length){p.status='Manque · '+fmt8(Object.fromEntries(missing));continue}
  if(!privateBatch812(h,p,input,cost))continue;for(let [r,n] of entries(input))put8(h,r,-n)}
- if(keys(out).length){out=wearOutput87(p,out);ship(p,out,q?.delay||0);p.status=fmt8(out)}
+ Object.assign(p,patch816);if(keys(out).length){out=wearOutput87(p,out);ship(p,out,q?.delay||0);p.status=fmt8(out)}
  if(!private814){e.teams[i].days+=cost;e.teams[i].xp++}pool[i]-=cost;p.lastWorked=h.month
- if(p.level>1&&q&&!q.deposit&&!workshopOwner812(h,p))for(let j=1;j<p.level&&pool[i]>=cost;j++){if(marketOn813(h)){if(!prepareInputs813(h,p,input,cost))break}else{if(!entries(input).every(([r,n])=>get8(h,r)>=n+(r==='grain'?e.reserve:0)))break;for(let [r,n] of entries(input))put8(h,r,-n)}ship(p,wearOutput87(p,q.outputs),q.delay||0);e.teams[i].days+=cost;pool[i]-=cost}
+ if(p.level>1&&q&&!q.deposit&&!workshopOwner812(h,p))for(let j=1;j<p.level&&pool[i]>=cost;j++){if(marketOn813(h)){const r=primary816(p),n=q.outputs[r]??q.outputs[keys(q.outputs)[0]]??1;if(outputRoom816(h,p,r,0,n)<n||!prepareInputs813(h,p,input,cost))break}else{if(!entries(input).every(([r,n])=>get8(h,r)>=n+(r==='grain'?e.reserve:0)))break;for(let [r,n] of entries(input))put8(h,r,-n)}ship(p,wearOutput87(p,q.outputs),q.delay||0);e.teams[i].days+=cost;pool[i]-=cost}
  }
  if(e.auto&&get8(h,'farine')>=8&&get8(h,'combustible')>=3&&!h.plots.some(p=>(p.type==='prod.bakery'||p.activity04==='boulangerie')&&!p.stop&&usable87(p)&&!activeWork87(h,p.parcelId))&&TLGAME.remaining(h)>0){put8(h,'farine',-8);put8(h,'combustible',-3);put8(h,'pain',9);h.labourUsed++;log8(h,'Cuisson domestique · 9 pains')}
  if(e.auto&&!marketOn813(h))for(let r of ['fish','milk','meat','eggs','vegetables','pain','repas','charcuterie','poissonprepare','fruit','apple','cheese','butter','dryfruit','honey','legumes','orge','grain']){
  let n=Math.max(0,Math.min(get8(h,r)-(r==='grain'?e.reserve:0),Math.min(pop*2,TLGAME.storage(h))-h.stock.food));put8(h,r,-n);put8(h,'food',n)}
- let lost=0;for(let r of ['fish','milk','meat','grapes','fruit','vegetables','eggs','pain']){let n=Math.floor(get8(h,r)*(h.plots.some(p=>p.type==='prod.cellar'&&usable87(p)&&!activeWork87(h,p.parcelId))?.08:.23));put8(h,r,-n);lost+=n}
+ let lost=lostTransit816;for(let r of ['fish','milk','meat','grapes','fruit','vegetables','eggs','pain']){let n=Math.floor(get8(h,r)*(h.plots.some(p=>p.type==='prod.cellar'&&usable87(p)&&!activeWork87(h,p.parcelId))?.08:.23));put8(h,r,-n);lost+=n;if(n&&marketOn813(h)&&marketGood813(r))goodFlow813(h,r,'lost',n)}
  for(let b of e.neighbors){
  if(!active8(h,b)){if(b.foundedAt===h.month+1)log8(h,'Fondation du hameau voisin de '+b.name);continue}
  if(m===5)b.grain+=b.fields*45
@@ -8149,7 +8157,7 @@ function dashboard8(s){
  let a=e.neighbors[market8]
  html=box8('Bourse · '+Number(e.money)+' deniers',known.map(({n,i})=>`<button data-market="${i}" class="${market8===i?'on8':''}">${esc(n.name)}</button>`).join('')+`<p>${Number(a.pop)} habitants · ${Number(a.fields)} champs · ${Number(a.coins)} d<br>Échanges par lots de 4. Prévoyez un convoi. Les réserves importées sont finies ; seules les marchandises disponibles sont affichées.</p>`)+box8('Comptoir de '+esc(a.name),entries(price8).filter(([r])=>(a[r]||0)>0||get8(h,r)>0).map(([r,c])=>row(item8(r)+' · vous : '+get8(h,r)+' · comptoir : '+Number(a[r]||0),(a[r]>=4?b('Acheter '+4*c+' d','trade',{r,buy:true,i:market8}):'')+(get8(h,r)>=4?b('Vendre '+4*c+' d','trade',{r,i:market8}):''))).join(''))
  }
- }else html=box8('Vivres avant consommation',e.past.map(p=>row(esc(p.date),Number(p.food)+' / '+Number(p.need))).join('')||'Avancez d’un mois')+box8('Journal des flux',e.logs.map(l=>'<p>'+esc(l)+'</p>').join(''))
+ }else html=balance816(s)+box8('Vivres avant consommation',e.past.map(p=>row(esc(p.date),Number(p.food)+' / '+Number(p.need))).join('')||'Avancez d’un mois')+box8('Journal des flux',e.logs.map(l=>'<p>'+esc(l)+'</p>').join(''))
  return '<div class="e8 tabs8">'+tabs.map(t=>link8(t)).join('')+'</div><div class="tl-dossier-grid">'+html+'</div>'
 }
 function tips8(s){
@@ -8986,6 +8994,91 @@ function drawProject85(g,j,x,y,cell,arms=[]){
  g.restore();
 }
 
+/* TL-08.16 — bounded logistics, seed access and economic diagnostics.
+   No supplementary wallets, stock ledgers or synthetic demand. */
+const foodStock816=r=>NEED813.staple.goods.includes(canonical84(r))||['farine','orge'].includes(canonical84(r));
+const perishable816=r=>PERISH813.has(canonical84(r));
+function stockRoom816(h,r){
+ r=canonical84(r);
+ if(r==='food')return Math.max(0,TLGAME.storage(h)-h.stock.food);
+ if(['wood','stone'].includes(r))return Math.max(0,100000-get8(h,r));
+ const cap=cap8(h),total=sum8(Object.values(h.e.stock));
+ let room=cap-total;
+ if(!foodStock816(r)){
+  const other=sum8(entries(h.e.stock).filter(([k])=>!foodStock816(k)).map(([,n])=>n));
+  room=Math.min(room,Math.floor(cap/2)-other);
+ }
+ // Keep bulky by-products from filling all of the non-food depots.
+ const feed=sum8(h.plots.filter(p=>job8(p)===1&&!p.stop&&usable87(p)).map(p=>Math.ceil(p.herd/2)));
+ if(r==='fodder')room=Math.min(room,Math.max(16,feed*4)-get8(h,r));
+ if(r==='manure')room=Math.min(room,Math.max(8,h.plots.filter(p=>job8(p)===0).length*2)-get8(h,r));
+ return Math.max(0,room);
+}
+function marketRoom816(h,r){
+ const cap=marketCapacity813(h),offers=h.market813.offers;
+ let room=cap-marketUsed813(h);
+ if(!foodStock816(r))room=Math.min(room,Math.floor(cap*2/3)-sum8(offers.filter(o=>!foodStock816(o.r)).map(o=>o.n)));
+ if(['fodder','manure'].includes(r))room=Math.min(room,Math.floor(cap/4)-privateStock813(h,r));
+ return Math.max(0,room);
+}
+function ageCargo816(h,q){
+ // Legacy lots acquire a date at the first new tick, never retroactive spoilage.
+ q.born??=h.month;
+ if(q.to>=0||!perishable816(q.r)||h.month-q.born<2)return 0;
+ const n=h.month-q.born>=4?q.n:Math.ceil(q.n*.23);q.n-=n;
+ if(marketGood813(q.r))goodFlow813(h,q.r,'lost',n);
+ return n;
+}
+function deliverCargo816(h,q,budget){
+ const e=h.e;
+ if(!q.n)return {keep:false,delivered:0};
+ if(budget[4]<1)return {keep:true,delivered:0};
+ const room=()=>q.to>=0?q.n:q.seller812?marketRoom816(h,q.r):stockRoom816(h,q.r);
+ if(q.eta<=0&&room()<1)return {keep:true,delivered:0};
+ budget[4]--;e.teams[4].days++;e.teams[4].xp++;
+ q.eta=Math.max(0,q.eta-1);if(q.eta>0)return {keep:true,delivered:0};
+ if(q.to>=0){let b=e.neighbors[q.to];b[q.r]=(b[q.r]||0)+q.n;e.money+=q.c;return {keep:false,delivered:1}}
+ const n=Math.min(q.n,room());if(!n)return {keep:true,delivered:0};
+ if(q.seller812){if(!arriveMarket813(h,{...q,n}))return {keep:true,delivered:0}}
+ else put8(h,q.r,n);
+ q.n-=n;return {keep:q.n>0,delivered:1};
+}
+function primary816(p){
+ const q=recipe8(p);return q?canonical84(keys(q.outputs)[0]):null;
+}
+function queued816(h,p,r,owner){
+ return sum8(h.e.cargo.filter(q=>q.k===p.parcelId&&q.r===r&&q.to===-1&&(q.seller812||0)===owner).map(q=>q.n))+(owner&&marketOn813(h)?sum8(h.market813.offers.filter(o=>o.k===p.parcelId&&o.r===r&&o.owner===owner).map(o=>o.n)):0);
+}
+function primaryPending816(h,p){
+ if(!marketOn813(h))return openPrivate813(h,p);
+ const r=primary816(p),owner=workshopOwner812(h,p);
+ return r?queued816(h,p,r,owner)>0:openPrivate813(h,p);
+}
+function outputRoom816(h,p,r,owner,n){return Math.max(0,Math.max(24,Math.min(240,2*n*Math.max(1,p.level||1)))-queued816(h,p,r,owner))}
+function ship816(s,p,o,d=0){
+ const h=s.hamlet,owner=workshopOwner812(h,p);let lost=0;
+ for(const [raw,n] of entries(o)){
+  const r=canonical84(raw);if(!n)continue;
+  const kept=Math.min(n,outputRoom816(h,p,r,owner,n)),overflow=n-kept;
+  if(kept){goods815(h,p.parcelId,owner,'produced',r,kept);h.e.cargo.push({from:siteName84(p)||TLGAME.BUILD[p.type].name,r,n:kept,eta:route8(s,p.parcelId).months+d,to:-1,k:p.parcelId,born:h.month,...(owner?{seller812:owner}:{})})}
+  if(overflow){lost+=overflow;if(marketGood813(r))goodFlow813(h,r,'lost',overflow)}
+ }
+ if(lost)log8(h,siteName84(p)+' · '+lost+' unités perdues faute de stockage sur site');
+ return lost;
+}
+function publicReduction816(h){return [3,2,1,0,4].map(i=>h.e.teams[i]).find(t=>t.n)}
+function balance816(s){
+ const h=s.hamlet;if(!marketOn813(h))return '';
+ const l=h.market813.last,f=Object.values(l?.families||{}),need=sum8(f.map(x=>x.staple?.want||0)),got=sum8(f.map(x=>x.staple?.got||0)),rows=Object.values(h.estate812.last),arrears=sum8(rows.map(x=>x.wageDue-x.wagePaid)),poor=h.households.filter(f=>!cash86(h,f.id)).length,stock=sum8(Object.values(h.e.stock)),transit=sum8(h.e.cargo.map(q=>q.n));
+ const queues={};for(const q of h.e.cargo)queues[q.r]=(queues[q.r]||0)+q.n;
+ const largest=entries(queues).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ return box8('Équilibre économique','<dl class="facts"><dt>Vivres consommés, dernier mois</dt><dd>'+got+' / '+need+'</dd><dt>Trésorerie communale</dt><dd>'+cash86(h,0)+' d</dd><dt>Ménages sans deniers</dt><dd>'+poor+' / '+h.households.length+'</dd><dt>Salaires dus mais non payés</dt><dd>'+arrears+' d</dd><dt>Dépôt de marchandises</dt><dd>'+stock+' / '+cap8(h)+'</dd><dt>Offres privées</dt><dd>'+marketUsed813(h)+' / '+marketCapacity813(h)+'</dd><dt>Lots en transit</dt><dd>'+h.e.cargo.length+' · '+transit+' unités</dd></dl>'+
+ (need&&got<need?'<p class="notice">Pénurie réelle : vérifier réserves de semences, cultures, transport et pouvoir d’achat.</p>':'')+
+ (!h.e.teams[4].n&&transit?'<p class="notice">Aucun convoyeur : le travail ne peut pas livrer les marchandises.</p>':'')+
+ (largest.length?'<h4>Principales marchandises à livrer</h4>'+largest.map(([r,n])=>'<div class="row8"><span>'+esc(item8(r))+'</span><b>'+n+'</b></div>').join(''):'')+
+ '<p>Les livraisons automatiques préservent la moitié du dépôt pour les vivres et les farines ; un achat manuel peut utiliser la capacité restante. Les surplus de fourrage et de fumier sont limités. Aucun salaire fictif ni achat sans deniers.</p>'+link8('Équipes')+link8('Stocks')+link8('Convois')+link8('Marché local'));
+}
+
 /* TL-08.15 — privately financed productive parcels; shared market, jobs, construction and transport. */
 const enterpriseOn815=h=>h.enterprise815?.enabled===true;
 const productiveType815=t=>!!rural8[alias8[t]||t]&&!['farm','storage'].includes(rural8[alias8[t]||t].role);
@@ -9098,7 +9191,7 @@ function canHire815(s,p,id,pressure){
  const j={id,rate:wage814(h,p,id,pressure)},owner=enterpriseOwner815(h,p);
  let cost=due814(j,plan.cost);
  for(const [r,n] of entries(plan.input)){let left=n;
-  for(const x of options813(h,canonical84(r),owner)){const q=Math.min(left,availableSale813(h,x,owner));cost+=q*x.c;left-=q;if(!left)break}
+  for(const x of options813(h,canonical84(r),owner,true,plan.patch.sown===true)){const q=Math.min(left,availableSale813(h,x,owner));cost+=q*x.c;left-=q;if(!left)break}
   if(left)return false;
  }
  return cost<=cash86(h,owner)&&(!plan.margin||sum8(entries(plan.out).map(([r,n])=>n*quote813(h,r)))>=cost);
@@ -9110,13 +9203,13 @@ function tickEnterprise815(s,p,ship){
  if(!jobs.length){p.status='Poste privé vacant';return}
  // Backpressure: one outstanding industrial production cycle. Seasonal crops and
  // livestock may still work until a bounded on-site queue is full.
- if((i>=2&&pending.n)||(i===0&&keys(plan.out).length&&pending.n>=120)){p.status='Marchandises en attente de débouché';return}
+ if((i>=2&&primaryPending816(h,p))||(i===0&&keys(plan.out).length&&pending.n>=120)){p.status='Marchandises en attente de débouché';return}
  // Livestock continues to consume feed even if manure / milk cannot be dispatched.
  let total={},worked=0;
  for(const j of jobs.slice(0,posts815(p))){
   const a=worked?planEnterprise815(s,p):plan;if(!a.cost)break;
   const output=i===1&&pending.n>=120?{}:a.out;
-  if(a.cost>workDays814||!prepareInputs813(h,p,a.input,a.cost,{job:j,out:output,allowPending:true,allowLoss:!a.margin}))break;
+  if(a.cost>workDays814||!prepareInputs813(h,p,a.input,a.cost,{job:j,out:output,allowPending:true,allowLoss:!a.margin,seed:a.patch.sown===true}))break;
   Object.assign(p,a.patch);if(i===1&&pending.n>=120)for(const [r,n] of entries(a.out))goodFlow813(h,canonical84(r),'lost',n);for(const [r,n] of entries(output))total[r]=(total[r]||0)+n;
   flow815(h,p.parcelId,j.owner,'batches',1);worked++;p.lastWorked=h.month;
  }
@@ -9135,7 +9228,7 @@ function privateOrder815(s,a,p){
   check8(job8(p)===1&&p.herd>0,'Aucune bête');check8(TLGAME.remaining(h)>0,'Aucun adulte libre pour l’abattage');
   check8(pending815(h,p).n<120,'Marchandises en attente');
   h.labourUsed++;p.herd--;
-  for(const [r,n] of entries({meat:6,peaux:1,suif:2})){h.e.cargo.push({from:siteName84(p),r,n,eta:route8(s,k).months,to:-1,k,seller812:owner});goods815(h,k,owner,'produced',r,n)}
+  for(const [r,n] of entries({meat:6,peaux:1,suif:2})){h.e.cargo.push({from:siteName84(p),r,n,eta:route8(s,k).months,to:-1,k,seller812:owner,born:h.month});goods815(h,k,owner,'produced',r,n)}
   return true;
  }
  if(a.op==='manure'){
@@ -9225,7 +9318,7 @@ function normalizeEmployment814(h,raw,g,previous){
 }
 function vacancy814(h,p){
  if(!activeSite814(h,p)||h.employment814.paused.includes(p.parcelId)||jobsAt815(h,p.parcelId).length>=posts815(p))return false;
- if(enterpriseSite815(h,p)){if(job8(p)>=2&&openPrivate813(h,p))return false}else if(openPrivate813(h,p))return false;
+ if(enterpriseSite815(h,p)){if(job8(p)>=2&&primaryPending816(h,p))return false}else if(primaryPending816(h,p))return false;
  return true;
 }
 function canHire814(s,p,id,pressure){
@@ -9380,7 +9473,7 @@ function forecast813(h){
   // Alternatives share one need; do not count every equivalent as necessary.
   if(n)for(const r of d.goods)want[r]=(want[r]||0)+n/d.goods.length;
  }
- for(const p of h.plots){if(p.stop||!usable87(p)||activeWork87(h,p.parcelId))continue;const q=recipe8(p),priv=enterpriseSite815(h,p),m=h.month%12;const input=q?.inputs??(priv&&kind8(p)==='agri.field'&&!p.sown&&m<=2&&p.v!=='fallow'?{grain:2}:priv&&job8(p)===1&&p.herd?{fodder:Math.ceil(p.herd/2)}:{});for(const [r,n] of entries(input))want[canonical84(r)]=(want[canonical84(r)]||0)+n*(priv?posts815(p):1)}
+ for(const p of h.plots){if(p.stop||!usable87(p)||activeWork87(h,p.parcelId))continue;const q=recipe8(p),priv=enterpriseSite815(h,p),m=h.month%12;const input=q?.inputs??(kind8(p)==='agri.field'&&!p.sown&&m<=2&&p.v!=='fallow'?{grain:2}:job8(p)===1&&p.herd?{fodder:Math.ceil(p.herd/2)}:{});for(const [r,n] of entries(input))want[canonical84(r)]=(want[canonical84(r)]||0)+n*(priv?posts815(p):1)}
  // The ordinary food ration is a separate public reserve, not dependent on the mix of foods.
  want.food=Math.max(want.food||0,TLGAME.population(h)*.75);
  return want;
@@ -9432,9 +9525,9 @@ function arriveMarket813(h,q){
  goodFlow813(h,q.r,'delivered',q.n);return true;
 }
 const openPrivate813=(h,p)=>h.e.cargo.some(q=>q.seller812&&q.k===p.parcelId)||h.market813.offers.some(o=>o.k===p.parcelId);
-function options813(h,r,buyer,publicAllowed=true){
+function options813(h,r,buyer,publicAllowed=true,seed=false){
  let a=h.market813.offers.filter(o=>o.r===r&&o.n>0).map(o=>({r,o,owner:o.owner,n:o.n,c:o.owner===buyer?0:quote813(h,r)}));
- if(publicAllowed&&stockPublic813(h,r)>0)a.push({r,o:null,owner:0,n:stockPublic813(h,r),c:buyer===0?0:quote813(h,r)});
+ const available=seed&&r==='grain'?get8(h,r):stockPublic813(h,r);if(publicAllowed&&available>0)a.push({r,o:null,owner:0,n:available,c:buyer===0?0:quote813(h,r)});
  // Buy from cheapest sources, then oldest private offers; equal-price private stock has priority.
  return a.sort((a,b)=>a.c-b.c||Number(!a.o)-Number(!b.o)||(a.o?.at??0)-(b.o?.at??0)||(a.o?.k??0)-(b.o?.k??0));
 }
@@ -9457,11 +9550,11 @@ function prepareInputs813(h,p,raw,cost,opts={}){
  const owner=workshopOwner812(h,p),direct=owner&&employmentOn814(h),contract=direct?(opts.job||jobAt814(h,p.parcelId)):null;
  if(direct&&!contract){p.status='Poste privé vacant';return false}
  const recipient=direct?familyId86(contract.id):0,service=owner?(direct?due814(contract,cost):Math.ceil(cost/4)):0,plan=[],credits=new Map();let total=service;
- if(owner&&!opts.allowPending&&openPrivate813(h,p)){p.status='Marchandises privées en attente de débouché';return false}
+ if(owner&&!opts.allowPending&&primaryPending816(h,p)){p.status='Marchandises privées en attente de débouché';return false}
  if(owner&&cash86(h,recipient)+service>1000000000){p.status='Plafond du bénéficiaire';return false}
  const input={};for(const [r,n] of entries(raw))input[canonical84(r)]=(input[canonical84(r)]||0)+n;
  for(const [r,n] of entries(input)){
-  let need=n;const sources=options813(h,r,owner);
+  let need=n;const sources=options813(h,r,owner,true,opts.seed===true);
   for(const x of sources){
    if(!need)break;const room=x.owner===owner||!x.c?x.n:Math.max(0,Math.floor((1000000000-cash86(h,x.owner)-(credits.get(x.owner)||0))/x.c)),q=Math.min(need,room,x.n);
    if(!q)continue;const value=q*x.c;total+=value;credits.set(x.owner,(credits.get(x.owner)||0)+value);plan.push([x,q]);need-=q;
@@ -10044,7 +10137,7 @@ const TLGAME=(()=>{
    note(h,covered===need?'Le mois précédent : '+need+' vivres consommés.':'Pénurie le mois précédent : '+covered+' vivres pour '+need+' personnes. La cohésion diminue.');
    if(h.pending&&covered===need&&usableBeds87(h)-population(h)>=4&&arrivalSpace812(s)){h.households.push({id:h.households.length+1,size:4,adults:2,...h.pending});h.pending=null;note(h,'Un ménage de quatre personnes s’est installé.')}
    else if(h.pending)note(h,'L’arrivée du ménage est reportée en raison de la pénurie.');
-  trimEmployment814(h);while(slots8(h)>Math.max(0,labour(h)-assigned85(h)-employmentSlots814(h)))h.e.teams.find(t=>t.n).n--;
+  trimEmployment814(h);while(slots8(h)>Math.max(0,labour(h)-assigned85(h)-employmentSlots814(h)))(marketOn813(h)?publicReduction816(h):h.e.teams.find(t=>t.n)).n--;
    reconcile812(s);advancePrices813(h);return normalize(geo,scheduleGrowth811(geo,s,note,covered===need));
   }else fail('Action inconnue.');
   return normalize(geo,s)
@@ -10053,7 +10146,7 @@ const TLGAME=(()=>{
 })();
 
 const SOLO=(()=>{
- const KEY='tl0815.solo.saves.v14',V13_KEY='tl0814.solo.saves.v13',V12_KEY='tl0813.solo.saves.v12',V11_KEY='tl0812.solo.saves.v11',V10_KEY='tl0811.solo.saves.v10',V9_KEY='tl0810.solo.saves.v9',V8_KEY='tl088.solo.saves.v8',V7_KEY='tl087.solo.saves.v7',V6_KEY='tl086.solo.saves.v6',V5_KEY='tl085.solo.saves.v5',V4_KEY='tl084.solo.saves.v4',V3_KEY='tl082.solo.saves.v3',PREVIOUS_KEY='tl08.solo.saves.v2',LEGACY_KEY='tl07.solo.saves.v2',EARLY_KEY='tl07.solo.saves.v1',TYPE='terres-libres/solo',VERSION=14,MAX=100,MAX_FILE=3000000;
+ const KEY='tl0816.solo.saves.v15',V14_KEY='tl0815.solo.saves.v14',V13_KEY='tl0814.solo.saves.v13',V12_KEY='tl0813.solo.saves.v12',V11_KEY='tl0812.solo.saves.v11',V10_KEY='tl0811.solo.saves.v10',V9_KEY='tl0810.solo.saves.v9',V8_KEY='tl088.solo.saves.v8',V7_KEY='tl087.solo.saves.v7',V6_KEY='tl086.solo.saves.v6',V5_KEY='tl085.solo.saves.v5',V4_KEY='tl084.solo.saves.v4',V3_KEY='tl082.solo.saves.v3',PREVIOUS_KEY='tl08.solo.saves.v2',LEGACY_KEY='tl07.solo.saves.v2',EARLY_KEY='tl07.solo.saves.v1',TYPE='terres-libres/solo',VERSION=15,MAX=100,MAX_FILE=3000000;
  function fail(message){throw Error(message)}
  function validName(value){if(typeof value!=='string')fail('Nom de partie invalide.');const name=value.trim();if(!name||name.length>60||/[\u0000-\u001f\u007f]/.test(name))fail('Choisissez un nom de 1 à 60 caractères.');return name}
  function iso(s){if(typeof s!=='string'||s.length!==24||!Number.isFinite(Date.parse(s))||new Date(s).toISOString()!==s)fail('Date de sauvegarde invalide.');return s}
@@ -10062,7 +10155,7 @@ const SOLO=(()=>{
   const mapId=geo.id,mapRevision=geo.revision;
   function parcel(value){if(!Number.isInteger(value)||value<0||value>=geo.total)fail('Parcelle de fondation invalide.');const p=geo.inspect(value);if(!p||p.water)fail('La parcelle de fondation est en eau.');return value}
   function normalize(s){
-   if(!s||typeof s!=='object'||s.kind!==TYPE||![1,2,3,4,5,6,7,8,9,10,11,12,13,VERSION].includes(s.schemaVersion))fail('Format de sauvegarde incompatible.');
+   if(!s||typeof s!=='object'||s.kind!==TYPE||![1,2,3,4,5,6,7,8,9,10,11,12,13,14,VERSION].includes(s.schemaVersion))fail('Format de sauvegarde incompatible.');
    if(typeof s.id!=='string'||!/^[a-f0-9]{32}$/.test(s.id))fail('Identifiant de partie invalide.');
    if(!Number.isSafeInteger(s.revision)||s.revision<1)fail('Révision de partie invalide.');
    if(s.world?.id!==mapId||s.world?.revision!==mapRevision)fail('Cette sauvegarde correspond à une autre version du continent.');
@@ -10086,7 +10179,7 @@ const SOLO=(()=>{
    return {kind:TYPE,schemaVersion:VERSION,id:s.id,revision:s.revision,name:validName(s.name),createdAt,updatedAt,world:{id:mapId,revision:mapRevision},state};
   }
   function read(){
-   let raw,version=VERSION;try{raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(V13_KEY);version=13}if(raw===null){raw=storage.getItem(V12_KEY);version=12}if(raw===null){raw=storage.getItem(V11_KEY);version=11}if(raw===null){raw=storage.getItem(V10_KEY);version=10}if(raw===null){raw=storage.getItem(V9_KEY);version=9}if(raw===null){raw=storage.getItem(V8_KEY);version=8}if(raw===null){raw=storage.getItem(V7_KEY);version=7}if(raw===null){raw=storage.getItem(V6_KEY);version=6}if(raw===null){raw=storage.getItem(V5_KEY);version=5}if(raw===null){raw=storage.getItem(V4_KEY);version=4}if(raw===null){raw=storage.getItem(V3_KEY);version=3}if(raw===null){raw=storage.getItem(PREVIOUS_KEY);version=2}if(raw===null){raw=storage.getItem(LEGACY_KEY);version=2}if(raw===null){raw=storage.getItem(EARLY_KEY);version=1}}catch{fail('Le navigateur ne permet pas de lire les sauvegardes locales.')}
+   let raw,version=VERSION;try{raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(V14_KEY);version=14}if(raw===null){raw=storage.getItem(V13_KEY);version=13}if(raw===null){raw=storage.getItem(V12_KEY);version=12}if(raw===null){raw=storage.getItem(V11_KEY);version=11}if(raw===null){raw=storage.getItem(V10_KEY);version=10}if(raw===null){raw=storage.getItem(V9_KEY);version=9}if(raw===null){raw=storage.getItem(V8_KEY);version=8}if(raw===null){raw=storage.getItem(V7_KEY);version=7}if(raw===null){raw=storage.getItem(V6_KEY);version=6}if(raw===null){raw=storage.getItem(V5_KEY);version=5}if(raw===null){raw=storage.getItem(V4_KEY);version=4}if(raw===null){raw=storage.getItem(V3_KEY);version=3}if(raw===null){raw=storage.getItem(PREVIOUS_KEY);version=2}if(raw===null){raw=storage.getItem(LEGACY_KEY);version=2}if(raw===null){raw=storage.getItem(EARLY_KEY);version=1}}catch{fail('Le navigateur ne permet pas de lire les sauvegardes locales.')}
    if(raw===null)return [];
    let v;try{v=JSON.parse(raw)}catch{fail('Le registre de sauvegardes est illisible. Il est conservé sans modification.')}
    if(!v||v.schemaVersion!==version||!Array.isArray(v.saves)||v.saves.length>MAX||v.saves.some(s=>s?.schemaVersion!==version))fail('Registre de sauvegardes incompatible. Il est conservé sans modification.');
