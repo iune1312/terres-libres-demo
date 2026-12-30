@@ -1,0 +1,35 @@
+from pathlib import Path
+import sys
+src=Path(sys.argv[1] if len(sys.argv)>1 else 'delivery0816/Terres-Libres-TL-08.16.html')
+dst=Path(sys.argv[2] if len(sys.argv)>2 else 'delivery0817/Terres-Libres-TL-08.17.html')
+s=src.read_text()
+def repl(a,b):
+ global s
+ assert s.count(a)==1,(a[:120],s.count(a))
+ s=s.replace(a,b)
+repl('/* TL-08.16 — bounded logistics',Path(__file__).with_name('fiscal817.js').read_text()+'\n/* TL-08.16 — bounded logistics')
+repl("const APP_VERSION='TL-08.16'","const APP_VERSION='TL-08.17'")
+repl("const FLOW812=['wages','rentIn','rentOut','food','needs','sales','inputs','services','investment','maintenance','refund','other'];","const FLOW812=['wages','rentIn','rentOut','food','needs','sales','inputs','services','investment','maintenance','refund','other','tax817','fee817','arrears817'];")
+repl("k==='needs'?(l[k]??0):l[k]","['needs','tax817','fee817','arrears817'].includes(k)?(l[k]??0):l[k]")
+repl("['wages','rentIn','sales','refund'])check8","['wages','rentIn','sales','refund','arrears817'])check8")
+repl("['rentOut','food','needs','inputs','services','investment','maintenance'])check8","['rentOut','food','needs','inputs','services','investment','maintenance','tax817','fee817'])check8")
+repl("if(o){record812(h,o,kind,delta);family86(h,o).cash=n}else h.e.money=n;","if(o){record812(h,o,kind,delta);family86(h,o).cash=n}else {publicFlow817(h,delta,kind);h.e.money=n;}")
+repl("if(!n||a===b)return;changeCash86(h,a,-n,outKind);changeCash86(h,b,n,inKind);","if(!n||a===b)return;const fromPublic=a===0?(outKind==='arrears'?'arrears':outKind==='transport'?'transport':inKind==='wages'?'wage':inKind==='sales'?'market':'other'):outKind;const toPublic=b===0?(inKind==='tax'||inKind==='fee'?inKind:['food','needs','inputs'].includes(outKind)?'market':'other'):inKind;changeCash86(h,a,-n,fromPublic);changeCash86(h,b,n,toPublic);")
+repl("transfer812(h,0,worker,paid,'other','wages');","transfer812(h,0,worker,paid,i===4?'transport':'wage','wages');wageClaim817(h,worker,due-paid);")
+repl("e.money-=4;b.coins+=4;","changeCash86(h,0,-4,'external');b.coins+=4;")
+repl("b[r]-=n;b.coins+=c;e.money-=c","b[r]-=n;b.coins+=c;changeCash86(h,0,-c,'external')")
+# Both export branches use explicit public accounting (legacy and market).
+assert s.count('e.money+=q.c')==2
+s=s.replace('e.money+=q.c',"changeCash86(h,0,q.c,'external')")
+repl("if(q.seller812){if(!arriveMarket813(h,{...q,n}))return {keep:true,delivered:0}}","if(q.seller812){if(!arriveMarket813(h,{...q,n}))return {keep:true,delivered:0};transit817(h,q,n)}")
+repl("hamlet.employment814=normalizeEmployment814(hamlet,h.employment814,geo);","hamlet.employment814=normalizeEmployment814(hamlet,h.employment814,geo);hamlet.fiscal817=normalizeFiscal817(hamlet,h.fiscal817);")
+repl("}else if(action.type==='enterprise815'){","}else if(action.type==='fiscal817'){fiscalAction817(h,action,note);\n }else if(action.type==='enterprise815'){")
+repl("const covered=served;closeEmployment814(h,note);","const covered=served;settleFiscal817(h);closeEmployment814(h,note);")
+repl("'Marché','Exploitations','Bilan']","'Marché','Exploitations','Trésorerie','Bilan']")
+repl("}else if(v==='Exploitations'){html=enterprisesPanel815(s)","}else if(v==='Trésorerie'){html=fiscalPanel817(s)\n }else if(v==='Exploitations'){html=enterprisesPanel815(s)")
+repl("other:'Autres mouvements'};","other:'Autres mouvements',tax817:'Impôt communal',fee817:'Transport communal',arrears817:'Rattrapage des salaires'};")
+repl("const KEY='tl0816.solo.saves.v15',V14_KEY=","const KEY='tl0817.solo.saves.v16',V15_KEY='tl0816.solo.saves.v15',V14_KEY=")
+repl("VERSION=15,MAX=100","VERSION=16,MAX=100")
+repl("12,13,14,VERSION].includes(s.schemaVersion)","12,13,14,15,VERSION].includes(s.schemaVersion)")
+repl("raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(V14_KEY);version=14}","raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(V15_KEY);version=15}if(raw===null){raw=storage.getItem(V14_KEY);version=14}")
+dst.write_text(s)

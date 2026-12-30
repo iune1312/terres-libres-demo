@@ -458,7 +458,7 @@ const TL06 = (() => {
 })();;
 </script><script>
 'use strict';
-const APP_VERSION='TL-08.16', BASE='https://iune1312.github.io/terres-libres-demo/';
+const APP_VERSION='TL-08.17', BASE='https://iune1312.github.io/terres-libres-demo/';
 const app=document.getElementById('app');
 const ROUTES=['accueil','solo','multijoueur','ateliers','options','credits','sauvegardes','nouvelle','partie','personnage'];
 const defaults={scale:'1',contrast:'normal',motion:'system'};let options={...defaults};
@@ -7994,7 +7994,7 @@ function order8(s,a){
  case 'first':p.first=!p.first;break
  case 'upgrade':check8(p.level<Math.min(3,A8.ruralMaxLevel(kind8(p))),'Stade maximal');free();put8(h,'wood',-5);put8(h,'stone',-3);p.level++;break
  case 'variant':check8(!p.herd&&!p.sown&&p.type!=='prod.mine','Terminez le cycle en cours');p.v=a.v;p.age=0;break
- case 'herd':{let b=e.neighbors.find(b=>active8(h,b)&&b.livestock>0);check8(b&&e.money>=4&&p.herd<animals8[p.v]*p.level,'Enclos plein ou fonds insuffisants');e.money-=4;b.coins+=4;b.livestock--;p.herd++;break}
+ case 'herd':{let b=e.neighbors.find(b=>active8(h,b)&&b.livestock>0);check8(b&&e.money>=4&&p.herd<animals8[p.v]*p.level,'Enclos plein ou fonds insuffisants');changeCash86(h,0,-4,'external');b.coins+=4;b.livestock--;p.herd++;break}
  case 'meat':check8(p.herd>0,'Aucune bête');free();p.herd--;put8(h,'meat',6);put8(h,'peaux',1);put8(h,'suif',2);break
  case 'manure':put8(h,'manure',-2);p.soil=Math.min(100,p.soil+12);break
  case 'drain':free();put8(h,'wood',-2);p.irrigated=true;break
@@ -8005,7 +8005,7 @@ function order8(s,a){
  case 'water':check8(sum8(Object.values(e.stock))+40<=cap8(h),'Réserve pleine');free();put8(h,'eau',40);break
  case 'fish':free();check8(geo.inspect(k).coast||geo.inspect(k).riverBank,'Choisissez une rive');put8(h,'fish',6);break
  case 'trade':{let b=e.neighbors[a.i],r=a.r,n=4,c=price8[r]*n;check8(b&&active8(h,b)&&Object.hasOwn(price8,r),'Comptoir ou marchandise indisponible');check8(e.teams[4].n,'Affectez un convoyeur')
- if(a.buy){check8(b[r]>=n&&e.money>=c,'Réserves ou deniers insuffisants');b[r]-=n;b.coins+=c;e.money-=c}
+ if(a.buy){check8(b[r]>=n&&e.money>=c,'Réserves ou deniers insuffisants');b[r]-=n;b.coins+=c;changeCash86(h,0,-c,'external')}
  else{check8(b.coins>=c,'Acheteur sans fonds');put8(h,r,-n);b.coins-=c}
  e.cargo.push({from:b.name,r,n,eta:2,to:a.buy?-1:a.i,c});break}
  default:throw Error('Ordre inconnu')
@@ -8025,7 +8025,7 @@ function tick8(s){
  if(q.to<0&&q.eta<=0&&((q.seller812&&marketOn813(h))?marketUsed813(h)+q.n>marketCapacity813(h):sum8(Object.values(e.stock))+q.n>cap8(h)&&!['wood','stone','food'].includes(q.r)))return true
  budget[4]--;e.teams[4].days++;e.teams[4].xp++
  q.eta=Math.max(0,q.eta-1);if(q.eta>0)return true
- if(q.to>=0){let b=e.neighbors[q.to];b[q.r]=(b[q.r]||0)+q.n;e.money+=q.c}
+ if(q.to>=0){let b=e.neighbors[q.to];b[q.r]=(b[q.r]||0)+q.n;changeCash86(h,0,q.c,'external')}
  else if(q.seller812&&marketOn813(h)){if(!arriveMarket813(h,q))return true}
  else {if(q.r==='food'&&h.stock.food+q.n>TLGAME.storage(h)||!['wood','stone','food'].includes(q.r)&&sum8(Object.values(e.stock))+q.n>cap8(h)){q.eta=0;return true}if(q.seller812&&((['wood','stone'].includes(q.r)&&get8(h,q.r)+q.n>100000)||!receivePrivate812(h,q)))return true;put8(h,q.r,q.n)}
  delivered++;return false})
@@ -8132,7 +8132,7 @@ function shop8(s,k){
 }
 function dashboard8(s){
  let h=s.hamlet,e=h.e,b=button8,pop=TLGAME.population(h),v=tab8,html='',m=h.month,sites=h.plots.filter(isSite84)
- let tabs=['Domaine','Chantiers','Métiers','Équipes','Stocks','Convois','Marché local','Marché','Exploitations','Bilan']
+ let tabs=['Domaine','Chantiers','Métiers','Équipes','Stocks','Convois','Marché local','Marché','Exploitations','Trésorerie','Bilan']
  let row=(l,r)=>`<div class="row8"><span>${l}</span><b>${r}</b></div>`
  if(v==='Domaine'){
  html=box8('Campagne de '+TLGAME.date(m),`<p>${weather8(s,m)} · ${h.stock.food} vivres · ${pop} consommés par mois</p><p>${!sites.length?'Sélectionnez une terre voisine du camp. Un potager produit dès le printemps. Semez vos champs avant juin.':!e.teams[4].n?'Les livraisons attendent un convoyeur.':'Les équipes travaillent au changement de mois. Les lots arrivent au plus tôt le mois suivant.'}</p>`+tips8(s)+link8('Équipes','Organiser le travail')+'<button data-game-tab="map">Voir la carte</button>')+
@@ -8147,6 +8147,7 @@ function dashboard8(s){
  }else if(v==='Convois'){
  html=box8('Transport · '+e.teams[4].n+' adultes',link8('Équipes')+'<p>Les convois desservent le camp et ses voisins. Les trajets empruntent les parcelles aménagées, les voies rapides réduisent leur durée et une charrette augmente la capacité. Les échanges extérieurs prennent deux mois. Une réserve pleine bloque le déchargement.</p>'+e.cargo.map(q=>row(esc(q.from)+' · '+Number(q.n)+' '+esc(item8(q.r)),q.to>=0?'Export':q.eta<=0?(q.seller812&&marketOn813(h)?'Marché saturé':'Déchargement en attente'):Number(q.eta)+' mois')).join(''))
  html+=routePanel8(s)
+ }else if(v==='Trésorerie'){html=fiscalPanel817(s)
  }else if(v==='Exploitations'){html=enterprisesPanel815(s)
  }else if(v==='Marché local'){html=marketPanel813(s)
  }else if(v==='Marché'){
@@ -8614,7 +8615,7 @@ const ownerName86=o=>o?'Ménage '+o:'Communauté';
 const cash86=(h,o)=>o?(h.e.families[o]?.cash||0):h.e.money;
 function changeCash86(h,o,delta,kind='other'){
  const n=cash86(h,o)+delta;check8(Number.isSafeInteger(n)&&n>=0&&n<=1000000000,'Deniers insuffisants ou plafond comptable');
- if(o){record812(h,o,kind,delta);family86(h,o).cash=n}else h.e.money=n;
+ if(o){record812(h,o,kind,delta);family86(h,o).cash=n}else {publicFlow817(h,delta,kind);h.e.money=n;}
 }
 const allowedTech86=t=>['maison','grenier','agri.barn','agri.farm'].includes(t)||rural8[t]?.role==='processor' ? ['basic','timber','masonry']:['basic'];
 function quote86(s,type,tech='basic'){
@@ -8994,6 +8995,112 @@ function drawProject85(g,j,x,y,cell,arms=[]){
  g.restore();
 }
 
+/* TL-08.17: optional communal fiscal policy, actual cash flows, persistent wage claims.
+   No monetary issuance, no implicit commercial or tax debt. */
+const FISCAL_KEYS817=['tax','fee','transport','wage','arrears','market','external','other'];
+const fiscalOn817=h=>h.fiscal817?.enabled===true;
+const fiscalPolicy817=()=>({rate:10,fee:1,reserve:12});
+const fiscalRow817=(openingDebt=0)=>({openingDebt,earned:0,units:0,taxDue:0,taxPaid:0,feeDue:0,feePaid:0,newDebt:0,repaid:0});
+const fiscalPeriod817=(h,debt={})=>({month:h.month,opening:cash86(h,0),income:Object.fromEntries(FISCAL_KEYS817.map(k=>[k,0])),expense:Object.fromEntries(FISCAL_KEYS817.map(k=>[k,0])),rows:Object.fromEntries(entries(debt).filter(([,n])=>n>0).map(([id,n])=>[id,fiscalRow817(n)]))});
+const blankFiscal817=()=>({enabled:false,policy:fiscalPolicy817(),current:null,last:null});
+const debtRow817=r=>r.openingDebt+r.newDebt-r.repaid;
+const debt817=(h,id)=>fiscalOn817(h)?debtRow817(h.fiscal817.current.rows[id]||fiscalRow817()):0;
+function row817(h,id){return h.fiscal817.current.rows[id]??=(fiscalRow817())}
+function publicFlow817(h,delta,kind){
+ if(!fiscalOn817(h)||!delta)return;
+ const key=FISCAL_KEYS817.includes(kind)?kind:'other',side=delta>0?'income':'expense',p=h.fiscal817.current;
+ p[side][key]+=Math.abs(delta);int8(p[side][key],0,1000000000,'Plafond du mouvement communal');
+}
+function wageClaim817(h,id,n){if(fiscalOn817(h)&&n>0){const r=row817(h,id);r.newDebt+=n;int8(debtRow817(r),0,1000000000,'Plafond de créance salariale')}}
+function transit817(h,q,n){if(fiscalOn817(h)&&q.seller812)row817(h,q.seller812).units+=n}
+function normalizeFiscal817(h,raw){
+ const v=raw??blankFiscal817();check8(v&&typeof v==='object'&&!Array.isArray(v),'Registre fiscal invalide');bool8(v.enabled,'Régime fiscal invalide');
+ const normPolicy=p=>{check8(p&&typeof p==='object','Politique fiscale invalide');return {rate:int8(p.rate,0,50,'Taux fiscal invalide'),fee:int8(p.fee,0,3,'Tarif de transport invalide'),reserve:int8(p.reserve,0,100,'Réserve communale invalide')}};
+ const policy=normPolicy(v.policy);
+ if(!v.enabled){check8(v.current===null&&v.last===null,'Fiscalité inactive incohérente');return {enabled:false,policy,current:null,last:null}}
+ check8(employmentOn814(h)&&marketOn813(h)&&active812(h),'Fiscalité sans économie familiale active');
+ const norm=(a,last)=>{
+  check8(a&&a.month===h.month-(last?1:0)&&a.rows&&typeof a.rows==='object'&&!Array.isArray(a.rows),'Période fiscale invalide');
+  const z={month:a.month,opening:int8(a.opening,0,1000000000,'Trésorerie initiale invalide'),income:{},expense:{},rows:{}};
+  if(last)z.policy=normPolicy(a.policy);
+  for(const side of ['income','expense']){check8(a[side]&&typeof a[side]==='object','Flux communal manquant');for(const k of FISCAL_KEYS817)z[side][k]=int8(a[side][k],0,1000000000,'Mouvement communal invalide')}
+  for(const [id,x] of entries(a.rows)){
+   check8(h.households.some(f=>String(f.id)===id)&&x&&typeof x==='object','Créancier fiscal inconnu');
+   const r=fiscalRow817();for(const k of keys(r))r[k]=int8(x[k],0,1000000000,'Mouvement fiscal familial invalide');
+   check8(r.taxPaid<=r.taxDue&&r.feePaid<=r.feeDue&&debtRow817(r)>=0&&debtRow817(r)<=1000000000,'Créance ou prélèvement incohérent');
+   const l=(last?h.estate812.last:h.estate812.current)[id];
+   check8(l&&-l.tax817===r.taxPaid&&-l.fee817===r.feePaid&&l.arrears817===r.repaid,'Mouvements fiscaux et ménages incohérents');
+   if(last){check8(r.newDebt===l.wageDue-l.wagePaid,'Créance salariale incohérente');check8(r.feeDue===Math.floor(r.units/10)*z.policy.fee&&r.earned===Math.max(0,l.wages+l.rentIn+l.sales+l.inputs+l.services+l.maintenance-r.feePaid)&&r.taxDue===Math.floor(r.earned*z.policy.rate/100),'Assiette ou prélèvement théorique incohérent')}
+   else check8(!r.earned&&!r.taxDue&&!r.taxPaid&&!r.feeDue&&!r.feePaid&&!r.newDebt&&!r.repaid&&!r.units,'Mouvements de clôture prématurés');
+   z.rows[id]=r;
+  }
+  for(const f of h.households){const l=(last?h.estate812.last:h.estate812.current)[f.id];if(l)check8((z.rows[f.id]?.taxPaid||0)===-l.tax817&&(z.rows[f.id]?.feePaid||0)===-l.fee817&&(z.rows[f.id]?.repaid||0)===l.arrears817&&(!last||(z.rows[f.id]?.newDebt||0)===l.wageDue-l.wagePaid),'Flux fiscal familial non rattaché')}
+  for(const [k,field] of [['tax','taxPaid'],['fee','feePaid']])check8(z.income[k]===sum8(Object.values(z.rows).map(r=>r[field]))&&z.expense[k]===0,'Recette fiscale incohérente');
+  check8(z.expense.arrears===sum8(Object.values(z.rows).map(r=>r.repaid))&&!z.income.arrears,'Remboursement communal incohérent');
+  const closing=z.opening+sum8(Object.values(z.income))-sum8(Object.values(z.expense));
+  if(last){z.closing=int8(a.closing,0,1000000000,'Trésorerie finale invalide');check8(closing===z.closing,'Bilan communal déséquilibré')}
+  else check8(closing===cash86(h,0),'Trésorerie courante déséquilibrée');
+  return z;
+ };
+ const last=v.last===null?null:norm(v.last,true),current=norm(v.current,false);
+ for(const f of h.households)check8((current.rows[f.id]?.openingDebt||0)===(last?debtRow817(last.rows[f.id]||fiscalRow817()):0),'Report de la dette incohérent');
+ if(last)check8(current.opening===last.closing,'Report du budget communal incohérent');
+ return {enabled:true,policy,current,last};
+}
+function settleFiscal817(h){
+ if(!fiscalOn817(h))return;
+ const v=h.fiscal817,p=v.policy,period=v.current;
+ // Food, rents and purchases have already taken place. Protect next month's cash for staples.
+ // No tax or fee arrears: only actual unpaid WORK is recorded as a wage debt.
+ for(const f of h.households){
+  const r=row817(h,f.id),l=ledger812(h,f.id),floor=f.size*quote813(h,'food');
+  const collectible=due=>Math.max(0,Math.min(due,cash86(h,f.id)-floor,1000000000-cash86(h,0)));
+  r.feeDue=Math.floor(r.units/10)*p.fee;r.feePaid=collectible(r.feeDue);
+  transfer812(h,f.id,0,r.feePaid,'fee817','fee');
+  r.earned=Math.max(0,l.wages+l.rentIn+l.sales+l.inputs+l.services+l.maintenance-r.feePaid);
+  r.taxDue=Math.floor(r.earned*p.rate/100);r.taxPaid=collectible(r.taxDue);
+  transfer812(h,f.id,0,r.taxPaid,'tax817','tax');
+ }
+ // Never manufacture cash. Preserve the chosen operating reserve and distribute repayment
+ // proportionally, rotating the residual pennies, so the first household is not privileged.
+ const eligible=h.households.map(f=>({id:f.id,r:row817(h,f.id)})).map(x=>({...x,n:Math.min(debtRow817(x.r),1000000000-cash86(h,x.id))})).filter(x=>x.n>0);
+ const total=sum8(eligible.map(x=>x.n)),budget=Math.max(0,Math.min(total,cash86(h,0)-p.reserve));
+ if(budget&&total){
+  let used=0;for(const x of eligible){x.pay=Number(BigInt(budget)*BigInt(x.n)/BigInt(total));used+=x.pay}
+  for(let i=0;used<budget&&i<eligible.length;i++){const x=eligible[(i+h.month)%eligible.length];if(x.pay<x.n){x.pay++;used++}}
+  for(const x of eligible){transfer812(h,0,x.id,x.pay,'arrears','arrears817');x.r.repaid+=x.pay}
+ }
+ // Ensure even an unpaid wage that occurred on a month with no levy is carried.
+ const debt=Object.fromEntries(entries(period.rows).map(([id,r])=>[id,debtRow817(r)]));
+ v.last={...period,policy:{...p},closing:cash86(h,0)};
+ v.current=fiscalPeriod817(h,debt);v.current.month=h.month+1;
+}
+function fiscalAction817(h,a,note){
+ if(a.op==='enable'){
+  check8(!fiscalOn817(h)&&employmentOn814(h)&&marketOn813(h),'Activez d’abord l’emploi individuel et le marché local');
+  h.fiscal817={enabled:true,policy:fiscalPolicy817(),current:fiscalPeriod817(h),last:null};
+  // Legacy missed wages are not reconstructed; future claims only.
+  note(h,'Comptabilité communale ouverte : impôt et transport paramétrables, créances salariales suivies.');return;
+ }
+ check8(fiscalOn817(h)&&a.op==='policy','Ordre fiscal invalide');
+ const keys817={rate:50,fee:3,reserve:100};check8(Object.hasOwn(keys817,a.key),'Paramètre fiscal inconnu');
+ h.fiscal817.policy[a.key]=int8(a.value,0,keys817[a.key],'Valeur fiscale invalide');
+ note(h,'Politique communale modifiée ; applicable à la prochaine clôture.');
+}
+const fiscalButton817=(label,a)=>'<button data-action="'+esc(JSON.stringify({type:'fiscal817',...a}))+'">'+esc(label)+'</button>';
+function fiscalPanel817(s){
+ const h=s.hamlet;if(!fiscalOn817(h))return box8('Trésorerie communale','<p>Activez le registre fiscal pour suivre les recettes et dépenses, instaurer des prélèvements et conserver les créances de salaires publics. Les anciens impayés ne sont pas reconstruits.</p>'+(employmentOn814(h)?fiscalButton817('Activer la comptabilité et la fiscalité',{op:'enable'}):'<p>Activez le marché local et l’emploi individuel dans les menus correspondants.</p>'+link8('Métiers')+link8('Marché local')));
+ const v=h.fiscal817,p=v.policy,c=v.current,l=v.last,rs=Object.values(l?.rows||{}),debt=sum8(h.households.map(f=>debt817(h,f.id)));
+ const set=(key,values,suffix)=>values.map(n=>n===p[key]?'<b style="padding:.4rem">'+n+suffix+' ✓</b>':fiscalButton817(n+suffix,{op:'policy',key,value:n})).join('');
+ const facts=(a)=>'<dl class="facts"><dt>Solde initial</dt><dd>'+a.opening+' d</dd><dt>Recettes totales</dt><dd>'+sum8(Object.values(a.income))+' d</dd><dt>Dépenses totales</dt><dd>'+sum8(Object.values(a.expense))+' d</dd><dt>Solde final</dt><dd>'+(a.closing??cash86(h,0))+' d</dd></dl>';
+ const labels={tax:'Impôt sur revenu net',fee:'Redevance de transport',transport:'Salaires convoyeurs',wage:'Autres salaires publics',arrears:'Remboursement de salaires',market:'Marché local',external:'Échanges extérieurs',other:'Chantiers, entretien et autres'};
+ const flows=a=>'<table style="width:100%;font-size:.85em"><thead><tr><th>Flux</th><th>Recettes</th><th>Dépenses</th></tr></thead><tbody>'+FISCAL_KEYS817.map(k=>'<tr><td>'+labels[k]+'</td><td>'+a.income[k]+' d</td><td>'+a.expense[k]+' d</td></tr>').join('')+'</tbody></table>';
+ return box8('Trésorerie et dette salariale','<dl class="facts"><dt>Deniers disponibles</dt><dd>'+cash86(h,0)+' d</dd><dt>Créances des ménages</dt><dd>'+debt+' d</dd><dt>Réserve cible pour remboursements</dt><dd>'+p.reserve+' d</dd></dl>'+(debt?'<p class="notice">La communauté doit encore rémunérer du travail déjà effectué.</p>':'')+facts(c)+flows(c))+
+ box8('Politique de prélèvement','<h4>Impôt sur les revenus nets encaissés</h4>'+set('rate',[0,5,10,15,20,30,50],'%')+'<p>Salaires, loyers et ventes, diminués des intrants, du travail rémunéré et de l’entretien. Les investissements ne sont pas déduits de cette assiette ; les remboursements d’anciens salaires ne sont pas imposés.</p><h4>Transport des marchandises privées</h4>'+set('fee',[0,1,2,3],' d')+'<p>Par tranche entière de 10 unités livrées par les convoyeurs publics durant le mois. Sans livraison, aucune redevance.</p><h4>Réserve avant remboursement</h4>'+set('reserve',[0,6,12,24,50,100],' d')+'<p>Prélèvements à la clôture après les repas et les dépenses ; conservation d’une réserve familiale pour les vivres. Le manque de liquidités limite les prélèvements, sans dette fiscale automatique. La réserve communale limite le remboursement des créances, pas les autres dépenses.</p>')+
+ box8('Dernière clôture',l?facts(l)+flows(l)+'<p>Impôt perçu '+l.income.tax+' d / '+sum8(rs.map(r=>r.taxDue))+' d théoriques · transport '+l.income.fee+' d / '+sum8(rs.map(r=>r.feeDue))+' d théoriques. Les recettes de transport restent dans la trésorerie générale.</p><p>Nouvelles créances '+sum8(rs.map(r=>r.newDebt))+' d · remboursées '+l.expense.arrears+' d.</p>':'<p>Avancez d’un mois pour clôturer le premier exercice.</p>')+
+ box8('Comptes des ménages',h.households.map(f=>{const r=l?.rows[f.id]||fiscalRow817(),budget=h.estate812.last[f.id],net=budget?budget.sales+budget.inputs+budget.services+budget.maintenance:0;return '<div class="row8"><span>Ménage '+f.id+' · '+cash86(h,f.id)+' d disponibles</span><b>'+debt817(h,f.id)+' d à recevoir</b></div><p>Solde professionnel encaissé (avant frais et impôts) '+money812(net)+' · '+(cash86(h,f.id)<f.size*quote813(h,'food')?'Liquidités sous la réserve alimentaire · ':'')+'Revenu net fiscal '+r.earned+' d · impôt '+r.taxPaid+' d · transport '+r.feePaid+' d · salaires rattrapés '+r.repaid+' d.</p>'}).join(''));
+}
+
 /* TL-08.16 — bounded logistics, seed access and economic diagnostics.
    No supplementary wallets, stock ledgers or synthetic demand. */
 const foodStock816=r=>NEED813.staple.goods.includes(canonical84(r))||['farine','orge'].includes(canonical84(r));
@@ -9037,9 +9144,9 @@ function deliverCargo816(h,q,budget){
  if(q.eta<=0&&room()<1)return {keep:true,delivered:0};
  budget[4]--;e.teams[4].days++;e.teams[4].xp++;
  q.eta=Math.max(0,q.eta-1);if(q.eta>0)return {keep:true,delivered:0};
- if(q.to>=0){let b=e.neighbors[q.to];b[q.r]=(b[q.r]||0)+q.n;e.money+=q.c;return {keep:false,delivered:1}}
+ if(q.to>=0){let b=e.neighbors[q.to];b[q.r]=(b[q.r]||0)+q.n;changeCash86(h,0,q.c,'external');return {keep:false,delivered:1}}
  const n=Math.min(q.n,room());if(!n)return {keep:true,delivered:0};
- if(q.seller812){if(!arriveMarket813(h,{...q,n}))return {keep:true,delivered:0}}
+ if(q.seller812){if(!arriveMarket813(h,{...q,n}))return {keep:true,delivered:0};transit817(h,q,n)}
  else put8(h,q.r,n);
  q.n-=n;return {keep:q.n>0,delivered:1};
 }
@@ -9369,7 +9476,7 @@ function payPublic814(h,roster){
   const each=Math.floor(days/ids.length),rem=days%ids.length,role='public:'+i;
   for(let n=0;n<ids.length;n++){
    const id=ids[n],d=each+(n<rem?1:0),worker=familyId86(id),rate=1+Number(xp814(h,id,role)>=8)+Number(xp814(h,id,role)>=32),due=Math.ceil(d*rate/4),paid=Math.min(due,cash86(h,0),1000000000-cash86(h,worker));
-   record812(h,worker,'wageDue',due);record812(h,worker,'wagePaid',paid);transfer812(h,0,worker,paid,'other','wages');
+   record812(h,worker,'wageDue',due);record812(h,worker,'wagePaid',paid);transfer812(h,0,worker,paid,i===4?'transport':'wage','wages');wageClaim817(h,worker,due-paid);
    recordWork814(h,{id,k:null,owner:0,role,rate},d,paid);
   }
  }
@@ -9647,7 +9754,7 @@ function workshopMarket813(h,p){
 }
 
 /* TL-08.12 — one treasury, one household balance, residential occupancy & actual transactions. */
-const FLOW812=['wages','rentIn','rentOut','food','needs','sales','inputs','services','investment','maintenance','refund','other'];
+const FLOW812=['wages','rentIn','rentOut','food','needs','sales','inputs','services','investment','maintenance','refund','other','tax817','fee817','arrears817'];
 const STATS812=['wageDue','wagePaid','rentDue','foodBought','relief','ownFood'];
 const zeroLedger812=(cash,month)=>({month,opening:cash,foodUnit:price812('food'),...Object.fromEntries([...FLOW812,...STATS812].map(k=>[k,0]))});
 const active812=h=>h.estate812?.enabled===true;
@@ -9687,10 +9794,10 @@ function arrivalSpace812(s){
 function normalizeLedger812(raw,cash,month,last=false){
  const l=raw??zeroLedger812(cash,month);check8(l&&typeof l==='object'&&!Array.isArray(l),'Budget familial invalide');
  const result={month:int8(l.month,0,month,'Date de budget invalide'),opening:int8(l.opening,0,1000000000,'Solde initial invalide'),foodUnit:int8(l.foodUnit??price812('food'),...bound813('food'),'Prix des vivres invalide')};
- for(const k of FLOW812)result[k]=int8(k==='needs'?(l[k]??0):l[k],-1000000000,1000000000,'Flux familial invalide');
+ for(const k of FLOW812)result[k]=int8(['needs','tax817','fee817','arrears817'].includes(k)?(l[k]??0):l[k],-1000000000,1000000000,'Flux familial invalide');
  for(const k of STATS812)result[k]=int8(l[k],0,1000000000,'Indicateur familial invalide');
- for(const k of ['wages','rentIn','sales','refund'])check8(result[k]>=0,'Recette familiale négative');
- for(const k of ['rentOut','food','needs','inputs','services','investment','maintenance'])check8(result[k]<=0,'Dépense familiale positive');
+ for(const k of ['wages','rentIn','sales','refund','arrears817'])check8(result[k]>=0,'Recette familiale négative');
+ for(const k of ['rentOut','food','needs','inputs','services','investment','maintenance','tax817','fee817'])check8(result[k]<=0,'Dépense familiale positive');
  check8(result.wagePaid<=result.wageDue&&result.wagePaid<=result.wages&&-result.rentOut<=result.rentDue&&-result.food===result.foodBought*result.foodUnit,'Détail des paiements incohérent');
  const balance=result.opening+sum8(FLOW812.map(k=>result[k]));
  if(last){result.closing=int8(l.closing,0,1000000000,'Solde final invalide');check8(balance===result.closing&&result.month<month,'Bilan familial déséquilibré ou mal daté')}
@@ -9715,7 +9822,7 @@ function record812(h,id,kind,n){
  if(!active812(h)||!id||!n)return;check8(FLOW812.includes(kind)||STATS812.includes(kind),'Flux inconnu');const l=ledger812(h,id);l[kind]+=n;check8(Number.isSafeInteger(l[kind])&&Math.abs(l[kind])<=1000000000,'Plafond du budget familial');
 }
 function transfer812(h,a,b,n,outKind,inKind){
- if(!n||a===b)return;changeCash86(h,a,-n,outKind);changeCash86(h,b,n,inKind);
+ if(!n||a===b)return;const fromPublic=a===0?(outKind==='arrears'?'arrears':outKind==='transport'?'transport':inKind==='wages'?'wage':inKind==='sales'?'market':'other'):outKind;const toPublic=b===0?(inKind==='tax'||inKind==='fee'?inKind:['food','needs','inputs'].includes(outKind)?'market':'other'):inKind;changeCash86(h,a,-n,fromPublic);changeCash86(h,b,n,toPublic);
 }
 function closeLedgers812(h){
  if(!active812(h))return;
@@ -9792,7 +9899,7 @@ function householdPanel812(s){
  const h=s.hamlet,v=h.estate812;
  if(!active812(h))return box8('Économie familiale','<p>Attribuez les logements et activez les paiements des ménages. Les anciennes règles restent en place avant activation ; ce changement est irréversible pour cette partie (exportez une sauvegarde si nécessaire).</p><button data-action="'+esc(JSON.stringify({type:'estate812',op:'enable'}))+'">Activer l’économie familiale</button>');
  const by=occupants812(s);let homeless=h.households.filter(f=>v.homes[f.id]===null);
- const names={wages:'Salaires',rentIn:'Loyers reçus',rentOut:'Loyers payés',food:'Achats de vivres',needs:'Autres biens et aliments',sales:'Ventes du commerce',inputs:'Intrants professionnels',services:'Travail rémunéré',investment:'Investissements',maintenance:'Entretien',refund:'Restitutions',other:'Autres mouvements'};
+ const names={wages:'Salaires',rentIn:'Loyers reçus',rentOut:'Loyers payés',food:'Achats de vivres',needs:'Autres biens et aliments',sales:'Ventes du commerce',inputs:'Intrants professionnels',services:'Travail rémunéré',investment:'Investissements',maintenance:'Entretien',refund:'Restitutions',other:'Autres mouvements',tax817:'Impôt communal',fee817:'Transport communal',arrears817:'Rattrapage des salaires'};
  const statement=l=>l?'<p>Solde initial '+l.opening+' d · solde final '+l.closing+' d</p><dl class="facts">'+FLOW812.filter(k=>l[k]).map(k=>'<dt>'+names[k]+'</dt><dd>'+money812(l[k])+'</dd>').join('')+'</dl><p>'+l.foodBought+' vivres achetés · '+l.relief+' vivres de secours'+(l.rentDue>Math.abs(l.rentOut)?' · Loyer non payé : '+(l.rentDue-Math.abs(l.rentOut))+' d':'')+(l.wageDue>l.wagePaid?' · Salaires de production non réglés : '+(l.wageDue-l.wagePaid)+' d':'')+'</p>':'<p>Le premier bilan sera disponible au prochain mois.</p>';
  return box8('Logements et budgets','<p>'+h.households.length+' ménages · '+homeless.length+' sans adresse attribuée · '+sum8(householdsCash812(h))+' d d’épargne totale.</p>'+h.households.map(f=>{
   const x=by.get(v.homes[f.id]),r=(h.e.families[f.id]??{food:0,cash:0,miss:0}),l=v.last[f.id],choices=[...by.values()].filter(y=>y.k!==x?.k&&y.cap-y.used>=f.size&&(!y.owner||y.owner===f.id||cash86(h,f.id)>=y.rent)).slice(0,24);
@@ -10062,7 +10169,7 @@ const TLGAME=(()=>{
   hamlet.market813=normalizeMarket813(hamlet,h.market813,geo);
   hamlet.employment814={enabled:h.employment814?.enabled===true};
   hamlet.enterprise815=normalizeEnterprise815(hamlet,h.enterprise815,geo);
-  hamlet.employment814=normalizeEmployment814(hamlet,h.employment814,geo);
+  hamlet.employment814=normalizeEmployment814(hamlet,h.employment814,geo);hamlet.fiscal817=normalizeFiscal817(hamlet,h.fiscal817);
   if(!marketOn813(hamlet))for(const l of [...Object.values(hamlet.estate812.current),...Object.values(hamlet.estate812.last)])check8(l.foodUnit===price812('food')&&!l.needs,'Budget hors marché incohérent');
   return result;
  }
@@ -10100,6 +10207,7 @@ const TLGAME=(()=>{
    z=step(geo,z,{type:'project85',op:'plan',building,k:parcelId});
   }
   return z;
+ }else if(action.type==='fiscal817'){fiscalAction817(h,action,note);
  }else if(action.type==='enterprise815'){enterpriseAction815(geo,s,action,note);
  }else if(action.type==='employment814'){employmentAction814(geo,s,action,note);
  }else if(action.type==='market813'){marketAction813(geo,s,action,note);
@@ -10132,7 +10240,7 @@ const TLGAME=(()=>{
  if(h.e.money>0&&j*2<slots8(h)){h.e.money--;r.cash++}
  if(r.food<m.size&&r.cash>=2&&h.stock.food>need*2){r.cash-=2;r.food++;h.e.money+=2;h.stock.food--}
  }
- const covered=served;closeEmployment814(h,note);closeMarket813(h);closeEnterprise815(h);closeLedgers812(h);h.month++;h.labourUsed=0;h.training86=[];
+ const covered=served;settleFiscal817(h);closeEmployment814(h,note);closeMarket813(h);closeEnterprise815(h);closeLedgers812(h);h.month++;h.labourUsed=0;h.training86=[];
    h.morale=Math.max(0,Math.min(100,h.morale+(covered===need?4:-Math.ceil(18*(need-covered)/need))));
    note(h,covered===need?'Le mois précédent : '+need+' vivres consommés.':'Pénurie le mois précédent : '+covered+' vivres pour '+need+' personnes. La cohésion diminue.');
    if(h.pending&&covered===need&&usableBeds87(h)-population(h)>=4&&arrivalSpace812(s)){h.households.push({id:h.households.length+1,size:4,adults:2,...h.pending});h.pending=null;note(h,'Un ménage de quatre personnes s’est installé.')}
@@ -10146,7 +10254,7 @@ const TLGAME=(()=>{
 })();
 
 const SOLO=(()=>{
- const KEY='tl0816.solo.saves.v15',V14_KEY='tl0815.solo.saves.v14',V13_KEY='tl0814.solo.saves.v13',V12_KEY='tl0813.solo.saves.v12',V11_KEY='tl0812.solo.saves.v11',V10_KEY='tl0811.solo.saves.v10',V9_KEY='tl0810.solo.saves.v9',V8_KEY='tl088.solo.saves.v8',V7_KEY='tl087.solo.saves.v7',V6_KEY='tl086.solo.saves.v6',V5_KEY='tl085.solo.saves.v5',V4_KEY='tl084.solo.saves.v4',V3_KEY='tl082.solo.saves.v3',PREVIOUS_KEY='tl08.solo.saves.v2',LEGACY_KEY='tl07.solo.saves.v2',EARLY_KEY='tl07.solo.saves.v1',TYPE='terres-libres/solo',VERSION=15,MAX=100,MAX_FILE=3000000;
+ const KEY='tl0817.solo.saves.v16',V15_KEY='tl0816.solo.saves.v15',V14_KEY='tl0815.solo.saves.v14',V13_KEY='tl0814.solo.saves.v13',V12_KEY='tl0813.solo.saves.v12',V11_KEY='tl0812.solo.saves.v11',V10_KEY='tl0811.solo.saves.v10',V9_KEY='tl0810.solo.saves.v9',V8_KEY='tl088.solo.saves.v8',V7_KEY='tl087.solo.saves.v7',V6_KEY='tl086.solo.saves.v6',V5_KEY='tl085.solo.saves.v5',V4_KEY='tl084.solo.saves.v4',V3_KEY='tl082.solo.saves.v3',PREVIOUS_KEY='tl08.solo.saves.v2',LEGACY_KEY='tl07.solo.saves.v2',EARLY_KEY='tl07.solo.saves.v1',TYPE='terres-libres/solo',VERSION=16,MAX=100,MAX_FILE=3000000;
  function fail(message){throw Error(message)}
  function validName(value){if(typeof value!=='string')fail('Nom de partie invalide.');const name=value.trim();if(!name||name.length>60||/[\u0000-\u001f\u007f]/.test(name))fail('Choisissez un nom de 1 à 60 caractères.');return name}
  function iso(s){if(typeof s!=='string'||s.length!==24||!Number.isFinite(Date.parse(s))||new Date(s).toISOString()!==s)fail('Date de sauvegarde invalide.');return s}
@@ -10155,7 +10263,7 @@ const SOLO=(()=>{
   const mapId=geo.id,mapRevision=geo.revision;
   function parcel(value){if(!Number.isInteger(value)||value<0||value>=geo.total)fail('Parcelle de fondation invalide.');const p=geo.inspect(value);if(!p||p.water)fail('La parcelle de fondation est en eau.');return value}
   function normalize(s){
-   if(!s||typeof s!=='object'||s.kind!==TYPE||![1,2,3,4,5,6,7,8,9,10,11,12,13,14,VERSION].includes(s.schemaVersion))fail('Format de sauvegarde incompatible.');
+   if(!s||typeof s!=='object'||s.kind!==TYPE||![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,VERSION].includes(s.schemaVersion))fail('Format de sauvegarde incompatible.');
    if(typeof s.id!=='string'||!/^[a-f0-9]{32}$/.test(s.id))fail('Identifiant de partie invalide.');
    if(!Number.isSafeInteger(s.revision)||s.revision<1)fail('Révision de partie invalide.');
    if(s.world?.id!==mapId||s.world?.revision!==mapRevision)fail('Cette sauvegarde correspond à une autre version du continent.');
@@ -10179,7 +10287,7 @@ const SOLO=(()=>{
    return {kind:TYPE,schemaVersion:VERSION,id:s.id,revision:s.revision,name:validName(s.name),createdAt,updatedAt,world:{id:mapId,revision:mapRevision},state};
   }
   function read(){
-   let raw,version=VERSION;try{raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(V14_KEY);version=14}if(raw===null){raw=storage.getItem(V13_KEY);version=13}if(raw===null){raw=storage.getItem(V12_KEY);version=12}if(raw===null){raw=storage.getItem(V11_KEY);version=11}if(raw===null){raw=storage.getItem(V10_KEY);version=10}if(raw===null){raw=storage.getItem(V9_KEY);version=9}if(raw===null){raw=storage.getItem(V8_KEY);version=8}if(raw===null){raw=storage.getItem(V7_KEY);version=7}if(raw===null){raw=storage.getItem(V6_KEY);version=6}if(raw===null){raw=storage.getItem(V5_KEY);version=5}if(raw===null){raw=storage.getItem(V4_KEY);version=4}if(raw===null){raw=storage.getItem(V3_KEY);version=3}if(raw===null){raw=storage.getItem(PREVIOUS_KEY);version=2}if(raw===null){raw=storage.getItem(LEGACY_KEY);version=2}if(raw===null){raw=storage.getItem(EARLY_KEY);version=1}}catch{fail('Le navigateur ne permet pas de lire les sauvegardes locales.')}
+   let raw,version=VERSION;try{raw=storage.getItem(KEY);if(raw===null){raw=storage.getItem(V15_KEY);version=15}if(raw===null){raw=storage.getItem(V14_KEY);version=14}if(raw===null){raw=storage.getItem(V13_KEY);version=13}if(raw===null){raw=storage.getItem(V12_KEY);version=12}if(raw===null){raw=storage.getItem(V11_KEY);version=11}if(raw===null){raw=storage.getItem(V10_KEY);version=10}if(raw===null){raw=storage.getItem(V9_KEY);version=9}if(raw===null){raw=storage.getItem(V8_KEY);version=8}if(raw===null){raw=storage.getItem(V7_KEY);version=7}if(raw===null){raw=storage.getItem(V6_KEY);version=6}if(raw===null){raw=storage.getItem(V5_KEY);version=5}if(raw===null){raw=storage.getItem(V4_KEY);version=4}if(raw===null){raw=storage.getItem(V3_KEY);version=3}if(raw===null){raw=storage.getItem(PREVIOUS_KEY);version=2}if(raw===null){raw=storage.getItem(LEGACY_KEY);version=2}if(raw===null){raw=storage.getItem(EARLY_KEY);version=1}}catch{fail('Le navigateur ne permet pas de lire les sauvegardes locales.')}
    if(raw===null)return [];
    let v;try{v=JSON.parse(raw)}catch{fail('Le registre de sauvegardes est illisible. Il est conservé sans modification.')}
    if(!v||v.schemaVersion!==version||!Array.isArray(v.saves)||v.saves.length>MAX||v.saves.some(s=>s?.schemaVersion!==version))fail('Registre de sauvegardes incompatible. Il est conservé sans modification.');
